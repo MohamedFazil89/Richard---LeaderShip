@@ -12,13 +12,17 @@
     "check": "astro check && node scripts/check-production.mjs"
   },
   "dependencies": {
-    "@astrojs/node": "^10.0.0",
+    "@astrojs/node": "^10.1.4",
     "@astrojs/sitemap": "^3.3.0",
     "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource-variable/source-sans-3": "^5.2.8",
     "@fontsource/archivo": "^5.2.6",
     "@fontsource/source-sans-3": "^5.2.6",
-    "astro": "^7.5.1",
+    "astro": "^6.3.0",
     "sharp": "^0.34.5"
+  },
+  "allowScripts": {
+    "sharp@0.34.5": true,
+    "esbuild@0.27.7": true
   }
 }
