@@ -1,0 +1,357 @@
+---
+import { navigationLinks, siteConfig } from '../data/siteConfig';
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isHome = currentPath === '/';
+---
+
+<header class="site-header" data-site-header>
+  <div class="container header-inner">
+    <a class="brand-link" href="/" aria-current={isHome ? 'page' : undefined}>
+      <span class="brand-name">{siteConfig.name}</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary">
+      <ul class="nav-list">
+        {
+          navigationLinks.map((item) => {
+            const active = currentPath === item.href;
+            return (
+              <li>
+                <a
+                  href={item.href}
+                  class="nav-link"
+                  aria-current={active ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+      <a href={isHome ? '#enquiry' : '/contact'} class="btn btn-primary header-cta">
+        Discuss training
+      </a>
+    </nav>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      data-menu-open
+    >
+      Menu
+    </button>
+  </div>
+</header>
+
+<div id="mobile-menu" class="mobile-menu" hidden aria-modal="true" role="dialog" aria-label="Site navigation">
+  <div class="container mobile-menu-top">
+    <a class="brand-link" href="/">{siteConfig.name}</a>
+    <button type="button" class="menu-close" data-menu-close aria-label="Close navigation menu">
+      Close
+    </button>
+  </div>
+
+  <nav class="container mobile-menu-nav" aria-label="Mobile navigation">
+    <ul class="mobile-nav-list">
+      <li>
+        <a href="/" class="mobile-nav-link" aria-current={isHome ? 'page' : undefined}>Home</a>
+      </li>
+      {
+        navigationLinks.map((item) => {
+          const active = currentPath === item.href;
+          return (
+            <li>
+              <a
+                href={item.href}
+                class="mobile-nav-link"
+                aria-current={active ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })
+      }
+      <li>
+        <a
+          href="/contact"
+          class="mobile-nav-link"
+          aria-current={currentPath === '/contact' ? 'page' : undefined}
+        >
+          Contact
+        </a>
+      </li>
+    </ul>
+
+    <div class="mobile-menu-actions">
+      <a href={isHome ? '#enquiry' : '/contact'} class="btn btn-on-cobalt" data-menu-link>
+        Discuss your team's training
+      </a>
+      <div class="mobile-menu-direct small-text">
+        <a href={siteConfig.phoneHref} data-track="call" data-track-location="mobile-menu">
+          Call {siteConfig.phoneDisplay}
+        </a>
+        <a
+          href={siteConfig.whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track="whatsapp"
+          data-track-location="mobile-menu"
+        >
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--color-white);
+    border-bottom: 1px solid var(--color-border);
+    transition: padding 140ms ease;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 76px;
+    transition: min-height 140ms ease;
+  }
+
+  .site-header.is-compact .header-inner {
+    min-height: 60px;
+  }
+
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-stretch: 108%;
+    font-size: 1.1875rem;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  .desktop-nav {
+    display: none;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--color-ink);
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+  }
+
+  .nav-link:hover {
+    color: var(--color-cobalt);
+  }
+
+  .nav-link[aria-current='page'] {
+    border-bottom-color: var(--color-cobalt);
+    color: var(--color-cobalt);
+  }
+
+  .header-cta {
+    min-height: 44px;
+    padding: 0.55rem 1.125rem;
+  }
+
+  .menu-toggle,
+  .menu-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-control);
+    border: 2px solid var(--color-ink);
+    background-color: transparent;
+    color: var(--color-ink);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  @media (min-width: 960px) {
+    .desktop-nav {
+      display: flex;
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+  }
+
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background-color: var(--color-cobalt);
+    color: var(--color-white);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .mobile-menu[hidden] {
+    display: none;
+  }
+
+  .mobile-menu-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 76px;
+    border-bottom: 1px solid var(--color-border-dark);
+  }
+
+  .mobile-menu .brand-link {
+    color: var(--color-white);
+  }
+
+  .mobile-menu .menu-close {
+    border-color: var(--color-white);
+    color: var(--color-white);
+  }
+
+  .mobile-menu-nav {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    padding-block: 2rem;
+    gap: 2rem;
+  }
+
+  .mobile-nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .mobile-nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.75rem;
+    color: var(--color-white);
+    text-decoration: none;
+    border-left: 4px solid transparent;
+    padding-left: 0.75rem;
+  }
+
+  .mobile-nav-link[aria-current='page'] {
+    border-left-color: var(--color-signal);
+  }
+
+  .mobile-menu-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border-dark);
+  }
+
+  .mobile-menu-direct {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+
+  .mobile-menu-direct a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-white);
+    font-weight: 600;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const header = document.querySelector('[data-site-header]');
+    const openBtn = document.querySelector('[data-menu-open]');
+    const closeBtn = document.querySelector('[data-menu-close]');
+    const menu = document.getElementById('mobile-menu');
+
+    if (header) {
+      const updateHeader = () => {
+        if (window.scrollY > 36) {
+          header.classList.add('is-compact');
+        } else {
+          header.classList.remove('is-compact');
+        }
+      };
+      updateHeader();
+      window.addEventListener('scroll', updateHeader, { passive: true });
+    }
+
+    if (!openBtn || !closeBtn || !menu) return;
+
+    function openMenu() {
+      menu.hidden = false;
+      openBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+    }
+
+    function closeMenu() {
+      menu.hidden = true;
+      openBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+      openBtn.focus();
+    }
+
+    openBtn.addEventListener('click', openMenu);
+    closeBtn.addEventListener('click', closeMenu);
+
+    menu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        menu.hidden = true;
+        openBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hidden) {
+        closeMenu();
+      }
+    });
+  })();
+</script>

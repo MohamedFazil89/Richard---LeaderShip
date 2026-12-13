@@ -1,0 +1,98 @@
+---
+interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  heading?: string;
+  items: readonly FaqItem[];
+  surface?: 'white' | 'mist';
+}
+
+const { heading = 'Common questions', items, surface = 'mist' } = Astro.props;
+---
+
+<section class={`section surface-${surface} faq-section`} aria-labelledby="faq-heading">
+  <div class="container grid-12">
+    <div class="faq-intro">
+      <h2 id="faq-heading">{heading}</h2>
+    </div>
+
+    <div class="faq-list">
+      {
+        items.map((item) => (
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>{item.question}</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>{item.answer}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-intro {
+    grid-column: span 12;
+  }
+
+  .faq-list {
+    grid-column: span 12;
+    border-top: 2px solid var(--color-ink);
+  }
+
+  @media (min-width: 1024px) {
+    .faq-intro {
+      grid-column: span 4;
+    }
+
+    .faq-list {
+      grid-column: span 8;
+    }
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .faq-question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 56px;
+    padding-block: 1rem;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.125rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq-question::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-icon::before {
+    content: '+';
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.375rem;
+    line-height: 1;
+  }
+
+  .faq-item[open] .faq-icon::before {
+    content: '–';
+  }
+
+  .faq-answer {
+    padding-bottom: 1.25rem;
+    color: var(--color-muted-ink);
+  }
+</style>

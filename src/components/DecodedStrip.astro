@@ -1,0 +1,221 @@
+---
+import { Picture } from 'astro:assets';
+import { decodedTasks } from '../data/programmes';
+---
+
+<section id="session-decoded" class="section surface-white decoded-section" aria-labelledby="decoded-heading">
+  <div class="container">
+    <div class="decoded-header">
+      <h2 id="decoded-heading">A task first. The lesson comes out of it.</h2>
+      <p class="decoded-intro">
+        Select a task to see what typically surfaces in the room and what participants carry back to work.
+      </p>
+    </div>
+
+    <div class="decoded-tabs" role="tablist" aria-label="Sample session tasks">
+      {
+        decodedTasks.map((item, idx) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${item.id}`}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            aria-controls={`panel-${item.id}`}
+            tabindex={idx === 0 ? '0' : '-1'}
+            class="decoded-tab"
+            data-decoded-tab={item.id}
+          >
+            {item.title}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="decoded-stage">
+      {
+        decodedTasks.map((item, idx) => (
+          <div
+            id={`panel-${item.id}`}
+            role="tabpanel"
+            aria-labelledby={`tab-${item.id}`}
+            hidden={idx !== 0}
+            class="decoded-panel grid-12"
+            data-decoded-panel={item.id}
+          >
+            <div class="decoded-strip surface-signal">
+              <div class="decoded-col">
+                <h3 class="decoded-col-label">The task</h3>
+                <p class="decoded-col-text">{item.task}</p>
+              </div>
+              <div class="decoded-col">
+                <h3 class="decoded-col-label">What can show up</h3>
+                <p class="decoded-col-text">{item.showsUp}</p>
+              </div>
+              <div class="decoded-col">
+                <h3 class="decoded-col-label">Back at work</h3>
+                <p class="decoded-col-text">{item.backAtWork}</p>
+              </div>
+            </div>
+
+            <div class="decoded-photo-wrap">
+              <Picture
+                src={item.image}
+                alt={item.imageAlt}
+                formats={['avif', 'webp']}
+                widths={[404, 600, 778]}
+                sizes="(max-width: 767px) 100vw, 42vw"
+                class="decoded-photo"
+              />
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .decoded-header {
+    max-width: 44rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .decoded-intro {
+    margin-top: 0.75rem;
+    color: var(--color-muted-ink);
+  }
+
+  .decoded-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .decoded-tab {
+    min-height: 44px;
+    padding: 0.625rem 1rem;
+    border-radius: var(--radius-control);
+    border: 2px solid var(--color-ink);
+    background-color: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+
+  .decoded-tab:hover {
+    background-color: var(--color-mist);
+  }
+
+  .decoded-tab[aria-selected='true'] {
+    background-color: var(--color-ink);
+    color: var(--color-white);
+  }
+
+  .decoded-panel {
+    align-items: stretch;
+  }
+
+  .decoded-panel[hidden] {
+    display: none;
+  }
+
+  .decoded-strip {
+    grid-column: span 12;
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .decoded-strip {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      padding: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .decoded-strip {
+      grid-column: span 8;
+    }
+
+    .decoded-photo-wrap {
+      grid-column: span 4;
+    }
+  }
+
+  .decoded-col {
+    border-top: 2px solid var(--color-ink);
+    padding-top: 0.75rem;
+  }
+
+  .decoded-col-label {
+    font-size: 1.125rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-ink);
+  }
+
+  .decoded-col-text {
+    color: var(--color-ink);
+  }
+
+  .decoded-photo-wrap {
+    grid-column: span 12;
+    display: flex;
+  }
+
+  .decoded-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    aspect-ratio: 4 / 3;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const tabs = Array.from(document.querySelectorAll('[data-decoded-tab]'));
+    const panels = Array.from(document.querySelectorAll('[data-decoded-panel]'));
+    if (!tabs.length || !panels.length) return;
+
+    function activateTab(targetTab, shouldFocus) {
+      const targetId = targetTab.getAttribute('data-decoded-tab');
+      tabs.forEach((tab) => {
+        const active = tab === targetTab;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.setAttribute('tabindex', active ? '0' : '-1');
+      });
+
+      panels.forEach((panel) => {
+        panel.hidden = panel.getAttribute('data-decoded-panel') !== targetId;
+      });
+
+      if (shouldFocus) targetTab.focus();
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activateTab(tab, false));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          activateTab(tabs[(index + 1) % tabs.length], true);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          activateTab(tabs[(index - 1 + tabs.length) % tabs.length], true);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          activateTab(tabs[0], true);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          activateTab(tabs[tabs.length - 1], true);
+        }
+      });
+    });
+  })();
+</script>

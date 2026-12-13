@@ -1,0 +1,101 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/source-sans-3';
+import '@fontsource/archivo/700.css';
+import '@fontsource/archivo/800.css';
+import '@fontsource/source-sans-3/400.css';
+import '@fontsource/source-sans-3/600.css';
+import '@fontsource/source-sans-3/700.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileBottomBar from '../components/MobileBottomBar.astro';
+import { siteConfig } from '../data/siteConfig';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+  hasMobileBar?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  structuredData,
+  hasMobileBar = true,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, siteConfig.domain).toString();
+const ogImageUrl = new URL('/og-image.png', siteConfig.domain).toString();
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    {
+      structuredData && (
+        <script
+          type="application/ld+json"
+          set:html={JSON.stringify(structuredData)}
+        />
+      )
+    }
+  </head>
+  <body class={hasMobileBar ? 'has-mobile-bar' : ''}>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <Header />
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    {hasMobileBar && <MobileBottomBar />}
+
+    <script is:inline>
+      // Lightweight analytics event helper (fires custom DOM events + dataLayer/gtag if installed)
+      window.trackSiteEvent = function (eventName, detail) {
+        try {
+          window.dispatchEvent(new CustomEvent('rkf:analytics', { detail: { event: eventName, ...detail } }));
+          if (Array.isArray(window.dataLayer)) {
+            window.dataLayer.push({ event: eventName, ...detail });
+          }
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', eventName, detail || {});
+          }
+        } catch (_) {}
+      };
+
+      document.addEventListener('click', function (e) {
+        const el = e.target && e.target.closest ? e.target.closest('[data-track]') : null;
+        if (!el) return;
+        const eventName = el.getAttribute('data-track');
+        if (eventName) {
+          window.trackSiteEvent(eventName, {
+            location: el.getAttribute('data-track-location') || window.location.pathname,
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

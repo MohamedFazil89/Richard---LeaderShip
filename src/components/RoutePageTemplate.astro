@@ -1,0 +1,442 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FaqList from './FaqList.astro';
+import EnquirySection from './EnquirySection.astro';
+import { deliveryFormats, commonFaqs, type RouteProgramme } from '../data/programmes';
+import { participantQuotes } from '../data/testimonials';
+import { siteConfig } from '../data/siteConfig';
+
+interface Props {
+  programme: RouteProgramme;
+}
+
+const { programme } = Astro.props;
+const confirmedFormats = deliveryFormats.filter((f) => f.confirmed);
+const quote = participantQuotes.find((q) => q.consentConfirmed && q.featuredOnHome) ?? participantQuotes[0];
+
+const mergedFaqs = [
+  ...programme.faqs,
+  ...commonFaqs.filter(
+    (cf) => !programme.faqs.some((pf) => pf.question.toLowerCase() === cf.question.toLowerCase())
+  ),
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: `${siteConfig.name} — ${programme.routeLabel}`,
+  description: programme.seoDescription,
+  url: new URL(programme.href, siteConfig.domain).toString(),
+  areaServed: siteConfig.serviceArea,
+  provider: {
+    '@type': 'Person',
+    name: siteConfig.name,
+  },
+};
+---
+
+<BaseLayout
+  title={programme.seoTitle}
+  description={programme.seoDescription}
+  canonicalPath={programme.href}
+  structuredData={serviceSchema}
+>
+  <section class="surface-cobalt route-hero">
+    <div class="container grid-12 route-hero-grid">
+      <div class="route-hero-copy">
+        <p class="route-context">{programme.routeLabel}</p>
+        <h1>{programme.title}</h1>
+        <p class="route-problem">{programme.problemStatement}</p>
+        <div class="route-hero-actions">
+          <a href="#enquiry" class="btn btn-on-cobalt">{programme.ctaLabel}</a>
+          <a href="#sample-tasks" class="text-link route-secondary-link">See sample tasks</a>
+        </div>
+      </div>
+
+      <div class="route-hero-media">
+        <Picture
+          src={programme.image}
+          alt={programme.imageAlt}
+          formats={['avif', 'webp']}
+          widths={[480, 768, 1280]}
+          sizes="(max-width: 1023px) 100vw, 50vw"
+          loading="eager"
+          fetchpriority="high"
+          class="route-hero-photo photo-bleed-right"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface-white" aria-labelledby="fit-heading">
+    <div class="container grid-12">
+      <div class="fit-who">
+        <h2 id="fit-heading">Who this is for</h2>
+        <ul class="editorial-list">
+          {programme.whoItIsFor.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <div class="fit-skills">
+        <h3>Skills covered</h3>
+        <ul class="skills-list">
+          {programme.skills.map((skill) => <li class="skill-item">{skill}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="sample-tasks" class="section surface-mist" aria-labelledby="tasks-heading">
+    <div class="container">
+      <div class="tasks-header">
+        <h2 id="tasks-heading">Sample tasks and debriefs</h2>
+        <p class="tasks-note">
+          Each activity creates a concrete situation where habits show up, followed by a debrief connected to work.
+        </p>
+      </div>
+
+      <div class="tasks-rows">
+        {
+          programme.sampleTasks.map((task) => (
+            <article class="task-row grid-12">
+              <div class="task-name-col">
+                <h3>{task.name}</h3>
+              </div>
+              <div class="task-detail-col">
+                <p class="task-label small-text">What happens in the task</p>
+                <p>{task.whatHappens}</p>
+              </div>
+              <div class="task-detail-col">
+                <p class="task-label small-text">What changes at work</p>
+                <p>{task.whatChanges}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      {
+        programme.secondaryImages && programme.secondaryImages.length > 0 && (
+          <div class="secondary-tiles grid-12">
+            {programme.secondaryImages.map((imgItem) => (
+              <figure class="secondary-tile">
+                <Picture
+                  src={imgItem.image}
+                  alt={imgItem.alt}
+                  formats={['avif', 'webp']}
+                  widths={[404]}
+                  sizes="(max-width: 767px) 100vw, 404px"
+                  class="secondary-tile-photo"
+                />
+                <figcaption class="small-text secondary-tile-caption">{imgItem.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section surface-white" aria-labelledby="formats-heading">
+    <div class="container grid-12">
+      <div class="formats-intro">
+        <h2 id="formats-heading">Session formats</h2>
+        <p class="formats-sub">
+          Delivered in {siteConfig.serviceArea}, adapted to group size and venue.
+        </p>
+      </div>
+
+      <div class="formats-list">
+        {
+          confirmedFormats.map((fmt) => (
+            <div class="format-row">
+              <div>
+                <h3>{fmt.name}</h3>
+                <p class="format-fits small-text">Best fit: {fmt.fits}</p>
+              </div>
+              <p class="format-summary">{fmt.summary}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {
+    quote && quote.consentConfirmed && (
+      <section class="section surface-ink route-quote-section" aria-label="Participant feedback">
+        <div class="container">
+          <figure class="route-quote">
+            <blockquote class="route-quote-text">“{quote.quote}”</blockquote>
+            <figcaption class="small-text route-quote-author">
+              {quote.author} — {quote.context}
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+    )
+  }
+
+  <FaqList items={mergedFaqs} surface="mist" />
+
+  <EnquirySection
+    preselectedProgramme={programme.enquiryValue as 'Develop leaders' | 'Build teams' | 'Customer teams'}
+    surface="white"
+  />
+</BaseLayout>
+
+<style>
+  .route-hero {
+    padding-block: 3rem 0;
+  }
+
+  @media (min-width: 1024px) {
+    .route-hero {
+      padding-block: 4rem;
+    }
+  }
+
+  .route-hero-grid {
+    align-items: center;
+  }
+
+  .route-hero-copy {
+    grid-column: span 12;
+    padding-bottom: 1.5rem;
+  }
+
+  .route-hero-media {
+    grid-column: span 12;
+  }
+
+  @media (min-width: 1024px) {
+    .route-hero-copy {
+      grid-column: span 6;
+      padding-bottom: 0;
+    }
+
+    .route-hero-media {
+      grid-column: span 6;
+    }
+  }
+
+  .route-context {
+    font-weight: 700;
+    font-size: 1.0625rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-signal);
+  }
+
+  .route-problem {
+    margin-top: 1.25rem;
+    font-size: 1.1875rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.94);
+  }
+
+  .route-hero-actions {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .route-secondary-link {
+    color: var(--color-white);
+  }
+
+  .route-hero-photo {
+    width: 100%;
+    object-fit: cover;
+    aspect-ratio: 4 / 3;
+  }
+
+  .fit-who {
+    grid-column: span 12;
+  }
+
+  .fit-skills {
+    grid-column: span 12;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--color-ink);
+  }
+
+  @media (min-width: 1024px) {
+    .fit-who {
+      grid-column: span 7;
+    }
+
+    .fit-skills {
+      grid-column: span 5;
+      padding-top: 0;
+      padding-left: 2rem;
+      border-top: 0;
+      border-left: 2px solid var(--color-ink);
+    }
+  }
+
+  .editorial-list {
+    margin: 1.25rem 0 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .skills-list {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .skill-item {
+    padding-block: 0.5rem;
+    border-bottom: 1px solid var(--color-border);
+    font-weight: 600;
+  }
+
+  .tasks-header {
+    max-width: 44rem;
+    margin-bottom: 2rem;
+  }
+
+  .tasks-note {
+    margin-top: 0.75rem;
+    color: var(--color-muted-ink);
+  }
+
+  .tasks-rows {
+    border-top: 2px solid var(--color-ink);
+  }
+
+  .task-row {
+    padding-block: 1.75rem;
+    border-bottom: 1px solid var(--color-border);
+    align-items: start;
+  }
+
+  .task-name-col {
+    grid-column: span 12;
+  }
+
+  .task-detail-col {
+    grid-column: span 12;
+  }
+
+  @media (min-width: 1024px) {
+    .task-name-col {
+      grid-column: span 4;
+    }
+
+    .task-detail-col {
+      grid-column: span 4;
+    }
+  }
+
+  .task-label {
+    font-weight: 700;
+    color: var(--color-cobalt);
+    margin-bottom: 0.375rem;
+  }
+
+  .secondary-tiles {
+    margin-top: 2.5rem;
+  }
+
+  .secondary-tile {
+    grid-column: span 12;
+    margin: 0;
+  }
+
+  @media (min-width: 768px) {
+    .secondary-tile {
+      grid-column: span 4;
+    }
+  }
+
+  .secondary-tile-photo {
+    width: 100%;
+    max-width: 404px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .secondary-tile-caption {
+    margin-top: 0.5rem;
+    color: var(--color-muted-ink);
+  }
+
+  .formats-intro {
+    grid-column: span 12;
+  }
+
+  .formats-list {
+    grid-column: span 12;
+    border-top: 2px solid var(--color-ink);
+  }
+
+  @media (min-width: 1024px) {
+    .formats-intro {
+      grid-column: span 4;
+    }
+
+    .formats-list {
+      grid-column: span 8;
+    }
+  }
+
+  .formats-sub {
+    margin-top: 0.75rem;
+    color: var(--color-muted-ink);
+  }
+
+  .format-row {
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--color-border);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 768px) {
+    .format-row {
+      grid-template-columns: 5fr 7fr;
+      gap: 1.5rem;
+    }
+  }
+
+  .format-fits {
+    margin-top: 0.25rem;
+    color: var(--color-cobalt);
+    font-weight: 600;
+  }
+
+  .route-quote-section {
+    padding-block: 3.5rem;
+  }
+
+  .route-quote {
+    margin: 0;
+    max-width: 52rem;
+    border-left: 4px solid var(--color-signal);
+    padding-left: 1.5rem;
+  }
+
+  .route-quote-text {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: clamp(1.375rem, 2.5vw, 1.875rem);
+    line-height: 1.3;
+  }
+
+  .route-quote-author {
+    margin-top: 0.75rem;
+    color: rgba(255, 255, 255, 0.85);
+  }
+</style>

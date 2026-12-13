@@ -1,0 +1,460 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DecodedStrip from '../components/DecodedStrip.astro';
+import OrganisationsRow from '../components/OrganisationsRow.astro';
+import FeedbackSection from '../components/FeedbackSection.astro';
+import EnquirySection from '../components/EnquirySection.astro';
+import heroCutoutImg from '../assets/images/hero-cutout.png';
+import aboutPortraitImg from '../assets/images/about-portrait.jpg';
+import { routeProgrammes } from '../data/programmes';
+import { siteConfig } from '../data/siteConfig';
+
+const personAndServiceSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: siteConfig.name,
+    jobTitle: siteConfig.role,
+    url: siteConfig.domain,
+    telephone: siteConfig.phoneDisplay,
+    email: siteConfig.email,
+    hasCredential: [
+      {
+        '@type': 'EducationalOccupationalCredential',
+        name: 'Professional Trainer in Experiential Learning, IIPE Canada',
+      },
+      {
+        '@type': 'EducationalOccupationalCredential',
+        name: 'GOAL Facilitator',
+      },
+      {
+        '@type': 'EducationalOccupationalCredential',
+        name: 'MBA',
+      },
+      {
+        '@type': 'EducationalOccupationalCredential',
+        name: 'Bachelor of Engineering in Aeronautical Engineering',
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: `${siteConfig.name} — Experiential Corporate Training`,
+    description:
+      'Outbound corporate training, leadership development and team building in Chennai and across India.',
+    url: siteConfig.domain,
+    areaServed: siteConfig.serviceArea,
+    telephone: siteConfig.phoneDisplay,
+    email: siteConfig.email,
+  },
+];
+---
+
+<BaseLayout
+  title={`${siteConfig.name} | Outbound Corporate Training & Leadership`}
+  description="Leadership training your team does, not just hears. Richard K Franklin designs game-based and outdoor programmes for leadership, teamwork and communication in Chennai and across India."
+  canonicalPath="/"
+  structuredData={personAndServiceSchema}
+>
+  <!-- 1. Hero -->
+  <section class="surface-cobalt hero-section" aria-labelledby="hero-heading">
+    <div class="container grid-12 hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-heading">Leadership training your team does, not just hears.</h1>
+        <p class="hero-subline">
+          {siteConfig.name} designs game-based and outdoor programmes for leadership, teamwork and communication at work.
+        </p>
+        <div class="hero-actions">
+          <a href="#enquiry" class="btn btn-on-cobalt">Discuss your team's training</a>
+          <a href="#session-decoded" class="text-link hero-secondary-link">See how a session works</a>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <Picture
+          src={heroCutoutImg}
+          alt="Richard K Franklin speaking into a handheld microphone while facilitating a training session."
+          formats={['avif', 'webp']}
+          widths={[400, 640, 827]}
+          sizes="(max-width: 767px) 82vw, 44vw"
+          loading="eager"
+          fetchpriority="high"
+          class="hero-portrait"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Three routes (wide editorial rows, problem first) -->
+  <section class="section surface-white routes-section" aria-labelledby="routes-heading">
+    <div class="container">
+      <div class="routes-header">
+        <h2 id="routes-heading">Where teams start</h2>
+        <p class="routes-intro">
+          Every programme is built around a specific workplace problem—with fitness and physical involvement adapted to the group.
+        </p>
+      </div>
+
+      <div class="routes-list">
+        {
+          routeProgrammes.map((route, index) => (
+            <article class={`route-row grid-12 ${index % 2 === 1 ? 'route-row-reverse' : ''}`}>
+              <div class="route-row-media">
+                <a href={route.href} class="route-photo-link" aria-label={`Explore ${route.title}`}>
+                  <Picture
+                    src={route.image}
+                    alt={route.imageAlt}
+                    formats={['avif', 'webp']}
+                    widths={[480, 768, 1080]}
+                    sizes="(max-width: 1023px) 100vw, 48vw"
+                    class={`route-photo ${index % 2 === 0 ? 'photo-bleed-left' : 'photo-bleed-right'}`}
+                  />
+                </a>
+              </div>
+
+              <div class="route-row-copy">
+                <h3>{route.title}</h3>
+                <p class="route-problem-text">{route.problemStatement}</p>
+                <p class="route-skills small-text">
+                  <strong>Covers:</strong> {route.skills.join(' · ')}
+                </p>
+                <div class="route-row-cta">
+                  <a href={route.href} class="btn btn-outline">
+                    {route.ctaLabel}
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. A session, decoded (signature element) -->
+  <DecodedStrip />
+
+  <!-- 4. Organisations Richard has worked with (hidden until written permissions added) -->
+  <OrganisationsRow />
+
+  <!-- 5. Participant feedback -->
+  <FeedbackSection />
+
+  <!-- 6. About Richard (Deep Navy Ink section) -->
+  <section class="section surface-ink about-home-section" aria-labelledby="about-home-heading">
+    <div class="container grid-12 about-home-grid">
+      <div class="about-home-media">
+        <Picture
+          src={aboutPortraitImg}
+          alt="Richard K Franklin holding a microphone and session notes while addressing participants."
+          formats={['avif', 'webp']}
+          widths={[420, 640, 853]}
+          sizes="(max-width: 1023px) 100vw, 40vw"
+          class="about-home-portrait"
+        />
+      </div>
+
+      <div class="about-home-copy">
+        <h2 id="about-home-heading">{siteConfig.aboutOneLiner}</h2>
+        <ul class="about-facts">
+          <li>Over 10 years of leadership experience and delivering training programmes.</li>
+          <li>Aeronautical Engineering graduate and MBA.</li>
+          <li>Professional Trainer in Experiential Learning (IIPE Canada) and GOAL Facilitator.</li>
+        </ul>
+        <div class="about-home-actions">
+          <a href="/about" class="btn btn-on-ink">About Richard and his approach</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. How an engagement runs -->
+  <section class="section surface-mist process-section" aria-labelledby="process-heading">
+    <div class="container">
+      <div class="process-header">
+        <h2 id="process-heading">How an engagement runs</h2>
+        <p class="process-sub">
+          Clear preparation before the day, structured practice in the room, and practical actions to take back to work.
+        </p>
+      </div>
+
+      <ol class="process-steps grid-12">
+        {
+          siteConfig.engagementSteps.map((item) => (
+            <li class="process-step">
+              <span class="process-num">{item.step}</span>
+              <h3>{item.title}</h3>
+              <p class="process-detail">{item.detail}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- 8. Enquiry -->
+  <EnquirySection preselectedProgramme="Not sure" surface="white" />
+</BaseLayout>
+
+<style>
+  /* 1. Hero */
+  .hero-section {
+    padding-top: 2.5rem;
+    padding-bottom: 0;
+    overflow: hidden;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-section {
+      padding-top: 3.5rem;
+    }
+  }
+
+  .hero-grid {
+    align-items: end;
+  }
+
+  .hero-copy {
+    grid-column: span 12;
+    padding-bottom: 1.5rem;
+  }
+
+  .hero-media {
+    grid-column: span 12;
+    display: flex;
+    justify-content: center;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-copy {
+      grid-column: span 7;
+      padding-bottom: 4.5rem;
+      align-self: center;
+    }
+
+    .hero-media {
+      grid-column: span 5;
+      justify-content: flex-end;
+    }
+  }
+
+  .hero-subline {
+    margin-top: 1.25rem;
+    font-size: 1.1875rem;
+    line-height: 1.5;
+    max-width: 48ch;
+    color: rgba(255, 255, 255, 0.94);
+  }
+
+  .hero-actions {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+
+  .hero-secondary-link {
+    color: var(--color-white);
+  }
+
+  .hero-portrait {
+    width: 100%;
+    max-width: 430px;
+    height: auto;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  @media (max-width: 767px) {
+    /* Mobile layout: tight portrait crop, button visible without hunting */
+    .hero-copy {
+      padding-bottom: 1rem;
+    }
+
+    .hero-portrait {
+      max-width: 280px;
+      max-height: 290px;
+      object-fit: cover;
+      object-position: 50% 8%;
+    }
+  }
+
+  /* 2. Three routes (wide editorial rows) */
+  .routes-header {
+    max-width: 44rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .routes-intro {
+    margin-top: 0.75rem;
+    color: var(--color-muted-ink);
+  }
+
+  .routes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .route-row {
+    align-items: center;
+    padding-top: 2.5rem;
+    border-top: 2px solid var(--color-ink);
+  }
+
+  .route-row-media {
+    grid-column: span 12;
+    overflow: hidden;
+  }
+
+  .route-row-copy {
+    grid-column: span 12;
+  }
+
+  @media (min-width: 1024px) {
+    .route-row-media {
+      grid-column: span 6;
+    }
+
+    .route-row-copy {
+      grid-column: span 6;
+      padding-inline: 1.25rem;
+    }
+
+    .route-row-reverse .route-row-media {
+      order: 2;
+    }
+
+    .route-row-reverse .route-row-copy {
+      order: 1;
+    }
+  }
+
+  .route-photo-link {
+    display: block;
+    overflow: hidden;
+  }
+
+  .route-photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 200ms ease;
+  }
+
+  .route-photo-link:hover .route-photo,
+  .route-photo-link:focus-visible .route-photo {
+    transform: translateX(6px);
+  }
+
+  .route-problem-text {
+    margin-top: 0.875rem;
+    font-size: 1.1875rem;
+  }
+
+  .route-skills {
+    margin-top: 1rem;
+    color: var(--color-muted-ink);
+  }
+
+  .route-row-cta {
+    margin-top: 1.5rem;
+  }
+
+  /* 6. About Richard (Deep Navy) */
+  .about-home-grid {
+    align-items: center;
+  }
+
+  .about-home-media {
+    grid-column: span 12;
+  }
+
+  .about-home-copy {
+    grid-column: span 12;
+  }
+
+  @media (min-width: 1024px) {
+    .about-home-media {
+      grid-column: span 5;
+    }
+
+    .about-home-copy {
+      grid-column: span 7;
+      padding-left: 1.5rem;
+    }
+  }
+
+  .about-home-portrait {
+    width: 100%;
+    max-width: 440px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .about-facts {
+    margin: 1.75rem 0 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .about-home-actions {
+    margin-top: 2rem;
+  }
+
+  /* 7. How an engagement runs */
+  .process-header {
+    max-width: 44rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .process-sub {
+    margin-top: 0.75rem;
+    color: var(--color-muted-ink);
+  }
+
+  .process-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .process-step {
+    grid-column: span 12;
+    padding-top: 1.25rem;
+    border-top: 2px solid var(--color-ink);
+  }
+
+  @media (min-width: 768px) {
+    .process-step {
+      grid-column: span 6;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .process-step {
+      grid-column: span 3;
+    }
+  }
+
+  .process-num {
+    display: block;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.125rem;
+    color: var(--color-cobalt);
+    margin-bottom: 0.5rem;
+  }
+
+  .process-detail {
+    margin-top: 0.5rem;
+    color: var(--color-muted-ink);
+  }
+</style>

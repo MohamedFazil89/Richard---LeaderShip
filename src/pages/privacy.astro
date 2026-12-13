@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../data/siteConfig';
+---
+
+<BaseLayout
+  title={`Privacy Notice | ${siteConfig.name}`}
+  description="How enquiry form data is collected, used, stored and deleted on Richard K Franklin's website."
+  canonicalPath="/privacy"
+>
+  <section class="surface-ink privacy-hero">
+    <div class="container">
+      <h1>Privacy notice</h1>
+      <p class="privacy-sub">
+        How information submitted through this website's enquiry form is handled.
+      </p>
+    </div>
+  </section>
+
+  <section class="section surface-white">
+    <div class="container privacy-content">
+      <div class="privacy-block">
+        <h2>Who collects this information</h2>
+        <p>
+          This website is operated for {siteConfig.name} ({siteConfig.businessLocation}). You can reach us at <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a> or <a href={siteConfig.phoneHref}>{siteConfig.phoneDisplay}</a>.
+        </p>
+      </div>
+
+      <div class="privacy-block">
+        <h2>What we collect and why</h2>
+        <p>
+          When you submit the enquiry form, we collect your name, organisation, email address, contact number, selected programme of interest, and any optional notes you share about your team's challenge, group size or preferred month.
+        </p>
+        <p>
+          This information is used solely to review your training request, reply to your enquiry and prepare a relevant programme discussion. There are no pre-ticked marketing boxes, and your details are not added to any mailing list or sold to third parties.
+        </p>
+      </div>
+
+      <div class="privacy-block">
+        <h2>Storage and retention</h2>
+        <p>
+          Enquiry submissions are delivered by email and stored securely as an enquiry record so follow-up requests are not lost. Records are kept only for as long as needed to handle your enquiry and related training discussions.
+        </p>
+      </div>
+
+      <div class="privacy-block">
+        <h2>Your rights to access, withdraw or delete</h2>
+        <p>
+          In line with India’s Digital Personal Data Protection Rules, 2025, you may ask what information we hold from your enquiry, request a correction, withdraw consent, or ask for your enquiry record to be deleted at any time.
+        </p>
+        <p>
+          To do so, email <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a> with the subject line “Data deletion request” or call <a href={siteConfig.phoneHref}>{siteConfig.phoneDisplay}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .privacy-hero {
+    padding-block: 3rem;
+  }
+
+  .privacy-sub {
+    margin-top: 0.75rem;
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  .privacy-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+  }
+
+  .privacy-block h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .privacy-block p + p {
+    margin-top: 0.75rem;
+  }
+</style>

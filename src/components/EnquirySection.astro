@@ -1,0 +1,605 @@
+---
+import { siteConfig } from '../data/siteConfig';
+
+interface Props {
+  id?: string;
+  heading?: string;
+  preselectedProgramme?: 'Develop leaders' | 'Build teams' | 'Customer teams' | 'Not sure';
+  surface?: 'white' | 'mist';
+}
+
+const {
+  id = 'enquiry',
+  heading = 'Tell us what your team is finding hard.',
+  preselectedProgramme = 'Not sure',
+  surface = 'white',
+} = Astro.props;
+
+const programmeOptions = [
+  'Develop leaders',
+  'Build teams',
+  'Customer teams',
+  'Not sure',
+] as const;
+---
+
+<section
+  id={id}
+  class={`section surface-${surface} enquiry-section`}
+  aria-labelledby={`${id}-heading`}
+  data-enquiry-section
+>
+  <div class="container grid-12 enquiry-grid">
+    <div class="enquiry-sidebar">
+      <h2 id={`${id}-heading`}>{heading}</h2>
+      <p class="enquiry-lead">
+        Share your team size, location and what you want to shift. Richard replies {siteConfig.replyTime}.
+      </p>
+
+      <div class="direct-contacts">
+        <h3 class="direct-heading">Prefer to talk directly?</h3>
+        <ul class="direct-list">
+          <li>
+            <span class="direct-label small-text">Phone</span>
+            <a
+              href={siteConfig.phoneHref}
+              class="direct-value"
+              data-track="call"
+              data-track-location="enquiry-section"
+            >
+              {siteConfig.phoneDisplay}
+            </a>
+          </li>
+          {
+            siteConfig.whatsappConfirmed && (
+              <li>
+                <span class="direct-label small-text">WhatsApp</span>
+                <a
+                  href={siteConfig.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="direct-value"
+                  data-track="whatsapp"
+                  data-track-location="enquiry-section"
+                >
+                  Message on WhatsApp
+                </a>
+              </li>
+            )
+          }
+          <li>
+            <span class="direct-label small-text">Email</span>
+            <a href={`mailto:${siteConfig.email}`} class="direct-value">
+              {siteConfig.email}
+            </a>
+          </li>
+        </ul>
+
+        <div class="profile-download-box">
+          <a
+            href={siteConfig.profilePdfHref}
+            download
+            class="btn btn-outline"
+            data-track="profile_download"
+            data-track-location="enquiry-section"
+          >
+            {siteConfig.profilePdfLabel}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="enquiry-form-wrap">
+      <form
+        class="enquiry-form"
+        method="post"
+        action="/api/enquiry"
+        novalidate
+        data-enquiry-form
+        data-phone={siteConfig.phoneDisplay}
+        data-email={siteConfig.email}
+        data-reply-time={siteConfig.replyTime}
+      >
+        <div class="form-row-2">
+          <div class="field-group">
+            <label for={`${id}-name`} class="field-label">
+              Name <span aria-hidden="true">*</span>
+            </label>
+            <input
+              id={`${id}-name`}
+              name="name"
+              type="text"
+              autocomplete="name"
+              required
+              class="field-input"
+              aria-describedby={`${id}-name-error`}
+            />
+            <p id={`${id}-name-error`} class="field-error small-text" hidden></p>
+          </div>
+
+          <div class="field-group">
+            <label for={`${id}-organisation`} class="field-label">
+              Organisation <span aria-hidden="true">*</span>
+            </label>
+            <input
+              id={`${id}-organisation`}
+              name="organisation"
+              type="text"
+              autocomplete="organization"
+              required
+              class="field-input"
+              aria-describedby={`${id}-organisation-error`}
+            />
+            <p id={`${id}-organisation-error`} class="field-error small-text" hidden></p>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field-group">
+            <label for={`${id}-email`} class="field-label">
+              Work email <span aria-hidden="true">*</span>
+            </label>
+            <input
+              id={`${id}-email`}
+              name="email"
+              type="email"
+              inputmode="email"
+              autocomplete="email"
+              required
+              class="field-input"
+              aria-describedby={`${id}-email-error`}
+            />
+            <p id={`${id}-email-error`} class="field-error small-text" hidden></p>
+          </div>
+
+          <div class="field-group">
+            <label for={`${id}-phone`} class="field-label">
+              Contact number <span aria-hidden="true">*</span>
+            </label>
+            <input
+              id={`${id}-phone`}
+              name="phone"
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel"
+              placeholder="+91 98..."
+              required
+              class="field-input"
+              aria-describedby={`${id}-phone-error`}
+            />
+            <p id={`${id}-phone-error`} class="field-error small-text" hidden></p>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for={`${id}-programme`} class="field-label">
+            Programme of interest <span aria-hidden="true">*</span>
+          </label>
+          <select
+            id={`${id}-programme`}
+            name="programme"
+            required
+            class="field-input"
+            aria-describedby={`${id}-programme-error`}
+          >
+            {
+              programmeOptions.map((opt) => (
+                <option value={opt} selected={opt === preselectedProgramme}>
+                  {opt}
+                </option>
+              ))
+            }
+          </select>
+          <p id={`${id}-programme-error`} class="field-error small-text" hidden></p>
+        </div>
+
+        <div class="field-group">
+          <label for={`${id}-challenge`} class="field-label">
+            What is the team finding hard? <span class="optional-label small-text">(optional)</span>
+          </label>
+          <textarea
+            id={`${id}-challenge`}
+            name="challenge"
+            rows="3"
+            maxlength="1200"
+            class="field-input field-textarea"
+          ></textarea>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field-group">
+            <label for={`${id}-team-size`} class="field-label">
+              Team size <span class="optional-label small-text">(optional)</span>
+            </label>
+            <input
+              id={`${id}-team-size`}
+              name="teamSize"
+              type="text"
+              placeholder="e.g. 25 participants"
+              class="field-input"
+            />
+          </div>
+
+          <div class="field-group">
+            <label for={`${id}-month`} class="field-label">
+              Preferred month <span class="optional-label small-text">(optional)</span>
+            </label>
+            <input
+              id={`${id}-month`}
+              name="preferredMonth"
+              type="text"
+              placeholder="e.g. January or Q1"
+              class="field-input"
+            />
+          </div>
+        </div>
+
+        <!-- Honeypot field for spam protection -->
+        <div class="hp-field" aria-hidden="true">
+          <label for={`${id}-website`}>Leave this field blank</label>
+          <input
+            id={`${id}-website`}
+            name="website"
+            type="text"
+            tabindex="-1"
+            autocomplete="off"
+          />
+        </div>
+
+        <p class="privacy-notice small-text">
+          Your details are used only to respond to this training enquiry. No marketing list or automated newsletter. To update or delete your details, write to <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>. Read the full <a href="/privacy">privacy notice</a>.
+        </p>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" data-submit-btn>
+            Send enquiry
+          </button>
+        </div>
+
+        <div class="form-status form-status-success" role="status" aria-live="polite" hidden data-form-success>
+          <p class="status-title">Enquiry received.</p>
+          <p class="small-text" data-success-detail>
+            Thank you. Your enquiry has arrived and Richard will reply {siteConfig.replyTime}.
+          </p>
+        </div>
+
+        <div class="form-status form-status-error" role="alert" aria-live="assertive" hidden data-form-error>
+          <p class="status-title">Could not send your enquiry right now.</p>
+          <p class="small-text">
+            Your text has been kept above. Please try again, or contact Richard directly on <a href={siteConfig.phoneHref}>{siteConfig.phoneDisplay}</a> or <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.
+          </p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .enquiry-section {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .enquiry-grid {
+    align-items: start;
+  }
+
+  .enquiry-sidebar {
+    grid-column: span 12;
+  }
+
+  .enquiry-form-wrap {
+    grid-column: span 12;
+  }
+
+  @media (min-width: 1024px) {
+    .enquiry-sidebar {
+      grid-column: span 5;
+    }
+
+    .enquiry-form-wrap {
+      grid-column: span 7;
+    }
+  }
+
+  .enquiry-lead {
+    margin-top: 1rem;
+    color: var(--color-muted-ink);
+  }
+
+  .direct-contacts {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .direct-heading {
+    font-size: 1.125rem;
+    margin-bottom: 1rem;
+  }
+
+  .direct-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+
+  .direct-list li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .direct-label {
+    color: var(--color-muted-ink);
+  }
+
+  .direct-value {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+
+  .profile-download-box {
+    margin-top: 1.5rem;
+  }
+
+  .enquiry-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+    padding: 1.5rem;
+    border: 2px solid var(--color-ink);
+    background-color: var(--color-white);
+  }
+
+  @media (min-width: 768px) {
+    .enquiry-form {
+      padding: 2rem;
+    }
+  }
+
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.125rem;
+  }
+
+  @media (min-width: 640px) {
+    .form-row-2 {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  .field-label {
+    font-weight: 700;
+    font-size: 0.9375rem;
+    color: var(--color-ink);
+  }
+
+  .optional-label {
+    font-weight: 400;
+    color: var(--color-muted-ink);
+  }
+
+  .field-input {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.625rem 0.75rem;
+    border: 1.5px solid var(--color-ink);
+    border-radius: var(--radius-control);
+    background-color: var(--color-white);
+    color: var(--color-ink);
+  }
+
+  .field-input[aria-invalid='true'] {
+    border-color: var(--color-error);
+    border-width: 2px;
+  }
+
+  .field-textarea {
+    min-height: 96px;
+    resize: vertical;
+  }
+
+  .field-error {
+    color: var(--color-error);
+    font-weight: 600;
+  }
+
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .privacy-notice {
+    color: var(--color-muted-ink);
+  }
+
+  .form-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .form-status {
+    padding: 1rem 1.125rem;
+    border-radius: var(--radius-control);
+    border: 2px solid;
+  }
+
+  .form-status-success {
+    background-color: var(--color-success-bg);
+    border-color: var(--color-success);
+    color: var(--color-ink);
+  }
+
+  .form-status-error {
+    background-color: var(--color-error-bg);
+    border-color: var(--color-error);
+    color: var(--color-ink);
+  }
+
+  .status-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const forms = document.querySelectorAll('[data-enquiry-form]');
+    forms.forEach((form) => {
+      const submitBtn = form.querySelector('[data-submit-btn]');
+      const successBox = form.querySelector('[data-form-success]');
+      const errorBox = form.querySelector('[data-form-error]');
+
+      if (window.location.search.includes('sent=1') && successBox) {
+        successBox.hidden = false;
+      }
+
+      function setFieldError(name, message) {
+        const input = form.querySelector(`[name="${name}"]`);
+        if (!input) return;
+        const errId = input.getAttribute('aria-describedby');
+        const errEl = errId ? form.querySelector(`#${errId}`) : null;
+        if (message) {
+          input.setAttribute('aria-invalid', 'true');
+          if (errEl) {
+            errEl.textContent = message;
+            errEl.hidden = false;
+          }
+        } else {
+          input.removeAttribute('aria-invalid');
+          if (errEl) {
+            errEl.textContent = '';
+            errEl.hidden = true;
+          }
+        }
+      }
+
+      function validateForm() {
+        let firstInvalid = null;
+        const fields = [
+          {
+            name: 'name',
+            check: (v) => v.trim().length >= 2,
+            msg: 'Please enter your name.',
+          },
+          {
+            name: 'organisation',
+            check: (v) => v.trim().length >= 2,
+            msg: 'Please enter your organisation name.',
+          },
+          {
+            name: 'email',
+            check: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
+            msg: 'Please enter a valid email address.',
+          },
+          {
+            name: 'phone',
+            check: (v) => v.replace(/[^\d+]/g, '').length >= 8,
+            msg: 'Please enter a valid contact number (e.g. +91 98...).',
+          },
+          {
+            name: 'programme',
+            check: (v) => v.trim().length > 0,
+            msg: 'Please select a programme of interest.',
+          },
+        ];
+
+        fields.forEach((f) => {
+          const el = form.querySelector(`[name="${f.name}"]`);
+          const val = el ? el.value : '';
+          if (!f.check(val)) {
+            setFieldError(f.name, f.msg);
+            if (!firstInvalid) firstInvalid = el;
+          } else {
+            setFieldError(f.name, '');
+          }
+        });
+
+        if (firstInvalid) firstInvalid.focus();
+        return !firstInvalid;
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (successBox) successBox.hidden = true;
+        if (errorBox) errorBox.hidden = true;
+
+        if (!validateForm()) return;
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending...';
+        }
+
+        try {
+          const formData = new FormData(form);
+          const payload = Object.fromEntries(formData.entries());
+
+          const response = await fetch('/api/enquiry', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            body: JSON.stringify(payload),
+          });
+
+          const data = await response.json().catch(() => null);
+
+          if (!response.ok || !data || !data.ok) {
+            if (data && data.fieldErrors) {
+              Object.entries(data.fieldErrors).forEach(([field, msg]) => {
+                setFieldError(field, String(msg));
+              });
+              return;
+            }
+            if (errorBox) errorBox.hidden = false;
+            return;
+          }
+
+          if (successBox) {
+            successBox.hidden = false;
+            const detail = successBox.querySelector('[data-success-detail]');
+            if (detail && data.message) {
+              detail.textContent = data.message;
+            }
+          }
+
+          if (typeof window.trackSiteEvent === 'function') {
+            window.trackSiteEvent('form_sent', {
+              programme: String(payload.programme || ''),
+            });
+          }
+
+          form.reset();
+        } catch (_) {
+          // Preserve user input on network/server failure
+          if (errorBox) errorBox.hidden = false;
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send enquiry';
+          }
+        }
+      });
+    });
+  })();
+</script>
