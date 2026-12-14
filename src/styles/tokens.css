@@ -1,0 +1,56 @@
+:root {
+  color-scheme: dark light;
+
+  /* Default dark tokens (also matched by [data-theme='dark']) */
+  --bg: #081426;
+  --surface: #0f2140;
+  --text: #eef4ff;
+  --muted: #a9b8d0;
+  --line: #22365c;
+  --cobalt: #1f6bff;
+  --cobalt-hover: #3b7eff;
+  --on-cobalt: #ffffff;
+  --signal: #ffc62e;
+  --on-signal: #0b1f3a;
+  --logo-strip-bg: #ffffff;
+  --error: #ff6b6b;
+  --success: #3ddc97;
+
+  --font-sans: 'Mona Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --container-max: 1320px;
+  --gutter: clamp(1rem, 2.5vw, 2rem);
+  --nav-height: 72px;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #0b1f3a;
+  --muted: #4a5a75;
+  --line: #cdd6e4;
+  --cobalt: #0b5cc4;
+  --cobalt-hover: #08489c;
+  --on-cobalt: #ffffff;
+  --signal: #ffc62e;
+  --on-signal: #0b1f3a;
+  --logo-strip-bg: #ffffff;
+  --error: #b42318;
+  --success: #067647;
+}
+
+/* View Transitions API circular reveal from theme toggle button */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}

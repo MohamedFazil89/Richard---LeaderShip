@@ -1,0 +1,1275 @@
+---
+import EnquiryForm from './EnquiryForm';
+import type {
+  AboutContent,
+  ClientItem,
+  ContactFormContent,
+  FaqItem,
+  FormatItem,
+  ReviewItem,
+  SampleTaskItem,
+  SectionsContent,
+  SiteContent,
+  SkillGroup,
+} from '../lib/content';
+
+interface Props {
+  tasks: SampleTaskItem[];
+  skills: SkillGroup[];
+  formats: FormatItem[];
+  about: AboutContent;
+  clients: ClientItem[];
+  reviews: ReviewItem[];
+  faqs: FaqItem[];
+  sections: SectionsContent;
+  contactForm: ContactFormContent;
+  site: SiteContent;
+  enquirySent: boolean;
+}
+
+const { tasks, skills, formats, about, clients, reviews, faqs, sections, contactForm, site, enquirySent } = Astro.props;
+const visibleReviews = reviews.filter((review) => review.isPlaceholder || review.consentConfirmed === true);
+const confirmedCredentials = about.credentials.filter((credential) => credential.confirm);
+const formatPhone = site.contact.phone.replace(/[^\d+]/g, '');
+---
+
+<section class="task-band band section-pad" aria-labelledby="tasks-heading" data-task-section>
+  <div class="container grid-12">
+    <div class="editorial-heading col-12">
+      <h2 id="tasks-heading">{sections.tasks.heading}</h2>
+      <p>{sections.tasks.intro}</p>
+    </div>
+
+    <div class="task-filters col-12" role="group" aria-label={sections.tasks.filterLabel} hidden data-task-filters>
+      <button type="button" class="task-filter is-active" aria-pressed="true" data-task-filter="all">{sections.tasks.allLabel}</button>
+      <button type="button" class="task-filter" aria-pressed="false" data-task-filter="leadership">{sections.tasks.leadershipLabel}</button>
+      <button type="button" class="task-filter" aria-pressed="false" data-task-filter="team">{sections.tasks.teamLabel}</button>
+      <button type="button" class="task-filter" aria-pressed="false" data-task-filter="wellness">{sections.tasks.wellnessLabel}</button>
+    </div>
+
+    <div class="task-list col-12">
+      {tasks.map((task) => (
+        <article class="task-item" data-task-card data-task-pillar={task.pillar}>
+          <div class="task-image-frame img-duotone-wrap">
+            <img
+              src={task.image}
+              alt=""
+              class="task-image img-duotone"
+              width={task.imageWidth}
+              height={task.imageHeight}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="task-copy">
+            <h3>{task.title}</h3>
+            <p>{task.summary}</p>
+            <p class="task-builds"><span>{sections.tasks.buildsLabel}</span>{task.builds}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="skills-band band band-surface section-pad" aria-labelledby="skills-heading">
+  <div class="container grid-12">
+    <div class="editorial-heading col-12">
+      <h2 id="skills-heading">{sections.skills.heading}</h2>
+      <p>{sections.skills.intro}</p>
+    </div>
+    <div class="skill-groups col-12">
+      {skills.map((group) => (
+        <article class="skill-group" data-skill-card>
+          <h3>{group.group}</h3>
+          <ul>
+            {group.items.map((skill) => <li>{skill}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="formats-band band section-pad" aria-labelledby="formats-heading">
+  <div class="container grid-12">
+    <div class="editorial-heading col-12">
+      <h2 id="formats-heading">{sections.formats.heading}</h2>
+      <p>{sections.formats.intro}</p>
+    </div>
+    <div class="format-list col-12">
+      {formats.map((format, index) => (
+        <details class="format-entry" open={index === 0}>
+          <summary>
+            <span class="format-title">{format.title}</span>
+            <span class="format-length">{format.length}</span>
+            <span class="format-toggle" aria-hidden="true">+</span>
+          </summary>
+          <div class="format-detail">
+            <div>
+              <h3>{sections.formats.bestForLabel}</h3>
+              <p>{format.bestFor}</p>
+            </div>
+            <div>
+              <h3>{sections.formats.stepsLabel}</h3>
+              <ol>{format.steps.map((step) => <li>{step}</li>)}</ol>
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about-band band band-surface section-pad" aria-labelledby="about-heading">
+  <div class="container grid-12 about-layout">
+    <div class="about-image-wrap img-duotone-wrap col-5">
+      <img
+        src="/images/optimized/richard-mic-notes-cutout.webp"
+        alt={sections.about.imageAlt}
+        class="about-image img-duotone"
+        width={806}
+        height={1132}
+        loading="lazy"
+        decoding="async"
+      />
+      <span class="about-image-echo" aria-hidden="true"></span>
+    </div>
+    <div class="about-copy col-7">
+      <h2 id="about-heading">{sections.about.heading}</h2>
+      <p class="about-text">{about.text}</p>
+      <div class="about-stats">
+        {about.stats.map((stat) => (
+          <p><strong>{stat.value}{stat.suffix}</strong><span>{stat.label}</span></p>
+        ))}
+      </div>
+      {confirmedCredentials.length > 0 && (
+        <div class="about-credentials">
+          <h3>{sections.about.credentialsLabel}</h3>
+          <ul>{confirmedCredentials.map((credential) => <li>{credential.title}</li>)}</ul>
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="reviews-band band" aria-labelledby="reviews-heading" data-social-proof>
+  <div class="reviews-shell">
+    <header class="reviews-header">
+      <div class="editorial-heading">
+        <h2 id="reviews-heading">{sections.reviews.heading}</h2>
+        <p>{sections.reviews.intro}</p>
+      </div>
+    </header>
+  </div>
+
+  <div class="reviews-layout">
+      {visibleReviews.length > 0 && (
+        <div
+          class="review-track-viewport"
+          role="region"
+          aria-label={sections.reviews.accessibleLabel}
+          tabindex="0"
+          data-review-marquee
+        >
+          <div class="review-track" data-review-track>
+            {[0, 1].map((copy) => (
+              <ul
+                class="review-track-group"
+                data-review-duplicate={copy === 1 ? 'true' : undefined}
+                aria-hidden={copy === 1 ? 'true' : undefined}
+              >
+                {visibleReviews.map((review) => (
+                  <li class="review-item">
+                    <article class="review-card">
+                      {(review.isPlaceholder || review.rating !== undefined || review.relativeTime) && (
+                        <div class="review-meta">
+                          {review.isPlaceholder && <span class="review-placeholder">{sections.reviews.badgeLabel}</span>}
+                          {review.rating !== undefined && (
+                            <span class="review-stars" role="img" aria-label={`${review.rating} ${sections.reviews.ratingLabel}`}>
+                              {Array.from({ length: 5 }, (_, starIndex) => (
+                                <span class:list={['review-star', starIndex < (review.rating ?? 0) && 'is-filled']} aria-hidden="true">★</span>
+                              ))}
+                            </span>
+                          )}
+                          {review.relativeTime && <time class="review-time">{review.relativeTime}</time>}
+                        </div>
+                      )}
+                      {review.title && <h3 class="review-title">{review.title}</h3>}
+                      <blockquote class="review-quote"><p>{review.quote}</p></blockquote>
+                      <span class="review-divider" aria-hidden="true"></span>
+                      <footer class="review-credit">
+                        <strong>{review.name}</strong>
+                        {(review.role || review.company) && (
+                          <span>{review.role}{review.company ? `, ${review.company}` : ''}</span>
+                        )}
+                      </footer>
+                    </article>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
+      )}
+  </div>
+
+  <div class="logo-marquee" role="region" aria-label={site.clients.accessibleLabel} tabindex="0" data-logo-marquee>
+    <div class="logo-track" data-logo-track>
+      {[0, 1].map((copy) => (
+        <ul
+          class="logo-track-group"
+          data-logo-duplicate={copy === 1 ? 'true' : undefined}
+          aria-hidden={copy === 1 ? 'true' : undefined}
+        >
+          {clients.map((client) => (
+            <li class="logo-item">
+              <img
+                src={client.logo}
+                alt={copy === 0 ? client.name : ''}
+                width={client.logoWidth}
+                height={client.logoHeight}
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq-band band section-pad" aria-labelledby="faq-heading">
+  <div class="container grid-12">
+    <div class="editorial-heading col-12">
+      <h2 id="faq-heading">{sections.faq.heading}</h2>
+      <p>{sections.faq.intro}</p>
+    </div>
+    <div class="faq-list col-12">
+      {faqs.map((faq) => (
+        <details class="faq-entry">
+          <summary>
+            <span>{faq.q}</span>
+            <span class="faq-toggle" aria-hidden="true">+</span>
+          </summary>
+          <p>{faq.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact-band band band-surface section-pad" aria-labelledby="contact-heading">
+  <div class="container grid-12 contact-layout">
+    <div class="contact-heading col-12">
+      <h2 id="contact-heading">{sections.contact.heading}</h2>
+      <p>{sections.contact.intro}</p>
+    </div>
+    <div class="contact-details col-4">
+      <div class="contact-photo-wrap img-duotone-wrap">
+        <img
+          src="/images/optimized/richard-mic-notes-photo.webp"
+          alt=""
+          class="contact-photo img-duotone"
+          width={853}
+          height={1280}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      {site.contact.confirmed && (
+        <address class="contact-links">
+          <a href={`tel:${formatPhone}`}>{sections.contact.callLabel}<span>{site.contact.phone}</span></a>
+          <a href={`https://wa.me/${site.contact.whatsapp}`}>{sections.contact.whatsappLabel}<span>{site.contact.phone}</span></a>
+          <a href={`mailto:${site.contact.email}`}>{sections.contact.emailLabel}<span>{site.contact.email}</span></a>
+        </address>
+      )}
+      <p class="contact-privacy">{sections.contact.privacyNote} <a href="/privacy">{sections.contact.privacyLinkLabel}</a></p>
+    </div>
+    <div class="contact-form-wrap col-8">
+      <EnquiryForm client:visible content={contactForm} initialSuccess={enquirySent} />
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const skillCards = gsap.utils.toArray<HTMLElement>('[data-skill-card]');
+  const taskSection = document.querySelector<HTMLElement>('[data-task-section]');
+  const taskFilterGroup = taskSection?.querySelector<HTMLElement>('[data-task-filters]');
+  const taskFilters = Array.from(taskSection?.querySelectorAll<HTMLButtonElement>('[data-task-filter]') ?? []);
+  const taskCards = Array.from(taskSection?.querySelectorAll<HTMLElement>('[data-task-card]') ?? []);
+
+  if (skillCards.length && !reducedMotion.matches) {
+    const motion = gsap.matchMedia();
+    motion.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.fromTo(
+        skillCards,
+        { opacity: 0, y: 18 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.55,
+          stagger: 0.08,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: skillCards[0],
+            start: 'top 82%',
+            once: true,
+          },
+          immediateRender: false,
+        },
+      );
+    });
+  }
+
+  if (taskFilters.length && taskFilterGroup) taskFilterGroup.hidden = false;
+
+  taskFilters.forEach((filter) => {
+    filter.addEventListener('click', () => {
+      const selected = filter.dataset.taskFilter ?? 'all';
+      taskFilters.forEach((button) => {
+        const active = button === filter;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      taskCards.forEach((card) => {
+        const show = selected === 'all' || card.dataset.taskPillar === selected;
+        card.hidden = !show;
+        if (show && !reducedMotion.matches) {
+          gsap.fromTo(card, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.24, ease: 'power2.out', overwrite: true });
+        }
+      });
+    });
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const trigger = event.target.closest<HTMLElement>('[data-form-prefill]');
+    if (!trigger) return;
+    const message = document.querySelector<HTMLTextAreaElement>('#enquiry-message');
+    if (message) {
+      message.value = trigger.dataset.formPrefill ?? '';
+      message.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  });
+</script>
+
+<style>
+  .editorial-heading {
+    grid-column: 1 / -1;
+  }
+
+  .editorial-heading p,
+  .contact-heading p {
+    margin-top: 0.65rem;
+    color: var(--muted);
+  }
+
+  .task-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .task-filters[hidden] {
+    display: none !important;
+  }
+
+  .task-filter {
+    min-height: 48px;
+    padding: 0.6rem 1rem;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font-weight: 650;
+    cursor: pointer;
+  }
+
+  .task-filter.is-active {
+    border-bottom-color: var(--signal);
+    color: var(--text);
+  }
+
+  .task-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 var(--gutter);
+  }
+
+  .task-item {
+    min-width: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .task-item[hidden] {
+    display: none !important;
+  }
+
+  .task-image-frame {
+    height: clamp(150px, 17vw, 240px);
+    margin-bottom: 1rem;
+    clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+  }
+
+  .task-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .task-copy {
+    padding-bottom: 1.25rem;
+  }
+
+  .task-copy h3 {
+    margin-bottom: 0.35rem;
+  }
+
+  .task-copy p {
+    color: var(--muted);
+  }
+
+  .task-copy .task-builds {
+    display: flex;
+    flex-direction: column;
+    margin-top: 0.8rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.95rem;
+  }
+
+  .task-builds span {
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  .skill-groups {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .skill-group {
+    position: relative;
+    min-width: 0;
+    min-height: 220px;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--cobalt);
+    background: linear-gradient(145deg, rgba(31, 107, 255, 0.08), transparent 68%);
+  }
+
+  [data-theme='dark'] .skill-group {
+    border-top-color: var(--signal);
+    background: linear-gradient(145deg, rgba(31, 107, 255, 0.16), rgba(15, 33, 64, 0.24));
+  }
+
+  .skill-group h3 {
+    margin-bottom: 0.75rem;
+    color: var(--cobalt);
+    font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+    line-height: 1.2;
+  }
+
+  [data-theme='dark'] .skill-group h3 {
+    color: var(--signal);
+  }
+
+  .skill-group ul,
+  .about-credentials ul {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .skill-group li,
+  .about-credentials li {
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .format-list,
+  .faq-list {
+    border-top: 1px solid var(--line);
+  }
+
+  .format-entry,
+  .faq-entry {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .format-entry summary,
+  .faq-entry summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(120px, 0.45fr) 32px;
+    align-items: center;
+    gap: 1rem;
+    min-height: 76px;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .format-entry summary::-webkit-details-marker,
+  .faq-entry summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .format-title,
+  .faq-entry summary > span:first-child {
+    font-size: clamp(1.25rem, 2vw, 1.65rem);
+    font-weight: 700;
+  }
+
+  .format-length {
+    color: var(--muted);
+  }
+
+  .format-toggle,
+  .faq-toggle {
+    color: var(--cobalt);
+    font-size: 1.5rem;
+    text-align: center;
+    transition: transform 180ms ease;
+  }
+
+  [data-theme='dark'] .format-toggle,
+  [data-theme='dark'] .faq-toggle {
+    color: var(--signal);
+  }
+
+  details[open] .format-toggle,
+  details[open] .faq-toggle {
+    transform: rotate(45deg);
+  }
+
+  .format-detail {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 2rem;
+    padding: 0 2.5rem 1.5rem 0;
+  }
+
+  .format-detail h3 {
+    margin-bottom: 0.35rem;
+    font-size: 1rem;
+  }
+
+  .format-detail p,
+  .format-detail ol {
+    color: var(--muted);
+  }
+
+  .format-detail ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+
+  .about-layout {
+    align-items: center;
+  }
+
+  .about-image-wrap {
+    grid-column: span 5;
+    min-height: 420px;
+    overflow: visible;
+    clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+  }
+
+  .about-image {
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+    object-fit: contain;
+    object-position: center bottom;
+  }
+
+  .about-image-echo {
+    position: absolute;
+    inset: 9px;
+    border: 2px solid var(--signal);
+    clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+    pointer-events: none;
+  }
+
+  .about-copy {
+    grid-column: span 7;
+  }
+
+  .about-text {
+    margin-top: 1rem;
+    color: var(--muted);
+  }
+
+  .about-stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 1.5rem;
+    padding-block: 1rem;
+    border-block: 1px solid var(--line);
+  }
+
+  .about-stats p {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .about-stats strong {
+    color: var(--cobalt);
+    font-size: 2.5rem;
+    line-height: 1;
+  }
+
+  [data-theme='dark'] .about-stats strong {
+    color: var(--signal);
+  }
+
+  .about-stats span {
+    color: var(--muted);
+  }
+
+  .about-credentials {
+    margin-top: 1.5rem;
+  }
+
+  .about-credentials h3 {
+    margin-bottom: 0.6rem;
+    font-size: 1.1rem;
+  }
+
+  .reviews-band {
+    overflow: hidden;
+    padding-block: clamp(4rem, 5.5vw, 5.5rem);
+    border-bottom: 0;
+    background:
+      radial-gradient(ellipse 52% 38% at 44% 108%, rgba(11, 29, 66, 0.92), transparent 78%),
+      radial-gradient(ellipse 34% 26% at 68% 88%, rgba(11, 29, 66, 0.42), transparent 78%),
+      #06070a;
+    color: #fff;
+  }
+
+  .reviews-shell {
+    width: min(78vw, 1500px);
+    margin-inline: auto;
+  }
+
+  .reviews-header {
+    display: block;
+  }
+
+  .reviews-header .editorial-heading {
+    min-width: 0;
+  }
+
+  .reviews-header h2 {
+    color: #fff;
+    font-size: clamp(1.5rem, 2.4vw, 2.125rem);
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+  }
+
+  .reviews-header p {
+    max-width: 60ch;
+    margin-top: 0.625rem;
+    color: #7c818c;
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+
+  .reviews-band [hidden] {
+    display: none !important;
+  }
+
+  .reviews-layout {
+    width: 100%;
+    margin-top: 36px;
+  }
+
+  .review-card {
+    box-sizing: border-box;
+    height: 218px;
+    border-radius: 8px;
+    background: #fff;
+    color: #111318;
+  }
+
+  .review-track-viewport {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .review-track {
+    --review-duration: 70s;
+    display: flex;
+    width: max-content;
+    animation: review-travel var(--review-duration) linear infinite;
+    animation-play-state: paused;
+    will-change: transform;
+  }
+
+  .review-track-group,
+  .logo-track-group {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .review-item {
+    flex: 0 0 280px;
+  }
+
+  .review-card {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .review-meta {
+    display: flex;
+    min-height: 20px;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .review-placeholder {
+    overflow: hidden;
+    color: #666;
+    font-size: 0.6875rem;
+    font-weight: 650;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .review-stars {
+    display: flex;
+    gap: 2px;
+  }
+
+  .review-star {
+    display: grid;
+    width: 20px;
+    height: 20px;
+    place-items: center;
+    background: #e5e5e5;
+    color: #fff;
+    font-size: 0.75rem;
+    line-height: 1;
+  }
+
+  .review-star.is-filled {
+    background: #219653;
+  }
+
+  .review-time {
+    margin-left: auto;
+    color: #666;
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .review-title {
+    overflow: hidden;
+    margin-top: 18px;
+    color: #111318;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .review-quote {
+    margin: 18px 0 0;
+    color: #333;
+  }
+
+  .review-title + .review-quote {
+    margin-top: 12px;
+  }
+
+  .review-quote p {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .review-divider {
+    flex: 0 0 1px;
+    width: 80px;
+    margin-top: 14px;
+    background: #e5e5e5;
+  }
+
+  .review-credit {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    margin-top: 10px;
+    color: #111318;
+    font-size: 0.875rem;
+    line-height: 1.25;
+  }
+
+  .review-credit strong {
+    overflow: hidden;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .review-credit span {
+    overflow: hidden;
+    color: #666;
+    font-size: 0.75rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .logo-marquee {
+    width: 100%;
+    overflow: hidden;
+    margin-top: 56px;
+  }
+
+  .logo-track {
+    --marquee-duration: 70s;
+    display: flex;
+    width: max-content;
+    animation: logo-travel var(--marquee-duration) linear infinite;
+    animation-play-state: paused;
+    will-change: transform;
+  }
+
+  .logo-track-group {
+    gap: clamp(2.5rem, 4.85vw, 4.375rem);
+    padding-inline: clamp(1rem, 2vw, 2rem);
+  }
+
+  .logo-item {
+    display: grid;
+    width: 150px;
+    height: 44px;
+    flex: 0 0 150px;
+    place-items: center;
+  }
+
+  .logo-item img {
+    width: 100%;
+    max-width: 150px;
+    height: 44px;
+    object-fit: contain;
+    opacity: 0.75;
+  }
+
+  .reviews-band[data-motion-ready='true'] .logo-track,
+  .reviews-band[data-motion-ready='true'] .review-track {
+    animation-play-state: running;
+  }
+
+  @keyframes logo-travel {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes review-travel {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .faq-entry summary {
+    grid-template-columns: minmax(0, 1fr) 32px;
+  }
+
+  .faq-entry > p {
+    max-width: 68ch;
+    padding: 0 3rem 1.25rem 0;
+    color: var(--muted);
+  }
+
+  .contact-heading {
+    grid-column: 1 / -1;
+  }
+
+  .contact-details {
+    grid-column: span 4;
+  }
+
+  .contact-photo-wrap {
+    height: clamp(360px, 35vw, 520px);
+    clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+  }
+
+  .contact-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 12%;
+  }
+
+  .contact-links {
+    display: grid;
+    margin-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    font-style: normal;
+  }
+
+  .contact-links a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--line);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .contact-links span {
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-weight: 420;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-privacy {
+    margin-top: 1rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .contact-form-wrap {
+    grid-column: span 8;
+    min-width: 0;
+    padding-left: clamp(1rem, 2.5vw, 2rem);
+    border-left: 1px solid var(--line);
+  }
+
+  :global(.enquiry-form) {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  :global(.form-required-note) {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  :global(.form-grid) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1rem;
+  }
+
+  :global(.form-field) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    min-width: 0;
+  }
+
+  :global(.form-field-wide) {
+    grid-column: 1 / -1;
+  }
+
+  :global(.form-field label) {
+    font-size: 1rem;
+    font-weight: 650;
+  }
+
+  :global(.form-field label > span[aria-hidden='true']) {
+    color: var(--cobalt);
+  }
+
+  :global([data-theme='dark'] .form-field label > span[aria-hidden='true']) {
+    color: var(--signal);
+  }
+
+  :global(.optional-label) {
+    color: var(--muted);
+    font-weight: 420;
+  }
+
+  :global(.form-field input),
+  :global(.form-field select),
+  :global(.form-field textarea) {
+    width: 100%;
+    min-height: 52px;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--bg);
+    color: var(--text);
+    transition: border-color 160ms ease, background-color 160ms ease;
+  }
+
+  :global(.form-field input:hover),
+  :global(.form-field select:hover),
+  :global(.form-field textarea:hover) {
+    border-color: var(--muted);
+  }
+
+  :global(.form-field input[aria-invalid='true']),
+  :global(.form-field select[aria-invalid='true']),
+  :global(.form-field textarea[aria-invalid='true']) {
+    border-color: var(--error);
+  }
+
+  :global(.form-field textarea) {
+    min-height: 144px;
+    resize: vertical;
+  }
+
+  :global(.field-error) {
+    color: var(--error);
+    font-size: 0.875rem;
+  }
+
+  :global(.form-honeypot) {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  :global(.form-actions) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.25rem;
+  }
+
+  :global(.form-actions button:disabled) {
+    opacity: 0.7;
+    cursor: wait;
+  }
+
+  :global(.form-privacy) {
+    max-width: 48ch;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  :global(.form-status) {
+    min-height: 1.6em;
+    font-weight: 650;
+  }
+
+  :global(.form-status-success) {
+    color: var(--success);
+  }
+
+  :global(.form-status-error) {
+    color: var(--error);
+  }
+
+  @media (max-width: 900px) {
+    .skill-groups {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-image-wrap {
+      min-height: 320px;
+    }
+
+    .about-image {
+      min-height: 320px;
+    }
+
+    .contact-details {
+      grid-column: span 5;
+    }
+
+    .contact-form-wrap {
+      grid-column: span 7;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .task-list {
+      grid-template-columns: 1fr;
+    }
+
+    .task-image-frame {
+      height: 220px;
+    }
+
+    .skill-groups {
+      grid-template-columns: 1fr;
+    }
+
+    .skill-group,
+    .skill-group + .skill-group {
+      padding: 1rem 0;
+      border-right: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .skill-group:first-child {
+      border-top: 0;
+    }
+
+    .format-entry summary {
+      grid-template-columns: minmax(0, 1fr) 32px;
+      gap: 0.5rem;
+    }
+
+    .format-length {
+      grid-column: 1;
+      grid-row: 2;
+      margin-top: -1rem;
+    }
+
+    .format-toggle {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+
+    .format-detail {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      padding-right: 0;
+    }
+
+    .about-image-wrap,
+    .about-copy,
+    .contact-details,
+    .contact-form-wrap {
+      grid-column: 1 / -1;
+    }
+
+    .contact-form-wrap {
+      padding: 1.25rem 0 0;
+      border-top: 1px solid var(--line);
+      border-left: 0;
+    }
+
+    .about-image-wrap {
+      min-height: 300px;
+    }
+
+    .about-image {
+      min-height: 300px;
+    }
+
+    :global(.form-grid) {
+      grid-template-columns: 1fr;
+    }
+
+    :global(.form-field-wide) {
+      grid-column: auto;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1100px) {
+    .reviews-header h2 {
+      font-size: 1.875rem;
+    }
+
+    .review-item {
+      flex-basis: 260px;
+    }
+
+    .logo-item {
+      width: 136px;
+      height: 40px;
+      flex-basis: 136px;
+    }
+
+    .logo-item img {
+      height: 40px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .reviews-band {
+      padding-block: 3.5rem;
+    }
+
+    .reviews-shell {
+      width: calc(100% - 40px);
+    }
+
+    .reviews-header h2 {
+      font-size: 1.6rem;
+    }
+
+    .reviews-header p {
+      font-size: 1.0625rem;
+    }
+
+    .reviews-layout {
+      margin-top: 28px;
+    }
+
+    .review-track-viewport {
+      width: 100%;
+    }
+
+    .review-item {
+      flex-basis: min(80vw, 280px);
+    }
+
+    .logo-marquee {
+      margin-top: 40px;
+    }
+
+    .logo-track-group {
+      gap: 40px;
+      padding-inline: 0;
+    }
+
+    .logo-item {
+      width: 112px;
+      height: 28px;
+      flex-basis: 112px;
+    }
+
+    .logo-item img {
+      height: 28px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .review-track,
+    .logo-track {
+      width: max-content;
+      animation: none;
+      transform: none;
+      will-change: auto;
+    }
+
+    .review-track-viewport,
+    .logo-marquee {
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .review-track-group[data-review-duplicate='true'],
+    .logo-track-group[data-logo-duplicate='true'] {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Half day",
+    "length": "3 to 4 hours",
+    "bestFor": "One team, one challenge",
+    "steps": [
+      "Warm-up",
+      "Two tasks",
+      "Debrief",
+      "Actions"
+    ],
+    "confirm": true
+  },
+  {
+    "title": "Full-day outbound",
+    "length": "One day",
+    "bestFor": "Teamwork and leadership",
+    "steps": [
+      "Brief",
+      "Outdoor challenges",
+      "Debrief",
+      "Action plan"
+    ],
+    "confirm": true
+  },
+  {
+    "title": "Residential offsite",
+    "length": "2 days",
+    "bestFor": "Leadership groups",
+    "steps": [
+      "Arrive and align",
+      "Challenges",
+      "Reflection",
+      "Commitments"
+    ],
+    "confirm": true
+  },
+  {
+    "title": "Wellness series",
+    "length": "Recurring sessions",
+    "bestFor": "Ongoing energy and habits",
+    "steps": [
+      "Check-in",
+      "Movement",
+      "Team game",
+      "Check-out"
+    ],
+    "confirm": true
+  }
+]

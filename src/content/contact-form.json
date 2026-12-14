@@ -1,0 +1,34 @@
+{
+  "nameLabel": "Your name",
+  "organisationLabel": "Organisation",
+  "emailLabel": "Work email",
+  "phoneLabel": "Phone",
+  "interestLabel": "What would you like to work on?",
+  "messageLabel": "What is your team finding hard?",
+  "teamSizeLabel": "Team size",
+  "preferredMonthLabel": "Preferred month",
+  "optionalLabel": "Optional",
+  "requiredNote": "Fields marked * are required.",
+  "interestPlaceholder": "Select an area",
+  "interestOptions": [
+    { "value": "Leadership", "label": "Leadership" },
+    { "value": "Team building", "label": "Team building" },
+    { "value": "Wellness", "label": "Wellness" },
+    { "value": "Not sure", "label": "Not sure" }
+  ],
+  "submitLabel": "Send enquiry",
+  "sendingLabel": "Sending...",
+  "successMessage": "Thanks. I have your enquiry and will reply soon.",
+  "errorMessage": "I couldn't send that just now. Keep your details here and try again, or email me directly.",
+  "privacyNote": "I will use your details to respond to this enquiry and will not share them for another purpose.",
+  "privacyLinkLabel": "Read the privacy notice",
+  "honeypotLabel": "Leave this field empty",
+  "fieldErrors": {
+    "name": "Enter your name.",
+    "organisation": "Enter your organisation.",
+    "email": "Enter a valid work email.",
+    "phone": "Enter a valid phone number.",
+    "interest": "Choose an area of interest."
+  },
+  "serverError": "I could not save your enquiry. Please try again later."
+}

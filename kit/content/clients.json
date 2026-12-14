@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Grundfos",
+    "logo": "/images/logos/grundfos.png",
+    "show": true
+  },
+  {
+    "name": "Philips",
+    "logo": "/images/logos/philips.png",
+    "show": true
+  },
+  {
+    "name": "Fuji Electric",
+    "logo": "/images/logos/fuji-electric.png",
+    "show": true
+  },
+  {
+    "name": "HDFC",
+    "logo": "/images/logos/hdfc.png",
+    "show": true
+  },
+  {
+    "name": "XCMG",
+    "logo": "/images/logos/xcmg.png",
+    "show": true
+  },
+  {
+    "name": "Kanini",
+    "logo": "/images/logos/kanini.png",
+    "show": true
+  },
+  {
+    "name": "Finsigma",
+    "logo": "/images/logos/finsigma.png",
+    "show": true
+  },
+  {
+    "name": "Sargun Financial Services",
+    "logo": "/images/logos/sargun.png",
+    "show": true
+  },
+  {
+    "name": "Specsmakers",
+    "logo": "/images/logos/specsmakers.png",
+    "show": true
+  },
+  {
+    "name": "Shadithya Hospital",
+    "logo": "/images/logos/shadithya-hospital.png",
+    "show": true
+  },
+  {
+    "name": "Touchmark Descience",
+    "logo": "/images/logos/touchmark.png",
+    "show": true
+  },
+  {
+    "name": "Purple Pond",
+    "logo": "/images/logos/purple-pond.png",
+    "show": true
+  },
+  {
+    "name": "Hatch Interio",
+    "logo": "/images/logos/hatch-interio.png",
+    "show": true
+  },
+  {
+    "name": "Netway Prints",
+    "logo": "/images/logos/netway-prints.png",
+    "show": true
+  }
+]

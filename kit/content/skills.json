@@ -1,0 +1,35 @@
+[
+  {
+    "group": "Lead",
+    "items": [
+      "Leadership skills",
+      "Change management",
+      "Coaching and mentoring",
+      "Time management and productivity"
+    ]
+  },
+  {
+    "group": "Work together",
+    "items": [
+      "Team building and motivation",
+      "Interpersonal skills",
+      "Problem solving"
+    ]
+  },
+  {
+    "group": "Communicate and sell",
+    "items": [
+      "Sales and communication",
+      "Presentation skills",
+      "Customer relationship management",
+      "Cold calling and prospecting"
+    ]
+  },
+  {
+    "group": "Stay well",
+    "items": [
+      "Fitness coaching",
+      "Physical well-being"
+    ]
+  }
+]

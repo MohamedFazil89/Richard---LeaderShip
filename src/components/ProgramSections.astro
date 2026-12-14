@@ -1,0 +1,368 @@
+---
+import type { AudienceItem, PillarItem, SectionsContent } from '../lib/content';
+
+interface Props {
+  pillars: PillarItem[];
+  audience: AudienceItem[];
+  sections: SectionsContent;
+}
+
+const { pillars, audience, sections } = Astro.props;
+---
+
+<section id="programs" class="program-band band section-pad" aria-labelledby="program-heading" data-pillar-section>
+  <div class="container grid-12">
+    <div class="program-heading col-12">
+      <h2 id="program-heading">{sections.programs.heading}</h2>
+      <p>{sections.programs.intro}</p>
+    </div>
+
+    <div class="pillar-panels col-12">
+        {pillars.map((pillar, index) => (
+          <article
+            class:list={['pillar-panel', index % 2 === 1 && 'is-reversed']}
+            aria-labelledby={`pillar-${pillar.id}-heading`}
+          >
+            <div class="pillar-image-frame img-duotone-wrap">
+              <img
+                src={pillar.image}
+                alt=""
+                class="pillar-image img-duotone"
+                width={pillar.imageWidth}
+                height={pillar.imageHeight}
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="pillar-image-line" aria-hidden="true"></span>
+            </div>
+            <div class="pillar-copy">
+              <p class="pillar-kicker">{pillar.title}</p>
+              <h3 id={`pillar-${pillar.id}-heading`}>{pillar.line}</h3>
+              <p class="pillar-at-work"><span>{sections.programs.atWorkLabel}</span>{pillar.atWork}</p>
+            </div>
+          </article>
+        ))}
+    </div>
+  </div>
+</section>
+
+<section class="audience-band band band-cobalt section-pad" aria-labelledby="audience-heading" data-audience-section>
+  <div class="container grid-12">
+    <div class="audience-heading col-12">
+      <h2 id="audience-heading">{sections.audience.heading}</h2>
+      <p>{sections.audience.intro}</p>
+    </div>
+
+    <div class="audience-rows col-12">
+      {audience.map((person, index) => (
+        <article class:list={['audience-row', index === 0 && 'is-active']} data-audience-row data-audience-index={index}>
+          <button
+            type="button"
+            class="audience-trigger"
+            aria-expanded="true"
+            aria-controls={`audience-panel-${index}`}
+            data-audience-trigger
+            data-audience-index={index}
+          >
+            <span>{person.who}</span>
+            <span class="audience-trigger-mark" aria-hidden="true">+</span>
+          </button>
+          <div class="audience-panel" id={`audience-panel-${index}`} data-audience-panel>
+            <div>
+              <h3>{sections.audience.problemLabel}</h3>
+              <p>{person.pain}</p>
+            </div>
+            <div>
+              <h3>{sections.audience.whatILabel}</h3>
+              <p>{person.give}</p>
+            </div>
+            <a
+              class="btn btn-line audience-cta"
+              href="#contact"
+              data-form-prefill={`${person.pain}\n\n${person.give}`}
+            >
+              {sections.audience.contactLabel}
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .program-heading,
+  .audience-heading {
+    grid-column: 1 / -1;
+  }
+
+  .program-heading p,
+  .audience-heading p {
+    margin-top: 0.65rem;
+    color: var(--muted);
+  }
+
+  .pillar-panels {
+    display: grid;
+    gap: 0;
+    min-width: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .pillar-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.25rem, 3vw, 3rem);
+    min-height: 380px;
+    padding-block: 2rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .pillar-panel.is-reversed .pillar-image-frame {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .pillar-panel.is-reversed .pillar-copy {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .pillar-image-frame {
+    position: relative;
+    min-height: 330px;
+    height: 100%;
+    background: var(--cobalt);
+    clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+  }
+
+  .pillar-image {
+    width: 100%;
+    height: 100%;
+    min-height: 330px;
+    object-fit: cover;
+  }
+
+  .pillar-image-line {
+    position: absolute;
+    inset: 12px;
+    border: 1px solid var(--signal);
+    clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+    pointer-events: none;
+  }
+
+  .pillar-copy {
+    padding-block: 1rem;
+  }
+
+  .pillar-kicker {
+    margin-bottom: 1.25rem;
+    color: var(--signal);
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+
+  .pillar-copy h3 {
+    max-width: 18ch;
+    font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+    line-height: 1.04;
+  }
+
+  .pillar-at-work {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+  }
+
+  .pillar-at-work span {
+    color: var(--signal);
+    font-weight: 700;
+  }
+
+  .audience-band {
+    --audience-line: rgba(238, 244, 255, 0.2);
+  }
+
+  .audience-heading p {
+    color: var(--muted);
+  }
+
+  .audience-rows {
+    border-top: 1px solid var(--audience-line);
+  }
+
+  .audience-row {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0 var(--gutter);
+    padding-block: 1.25rem;
+    border-left: 2px solid transparent;
+    border-bottom: 1px solid var(--audience-line);
+  }
+
+  .audience-row.is-active {
+    border-left-color: var(--signal);
+    background: linear-gradient(100deg, rgba(31, 107, 255, 0.12), transparent 68%);
+  }
+
+  .audience-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    grid-column: 1 / span 4;
+    grid-row: 1;
+    align-self: start;
+    min-height: 56px;
+    padding: 0 1rem;
+    border: 0;
+    background: transparent;
+    color: var(--on-cobalt);
+    font: inherit;
+    font-size: clamp(1.2rem, 1.9vw, 1.65rem);
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .audience-trigger-mark {
+    font-size: 1.6rem;
+    transition: transform 180ms ease;
+  }
+
+  .audience-row.is-active .audience-trigger-mark {
+    transform: rotate(45deg);
+    color: var(--signal);
+  }
+
+  .audience-panel {
+    display: grid;
+    grid-column: 5 / -1;
+    grid-row: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 2rem;
+    align-self: center;
+    padding: 0 1.25rem;
+  }
+
+  .audience-panel h3 {
+    margin-bottom: 0.35rem;
+    color: var(--signal);
+    font-size: 1rem;
+  }
+
+  .audience-panel p {
+    color: var(--on-cobalt);
+  }
+
+  .audience-cta {
+    grid-column: 1 / -1;
+    justify-self: start;
+    border-color: var(--audience-line);
+    color: var(--on-cobalt);
+  }
+
+  .audience-cta:hover {
+    border-color: var(--signal);
+  }
+
+  .audience-panel[hidden] {
+    display: none !important;
+  }
+
+  @media (max-width: 900px) {
+    .pillar-panel {
+      min-height: 340px;
+    }
+
+    .pillar-image-frame,
+    .pillar-image {
+      min-height: 260px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .pillar-panel {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+      min-height: 0;
+      padding-block: 1rem 1.5rem;
+    }
+
+    .pillar-panel.is-reversed .pillar-image-frame,
+    .pillar-panel.is-reversed .pillar-copy {
+      grid-column: auto;
+      grid-row: auto;
+    }
+
+    .pillar-image-frame,
+    .pillar-image {
+      min-height: 240px;
+      max-height: 300px;
+    }
+
+    .pillar-copy h3 {
+      max-width: 22ch;
+    }
+
+    .pillar-at-work {
+      margin-top: 1rem;
+    }
+
+    .audience-panel {
+      grid-template-columns: 1fr;
+    }
+
+    .audience-trigger,
+    .audience-panel {
+      grid-column: 1 / -1;
+    }
+
+    .audience-panel {
+      grid-row: 2;
+      padding: 0 1rem;
+    }
+
+    .audience-trigger {
+      padding-inline: 1rem;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const audienceSection = document.querySelector<HTMLElement>('[data-audience-section]');
+  const audienceRows = gsap.utils.toArray<HTMLElement>('[data-audience-row]', audienceSection);
+  const audienceTriggers = gsap.utils.toArray<HTMLButtonElement>('[data-audience-trigger]', audienceSection);
+
+  if (audienceSection && audienceRows.length) {
+    audienceSection.dataset.enhanced = 'true';
+    const activateAudience = (index: number) => {
+      audienceRows.forEach((row, rowIndex) => {
+        const active = rowIndex === index;
+        row.classList.toggle('is-active', active);
+        const trigger = audienceTriggers[rowIndex];
+        trigger?.setAttribute('aria-expanded', String(active));
+        const panel = row.querySelector<HTMLElement>('[data-audience-panel]');
+        if (panel) {
+          panel.hidden = !active;
+          if (active && !reducedMotion.matches) {
+            gsap.fromTo(panel, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: 'power2.out', overwrite: true });
+          }
+        }
+      });
+    };
+    audienceTriggers.forEach((trigger, index) => {
+      trigger.addEventListener('click', () => activateAudience(index));
+    });
+    activateAudience(0);
+  }
+</script>

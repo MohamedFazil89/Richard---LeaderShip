@@ -1,0 +1,100 @@
+[
+  {
+    "name": "Grundfos",
+    "logo": "/images/logos/monochrome/grundfos.png",
+    "logoWidth": 278,
+    "logoHeight": 108,
+    "show": true
+  },
+  {
+    "name": "Philips",
+    "logo": "/images/logos/monochrome/philips.png",
+    "logoWidth": 361,
+    "logoHeight": 70,
+    "show": true
+  },
+  {
+    "name": "Fuji Electric",
+    "logo": "/images/logos/monochrome/fuji-electric.png",
+    "logoWidth": 175,
+    "logoHeight": 143,
+    "show": true
+  },
+  {
+    "name": "HDFC",
+    "logo": "/images/logos/monochrome/hdfc.png",
+    "logoWidth": 607,
+    "logoHeight": 174,
+    "show": true
+  },
+  {
+    "name": "XCMG",
+    "logo": "/images/logos/monochrome/xcmg.png",
+    "logoWidth": 368,
+    "logoHeight": 87,
+    "show": true
+  },
+  {
+    "name": "Kanini",
+    "logo": "/images/logos/monochrome/kanini.png",
+    "logoWidth": 407,
+    "logoHeight": 102,
+    "show": true
+  },
+  {
+    "name": "Finsigma",
+    "logo": "/images/logos/monochrome/finsigma.png",
+    "logoWidth": 196,
+    "logoHeight": 65,
+    "show": true
+  },
+  {
+    "name": "Sargun Financial Services",
+    "logo": "/images/logos/monochrome/sargun.png",
+    "logoWidth": 120,
+    "logoHeight": 138,
+    "show": true
+  },
+  {
+    "name": "Specsmakers",
+    "logo": "/images/logos/monochrome/specsmakers.png",
+    "logoWidth": 396,
+    "logoHeight": 37,
+    "show": true
+  },
+  {
+    "name": "Shadithya Hospital",
+    "logo": "/images/logos/monochrome/shadithya-hospital.png",
+    "logoWidth": 240,
+    "logoHeight": 147,
+    "show": true
+  },
+  {
+    "name": "Touchmark Descience",
+    "logo": "/images/logos/monochrome/touchmark.png",
+    "logoWidth": 311,
+    "logoHeight": 65,
+    "show": true
+  },
+  {
+    "name": "Purple Pond",
+    "logo": "/images/logos/monochrome/purple-pond.png",
+    "logoWidth": 350,
+    "logoHeight": 141,
+    "show": true
+  },
+  {
+    "name": "Hatch Interio",
+    "logo": "/images/logos/monochrome/hatch-interio.png",
+    "logoWidth": 124,
+    "logoHeight": 121,
+    "show": true
+  },
+  {
+    "name": "Netway Prints",
+    "logo": "/images/logos/monochrome/netway-prints.png",
+    "logoWidth": 269,
+    "logoHeight": 150,
+    "show": true
+  }
+]

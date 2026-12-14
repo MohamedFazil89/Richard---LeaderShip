@@ -1,0 +1,61 @@
+{
+  "name": "Richard K Yusuf",
+  "nav": [
+    [
+      "Home",
+      "#home"
+    ],
+    [
+      "About",
+      "#about"
+    ],
+    [
+      "Programs",
+      "#programs"
+    ],
+    [
+      "Activities",
+      "#play"
+    ],
+    [
+      "Reviews",
+      "#reviews"
+    ],
+    [
+      "FAQ",
+      "#faq"
+    ],
+    [
+      "Contact",
+      "#contact"
+    ]
+  ],
+  "hero": {
+    "headline": "Leadership, team\nbuilding and\nwellness your people\ntake back to work.",
+    "sub": "I’m Richard K Yusuf. I help founders, HR and L&D teams build stronger people through games, movement and honest conversation.",
+    "primary": "Plan a session with me",
+    "secondary": "See the practice",
+    "video": "/video/hero.mp4",
+    "videoPoster": "/images/activity/conference-talk.jpg",
+    "videoFallback": "Showreel placeholder",
+    "videoReadyLabel": "Showreel",
+    "imageDescription": "Richard K Yusuf leading a team session",
+    "experienceYears": 12,
+    "experienceLabel": "years of experience"
+  },
+  "clients": {
+    "accessibleLabel": "Client logos"
+  },
+  "play": {
+    "heading": "See the practice. Take it back to work.",
+    "intro": "Four quick glimpses of team challenges and the skills they build at work.",
+    "ctaMessage": "I’d like to discuss a team session and what my team should practise."
+  },
+  "contact": {
+    "phone": "+91 84284 33995",
+    "email": "richsamyaero12@gmail.com",
+    "whatsapp": "918428433995",
+    "confirmed": false
+  },
+  "closing": "Tell me what your team is finding hard."
+}

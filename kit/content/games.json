@@ -1,0 +1,58 @@
+[
+  {
+    "id": "tilt-together",
+    "title": "Tilt together",
+    "mechanic": "balance",
+    "hook": "Can you get the ball home when you only hold one corner?",
+    "controls": "Drag your corner, or use the arrow keys. Press Call to coordinate.",
+    "durationSec": 45,
+    "debrief": {
+      "happened": "You could not do it alone.",
+      "ask": "Who gave directions, and who listened?",
+      "atWork": "Shared goals need one clear voice and many honest signals."
+    },
+    "confirm": true
+  },
+  {
+    "id": "build-the-bridge",
+    "title": "Build the bridge",
+    "mechanic": "sequence",
+    "hook": "Plan first, or start now?",
+    "controls": "Choose a start, then place each piece.",
+    "durationSec": 45,
+    "debrief": {
+      "happened": "Your first choice shaped the whole build.",
+      "ask": "What did you agree before you began?",
+      "atWork": "Five minutes on roles saves an hour of rework."
+    },
+    "confirm": true
+  },
+  {
+    "id": "walk-as-one",
+    "title": "Walk as one",
+    "mechanic": "rhythm",
+    "hook": "Keep five people in step.",
+    "controls": "Tap or press Space on the beat. Turn on Call the count for help.",
+    "durationSec": 30,
+    "debrief": {
+      "happened": "One late step moved everyone.",
+      "ask": "What kept you in rhythm?",
+      "atWork": "Hand-offs work when the timing is said out loud."
+    },
+    "confirm": true
+  },
+  {
+    "id": "lift-level",
+    "title": "Lift level",
+    "mechanic": "hold",
+    "hook": "Lower it together. Don’t let it tip.",
+    "controls": "Hold to lower your end, release to wait.",
+    "durationSec": 30,
+    "debrief": {
+      "happened": "Going fast on your side tipped the team.",
+      "ask": "When did you slow down for someone else?",
+      "atWork": "Progress is the pace of the whole team."
+    },
+    "confirm": true
+  }
+]

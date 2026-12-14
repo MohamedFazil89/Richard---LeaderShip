@@ -1,0 +1,198 @@
+[
+  {
+    "id": "sample-01",
+    "quote": "The debrief helped us talk about things we usually skip.",
+    "name": "Sample reviewer 1",
+    "role": "HR Manager",
+    "company": "Sample company",
+    "isPlaceholder": true
+  },
+  {
+    "id": "sample-02",
+    "quote": "My leads started owning decisions instead of waiting for me.",
+    "name": "Sample reviewer 2",
+    "role": "Founder",
+    "company": "Sample company",
+    "isPlaceholder": true
+  },
+  {
+    "id": "sample-03",
+    "quote": "People practised it, so they remembered it.",
+    "name": "Sample reviewer 3",
+    "role": "L&D Lead",
+    "company": "Sample company",
+    "isPlaceholder": true
+  },
+  {
+    "id": "sample-04",
+    "quote": "The holed sheet task showed us our hand-off problem in minutes.",
+    "name": "Sample reviewer 4",
+    "role": "Operations Head",
+    "company": "Sample company",
+    "isPlaceholder": true
+  },
+  {
+    "id": "sample-05",
+    "quote": "Even our quiet members had a clear role.",
+    "name": "Sample reviewer 5",
+    "role": "Team Leader",
+    "company": "Sample company",
+    "isPlaceholder": true
+  },
+  {
+    "id": "sample-06",
+    "quote": "The communication drills felt like real client calls.",
+    "name": "Sample reviewer 6",
+    "role": "Sales Manager",
+    "company": "Sample company",
+    "isPlaceholder": true
+  },
+  {
+    "id": "sample-07",
+    "quote": "Planning was simple and the day ran smoothly.",
+    "name": "Sample reviewer 7",
+    "role": "HR Business Partner",
+    "company": "Sample company",
+    "isPlaceholder": true
+  },
+  {
+    "id": "sample-08",
+    "quote": "Energetic, but every activity had a point.",
+    "name": "Sample reviewer 8",
+    "role": "CEO",
+    "company": "Sample company",
+    "isPlaceholder": true
+  },
+  {
+    "id": "sample-09",
+    "quote": "We now agree on roles before we start.",
+    "name": "Sample reviewer 9",
+    "role": "Project Manager",
+    "company": "Sample company",
+    "isPlaceholder": true
+  },
+  {
+    "id": "sample-10",
+    "quote": "Richard read the room well and adjusted the pace.",
+    "name": "Sample reviewer 10",
+    "role": "Department Head",
+    "company": "Sample company",
+    "isPlaceholder": true
+  },
+  {
+    "id": "sample-11",
+    "quote": "Feedback from the group was the best we’ve had this year.",
+    "name": "Sample reviewer 11",
+    "role": "Talent Manager",
+    "company": "Sample company",
+    "isPlaceholder": true
+  },
+  {
+    "id": "sample-12",
+    "quote": "Simple tasks, strong lessons.",
+    "name": "Sample reviewer 12",
+    "role": "Plant Supervisor",
+    "company": "Sample company",
+    "isPlaceholder": true
+  },
+  {
+    "id": "sample-13",
+    "quote": "I liked that nobody was singled out.",
+    "name": "Sample reviewer 13",
+    "role": "Customer Success Lead",
+    "company": "Sample company",
+    "isPlaceholder": true
+  },
+  {
+    "id": "sample-14",
+    "quote": "It helped two teams finally work as one.",
+    "name": "Sample reviewer 14",
+    "role": "Co-founder",
+    "company": "Sample company",
+    "isPlaceholder": true
+  },
+  {
+    "id": "sample-15",
+    "quote": "The wellness segment reset everyone’s energy.",
+    "name": "Sample reviewer 15",
+    "role": "HR Executive",
+    "company": "Sample company",
+    "isPlaceholder": true
+  },
+  {
+    "id": "sample-16",
+    "quote": "A good mix of movement and reflection.",
+    "name": "Sample reviewer 16",
+    "role": "Engineering Manager",
+    "company": "Sample company",
+    "isPlaceholder": true
+  },
+  {
+    "id": "sample-17",
+    "quote": "We left with three actions we could actually do.",
+    "name": "Sample reviewer 17",
+    "role": "Branch Manager",
+    "company": "Sample company",
+    "isPlaceholder": true
+  },
+  {
+    "id": "sample-18",
+    "quote": "Clear instructions and great facilitation.",
+    "name": "Sample reviewer 18",
+    "role": "Training Coordinator",
+    "company": "Sample company",
+    "isPlaceholder": true
+  },
+  {
+    "id": "sample-19",
+    "quote": "I saw strengths in my team I had missed.",
+    "name": "Sample reviewer 19",
+    "role": "Marketing Head",
+    "company": "Sample company",
+    "isPlaceholder": true
+  },
+  {
+    "id": "sample-20",
+    "quote": "I learned to ask before I assume.",
+    "name": "Sample reviewer 20",
+    "role": "New Manager",
+    "company": "Sample company",
+    "isPlaceholder": true
+  },
+  {
+    "id": "real-1",
+    "quote": "Excellent learning...the way of conveying the philosophical ideology and how we should not judge a person by a first glance…",
+    "name": "Mohamed Fazil n",
+    "role": "Participant",
+    "company": "",
+    "isPlaceholder": false,
+    "consentConfirmed": false
+  },
+  {
+    "id": "real-2",
+    "quote": "Thanks for the session. it was very useful and fun filled activities. Keep doing this.",
+    "name": "Vinoli.V",
+    "role": "Participant",
+    "company": "",
+    "isPlaceholder": false,
+    "consentConfirmed": false
+  },
+  {
+    "id": "real-3",
+    "quote": "For me, it was a very engaging, fun, and informative learning session. It was really interesting.",
+    "name": "Madhu naidu",
+    "role": "Participant",
+    "company": "",
+    "isPlaceholder": false,
+    "consentConfirmed": false
+  },
+  {
+    "id": "real-4",
+    "quote": "The session was great. I enjoyed it thoroughly. It was very thoughtful and engaging.",
+    "name": "Lakshya D",
+    "role": "Participant",
+    "company": "",
+    "isPlaceholder": false,
+    "consentConfirmed": false
+  }
+]

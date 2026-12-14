@@ -1,14 +1,11 @@
-import { t as __exportAll } from "./chunks/rolldown-runtime_DDiSkeHB.mjs";
-import { C as LocalsReassigned, F as NoMatchingStaticPathFound, G as SessionStorageSaveError, H as ResponseSentError, K as StaticClientAddressNotAvailable, L as PageNumberParamNotFound, M as NoManifestAvailable, R as PrerenderClientAddressNotAvailable, S as LocalsNotAnObject, T as MiddlewareNotAResponse, U as RewriteWithBodyUsed, V as ReservedSlotName, W as SessionStorageInitError, a as ActionsReturnedInvalidDataError, c as ClientAddressNotAvailable, g as GetStaticPathsRequired, h as GetStaticPathsInvalidRouteParam, i as ActionNotFoundError, l as EndpointDidNotReturnAResponse, m as GetStaticPathsExpectedParams, n as AstroError, o as AstroResponseHeadersReassigned, p as ForbiddenRewrite, r as isAstroError, s as CacheNotEnabled, t as path_exports, v as InvalidGetStaticPathsEntry, w as MiddlewareNoDataOrNextCalled, y as InvalidGetStaticPathsReturn, z as PrerenderDynamicEndpointPathCollide } from "./chunks/path_xfbJwJTY.mjs";
-import { C as generateCspDigest, S as decryptString, _ as isRoute3xx, a as renderJSX, b as resolvePortableKey, d as renderSlotToString, f as isRenderTemplateResult, g as markHTMLString, h as isAstroComponentFactory, i as renderPage, l as SlotString, m as isRenderInstruction, n as AstroIntegrationLogger, o as renderComponent, p as renderTemplate, r as astroToRuntimeLogger, s as chunkToString, t as createConsoleLogger, u as createSlotValueFromString, v as isRoute404, w as normalizeCspResourceEntry, x as decodeKey, y as isRoute500 } from "./chunks/console_VFEed0EO.mjs";
+import { t as __exportAll } from "./chunks/rolldown-runtime_D3KUYPsf.mjs";
+import { $ as NoMatchingStaticPathFound, B as LocalsNotAnObject, C as ActionsReturnedInvalidDataError, D as EndpointDidNotReturnAResponse, E as ClientAddressNotAvailable, H as MiddlewareNoDataOrNextCalled, I as InvalidGetStaticPathsEntry, L as InvalidGetStaticPathsReturn, M as GetStaticPathsExpectedParams, N as GetStaticPathsInvalidRouteParam, P as GetStaticPathsRequired, S as ActionNotFoundError, T as CacheNotEnabled, U as MiddlewareNotAResponse, V as LocalsReassigned, X as NoManifestAvailable, _ as slash, a as collapseDuplicateSlashes, at as ReservedSlotName, b as AstroError, c as hasFileExtension$1, ct as SessionStorageInitError, f as joinPaths, g as removeTrailingForwardSlash$1, i as collapseDuplicateLeadingSlashes, j as ForbiddenRewrite, l as isInternalPath$1, lt as SessionStorageSaveError, m as removeLeadingForwardSlash, n as matchOrigin, nt as PrerenderClientAddressNotAvailable, o as collapseDuplicateTrailingSlashes, ot as ResponseSentError, p as prependForwardSlash$1, r as appendForwardSlash$1, rt as PrerenderDynamicEndpointPathCollide, s as fileExtension, st as RewriteWithBodyUsed, tt as PageNumberParamNotFound, ut as StaticClientAddressNotAvailable, v as stripRequestBase, w as AstroResponseHeadersReassigned, x as isAstroError, y as trimSlashes } from "./chunks/remote_OzXLrlhk.mjs";
+import { C as generateCspDigest, S as decryptString, _ as isRoute3xx, a as renderJSX, b as resolvePortableKey, d as renderSlotToString, f as isRenderTemplateResult, g as markHTMLString, h as isAstroComponentFactory, i as renderPage, l as SlotString, m as isRenderInstruction, n as AstroIntegrationLogger, o as renderComponent, p as renderTemplate, r as astroToRuntimeLogger, s as chunkToString, t as createConsoleLogger, u as createSlotValueFromString, v as isRoute404, w as normalizeCspResourceEntry, x as decodeKey, y as isRoute500 } from "./chunks/console_CHwRivzg.mjs";
 import { parse, stringify as stringify$1, unflatten as unflatten$1 } from "devalue";
 import colors from "piccolore";
-import { appendForwardSlash as appendForwardSlash$1, collapseDuplicateLeadingSlashes, collapseDuplicateSlashes, collapseDuplicateTrailingSlashes, hasFileExtension, isInternalPath, joinPaths as joinPaths$3, prependForwardSlash as prependForwardSlash$4, removeLeadingForwardSlash, removeTrailingForwardSlash as removeTrailingForwardSlash$4, stripRequestBase } from "@astrojs/internal-helpers/path";
 import { parseCookie, stringifySetCookie } from "cookie";
 import { escape } from "html-escaper";
 import { createStorage } from "unstorage";
-import { matchOrigin } from "@astrojs/internal-helpers/remote";
-import { FORBIDDEN_PATH_KEYS } from "@astrojs/internal-helpers/object";
 import { AsyncLocalStorage } from "node:async_hooks";
 import fs, { createReadStream } from "node:fs";
 import path from "node:path";
@@ -269,11 +266,11 @@ var renderers = [];
 	}
 ].map(deserializeRouteInfo);
 // \0virtual:astro:pages
-var _page0 = () => import("./chunks/node_CAzR9_pN.mjs").then((n) => n.t);
-var _page1 = () => import("./chunks/enquiry_Erp71SXF.mjs");
+var _page0 = () => import("./chunks/node_8KmiGNtv.mjs").then((n) => n.t);
+var _page1 = () => import("./chunks/enquiry_oyy-qhS9.mjs");
 var pageMap = /* @__PURE__ */ new Map([["node_modules/astro/dist/assets/endpoint/node.js", _page0], ["src/pages/api/enquiry.ts", _page1]]);
 // \0virtual:astro:manifest
-var _manifest = deserializeManifest({"rootDir":"../../","cacheDir":"../../node_modules/.astro/","outDir":"../","srcDir":"../../src/","publicDir":"../../public/","buildClientDir":"../client/","buildServerDir":"./","adapterName":"@astrojs/node","assetsDir":"_astro","routes":[{"file":"","links":[],"scripts":[],"styles":[],"routeData":{"type":"page","component":"_server-islands.astro","params":["name"],"segments":[[{"content":"_server-islands","dynamic":false,"spread":false}],[{"content":"name","dynamic":true,"spread":false}]],"pattern":"^\\/_server-islands\\/([^/]+?)\\/?$","prerender":false,"isIndex":false,"fallbackRoutes":[],"route":"/_server-islands/[name]","origin":"internal","distURL":[],"_meta":{"trailingSlash":"ignore"}}},{"file":"","links":[],"scripts":[],"styles":[],"routeData":{"route":"/_image","component":"node_modules/astro/dist/assets/endpoint/node.js","params":[],"pathname":"/_image","pattern":"^\\/_image\\/?$","segments":[[{"content":"_image","dynamic":false,"spread":false}]],"type":"endpoint","prerender":false,"fallbackRoutes":[],"distURL":[],"isIndex":false,"origin":"internal","_meta":{"trailingSlash":"ignore"}}},{"file":"","links":[],"scripts":[],"styles":[],"routeData":{"route":"/about","isIndex":false,"type":"page","pattern":"^\\/about\\/?$","segments":[[{"content":"about","dynamic":false,"spread":false}]],"params":[],"component":"src/pages/about.astro","pathname":"/about","prerender":true,"fallbackRoutes":[],"distURL":[],"origin":"project","_meta":{"trailingSlash":"ignore"}}},{"file":"","links":[],"scripts":[],"styles":[],"routeData":{"route":"/api/enquiry","isIndex":false,"type":"endpoint","pattern":"^\\/api\\/enquiry\\/?$","segments":[[{"content":"api","dynamic":false,"spread":false}],[{"content":"enquiry","dynamic":false,"spread":false}]],"params":[],"component":"src/pages/api/enquiry.ts","pathname":"/api/enquiry","prerender":false,"fallbackRoutes":[],"distURL":[],"origin":"project","_meta":{"trailingSlash":"ignore"}}},{"file":"","links":[],"scripts":[],"styles":[],"routeData":{"route":"/contact","isIndex":false,"type":"page","pattern":"^\\/contact\\/?$","segments":[[{"content":"contact","dynamic":false,"spread":false}]],"params":[],"component":"src/pages/contact.astro","pathname":"/contact","prerender":true,"fallbackRoutes":[],"distURL":[],"origin":"project","_meta":{"trailingSlash":"ignore"}}},{"file":"","links":[],"scripts":[],"styles":[],"routeData":{"route":"/customer-teams","isIndex":false,"type":"page","pattern":"^\\/customer-teams\\/?$","segments":[[{"content":"customer-teams","dynamic":false,"spread":false}]],"params":[],"component":"src/pages/customer-teams.astro","pathname":"/customer-teams","prerender":true,"fallbackRoutes":[],"distURL":[],"origin":"project","_meta":{"trailingSlash":"ignore"}}},{"file":"","links":[],"scripts":[],"styles":[],"routeData":{"route":"/leadership","isIndex":false,"type":"page","pattern":"^\\/leadership\\/?$","segments":[[{"content":"leadership","dynamic":false,"spread":false}]],"params":[],"component":"src/pages/leadership.astro","pathname":"/leadership","prerender":true,"fallbackRoutes":[],"distURL":[],"origin":"project","_meta":{"trailingSlash":"ignore"}}},{"file":"","links":[],"scripts":[],"styles":[],"routeData":{"route":"/privacy","isIndex":false,"type":"page","pattern":"^\\/privacy\\/?$","segments":[[{"content":"privacy","dynamic":false,"spread":false}]],"params":[],"component":"src/pages/privacy.astro","pathname":"/privacy","prerender":true,"fallbackRoutes":[],"distURL":[],"origin":"project","_meta":{"trailingSlash":"ignore"}}},{"file":"","links":[],"scripts":[],"styles":[],"routeData":{"route":"/teams","isIndex":false,"type":"page","pattern":"^\\/teams\\/?$","segments":[[{"content":"teams","dynamic":false,"spread":false}]],"params":[],"component":"src/pages/teams.astro","pathname":"/teams","prerender":true,"fallbackRoutes":[],"distURL":[],"origin":"project","_meta":{"trailingSlash":"ignore"}}},{"file":"","links":[],"scripts":[],"styles":[],"routeData":{"route":"/","isIndex":true,"type":"page","pattern":"^\\/$","segments":[],"params":[],"component":"src/pages/index.astro","pathname":"/","prerender":true,"fallbackRoutes":[],"distURL":[],"origin":"project","_meta":{"trailingSlash":"ignore"}}}],"serverLike":true,"middlewareMode":"classic","site":"https://richardkfranklin.example","base":"/","serverIslandRoutePrefix":"/_server-islands/","trailingSlash":"ignore","compressHTML":true,"componentMetadata":[["/src/pages/customer-teams.astro",{"propagation":"none","containsHead":true}],["/src/pages/leadership.astro",{"propagation":"none","containsHead":true}],["/src/pages/teams.astro",{"propagation":"none","containsHead":true}],["/src/pages/about.astro",{"propagation":"none","containsHead":true}],["/src/pages/contact.astro",{"propagation":"none","containsHead":true}],["/src/pages/index.astro",{"propagation":"none","containsHead":true}],["/src/pages/privacy.astro",{"propagation":"none","containsHead":true}]],"renderers":[],"clientDirectives":[["idle","(function(){let e=(e,t)=>{let n=async()=>{await(await e())()},r=typeof t.value==`object`?t.value:void 0,i={timeout:r==null?void 0:r.timeout};`requestIdleCallback`in window?window.requestIdleCallback(n,i):setTimeout(n,i.timeout||200)};(self.Astro||(self.Astro={})).idle=e,window.dispatchEvent(new Event(`astro:idle`))})();"],["load","(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).load=e,window.dispatchEvent(new Event(`astro:load`))})();"],["media","(function(){let e=(e,t)=>{let n=async()=>{await(await e())()};if(t.value){let e=matchMedia(t.value);e.matches?n():e.addEventListener(`change`,n,{once:!0})}};(self.Astro||(self.Astro={})).media=e,window.dispatchEvent(new Event(`astro:media`))})();"],["only","(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).only=e,window.dispatchEvent(new Event(`astro:only`))})();"],["visible","(function(){let e=(e,t,n)=>{let r=async()=>{await(await e())()},i=typeof t.value==`object`?t.value:void 0,a={rootMargin:i==null?void 0:i.rootMargin},o=new IntersectionObserver(e=>{for(let t of e)if(t.isIntersecting){o.disconnect(),r();break}},a);for(let e of n.children)o.observe(e)};(self.Astro||(self.Astro={})).visible=e,window.dispatchEvent(new Event(`astro:visible`))})();"]],"entryModules":{"\u0000noop-middleware":"virtual_astro_middleware.mjs","\u0000virtual:astro:server-island-manifest":"chunks/_virtual_astro_server-island-manifest_BhTW5IeR.mjs","\u0000virtual:astro:session-driver":"chunks/_virtual_astro_session-driver_HzKX7Wn1.mjs","\u0000virtual:astro:actions/noop-entrypoint":"chunks/noop-entrypoint_CxXy0p4B.mjs","/node_modules/astro/dist/assets/services/sharp.js":"chunks/sharp_D_4Ekx6p.mjs","@astrojs/node/server.js":"entry.mjs","\u0000virtual:astro:page:src/pages/api/enquiry@_@ts":"chunks/enquiry_Erp71SXF.mjs","\u0000virtual:astro:page:node_modules/astro/dist/assets/endpoint/node@_@js":"chunks/node_CAzR9_pN.mjs","virtual:astro:noop":"_astro/_virtual_astro_noop.SBldSjMi.js","astro:scripts/before-hydration.js":""},"inlinedScripts":[],"assets":["/_astro/BaseLayout.Cxt0z82p.css","/_astro/RoutePageTemplate.DfuXkTgE.css","/_astro/about-portrait.CI86CcBv.jpg","/_astro/archivo-latin-700-normal.D9cHMWGj.woff2","/_astro/archivo-latin-700-normal.lT5TFe7H.woff","/_astro/archivo-latin-800-normal.DZa_k145.woff","/_astro/archivo-latin-800-normal.cB6v3kRN.woff2","/_astro/archivo-latin-ext-700-normal.CgyfnKjw.woff","/_astro/archivo-latin-ext-700-normal.DD_nkw6b.woff2","/_astro/archivo-latin-ext-800-normal.B9NTbsU1.woff","/_astro/archivo-latin-ext-800-normal.BC6piDwP.woff2","/_astro/archivo-latin-ext-wdth-normal.7khWdh9v.woff2","/_astro/archivo-latin-wdth-normal.DY7AcnAa.woff2","/_astro/archivo-vietnamese-700-normal.Bz2vkKqq.woff","/_astro/archivo-vietnamese-700-normal.nuAQAQa7.woff2","/_astro/archivo-vietnamese-800-normal.BKe5Z8rz.woff","/_astro/archivo-vietnamese-800-normal.DHDgv4cm.woff2","/_astro/archivo-vietnamese-wdth-normal.rJmnGBSt.woff2","/_astro/feedback-highfive.D0wIDYkd.png","/_astro/hero-cutout.D7Qu2Kn2.png","/_astro/index.ChsWaqfu.css","/_astro/leadership-seminar.CuTg31hd.jpg","/_astro/method-balloons.0SvYIgjq.png","/_astro/secondary-talk-cropped.BEB2ArhF.jpg","/_astro/small-group-task.NJju8eZC.png","/_astro/small-line.CGol7HtD.png","/_astro/small-loop-walk.5EaNYM4S.png","/_astro/source-sans-3-cyrillic-400-normal.DjhbW-4D.woff2","/_astro/source-sans-3-cyrillic-400-normal.DkNBMcYd.woff","/_astro/source-sans-3-cyrillic-600-normal.BnFu5nHC.woff2","/_astro/source-sans-3-cyrillic-600-normal.CloKWf-q.woff","/_astro/source-sans-3-cyrillic-700-normal.CIuudVLB.woff2","/_astro/source-sans-3-cyrillic-700-normal.D_p3L75o.woff","/_astro/source-sans-3-cyrillic-ext-400-normal.BqOlcezh.woff","/_astro/source-sans-3-cyrillic-ext-400-normal.BwJdxs7r.woff2","/_astro/source-sans-3-cyrillic-ext-600-normal.6AhwUnSr.woff2","/_astro/source-sans-3-cyrillic-ext-600-normal.Cjpx_pje.woff","/_astro/source-sans-3-cyrillic-ext-700-normal.BhUSqjb8.woff2","/_astro/source-sans-3-cyrillic-ext-700-normal.COA7LiPB.woff","/_astro/source-sans-3-cyrillic-ext-wght-normal.c-5QAGAI.woff2","/_astro/source-sans-3-cyrillic-wght-normal.BMDVbyM7.woff2","/_astro/source-sans-3-greek-400-normal.DZReXJla.woff2","/_astro/source-sans-3-greek-400-normal.DyO2Yfz5.woff","/_astro/source-sans-3-greek-600-normal.B42bzTIr.woff","/_astro/source-sans-3-greek-600-normal.BSO157bq.woff2","/_astro/source-sans-3-greek-700-normal.C-sAg5NG.woff","/_astro/source-sans-3-greek-700-normal.C8Tp2qRF.woff2","/_astro/source-sans-3-greek-ext-400-normal.CN4VBqpr.woff","/_astro/source-sans-3-greek-ext-400-normal.CpIwTHMM.woff2","/_astro/source-sans-3-greek-ext-600-normal.CnpzyT-3.woff","/_astro/source-sans-3-greek-ext-600-normal.DynePNDL.woff2","/_astro/source-sans-3-greek-ext-700-normal.Dd6uIcuy.woff2","/_astro/source-sans-3-greek-ext-700-normal.KTP46hTS.woff","/_astro/source-sans-3-greek-ext-wght-normal.BXZfsJY4.woff2","/_astro/source-sans-3-greek-wght-normal.Cc-u-6OI.woff2","/_astro/source-sans-3-latin-400-normal.DQi5PRDE.woff2","/_astro/source-sans-3-latin-400-normal.RR2C27NP.woff","/_astro/source-sans-3-latin-600-normal.Ck0n4g8U.woff","/_astro/source-sans-3-latin-600-normal.DeckBYAU.woff2","/_astro/source-sans-3-latin-700-normal.B-h9tW5h.woff","/_astro/source-sans-3-latin-700-normal.CkzU-mV9.woff2","/_astro/source-sans-3-latin-ext-400-normal.D5P-Ud2J.woff","/_astro/source-sans-3-latin-ext-400-normal.UNsKFIBq.woff2","/_astro/source-sans-3-latin-ext-600-normal.AEyhgUpm.woff2","/_astro/source-sans-3-latin-ext-600-normal.D2VZAM8_.woff","/_astro/source-sans-3-latin-ext-700-normal.6Xi0A2be.woff2","/_astro/source-sans-3-latin-ext-700-normal.C1ecyfgK.woff","/_astro/source-sans-3-latin-ext-wght-normal.C8iNium2.woff2","/_astro/source-sans-3-latin-wght-normal.Bo_j9asI.woff2","/_astro/source-sans-3-vietnamese-400-normal.CwtaIDr2.woff2","/_astro/source-sans-3-vietnamese-400-normal.eMQk7hmk.woff","/_astro/source-sans-3-vietnamese-600-normal.B2sTNYey.woff2","/_astro/source-sans-3-vietnamese-600-normal.BzH4Q14_.woff","/_astro/source-sans-3-vietnamese-700-normal.Bgamivog.woff2","/_astro/source-sans-3-vietnamese-700-normal.W-J7ohm4.woff","/_astro/source-sans-3-vietnamese-wght-normal.BDs68eHQ.woff2","/_astro/teams-holed-sheet.BtQwcAXL.png","/about/index.html","/contact/index.html","/customer-teams/index.html","/favicon.svg","/index.html","/leadership/index.html","/og-image.png","/privacy/index.html","/richard-k-franklin-profile.pdf","/robots.txt","/teams/index.html"],"buildFormat":"directory","checkOrigin":true,"actionBodySizeLimit":1048576,"serverIslandBodySizeLimit":1048576,"allowedDomains":[],"key":"L0KS3Xs02uKN+q/wr700JJEvg7sXivdVoaabfeLwBFA=","sessionConfig":{"driver":"unstorage/drivers/fs-lite","options":{"base":"node_modules/.astro/sessions"}},"image":{},"devToolbar":{"enabled":false,"debugInfoOutput":""},"logLevel":"info","shouldInjectCspMetaTags":false,"absoluteServerDir":"file:///G:/Richard%20-%20website/site/dist/server/"}, void 0, import.meta.url);
+var _manifest = deserializeManifest({"rootDir":"../../","cacheDir":"../../node_modules/.astro/","outDir":"../","srcDir":"../../src/","publicDir":"../../public/","buildClientDir":"../client/","buildServerDir":"./","adapterName":"@astrojs/node","assetsDir":"_astro","routes":[{"file":"","links":[],"scripts":[],"styles":[],"routeData":{"type":"page","component":"_server-islands.astro","params":["name"],"segments":[[{"content":"_server-islands","dynamic":false,"spread":false}],[{"content":"name","dynamic":true,"spread":false}]],"pattern":"^\\/_server-islands\\/([^/]+?)\\/?$","prerender":false,"isIndex":false,"fallbackRoutes":[],"route":"/_server-islands/[name]","origin":"internal","distURL":[],"_meta":{"trailingSlash":"ignore"}}},{"file":"","links":[],"scripts":[],"styles":[],"routeData":{"route":"/_image","component":"node_modules/astro/dist/assets/endpoint/node.js","params":[],"pathname":"/_image","pattern":"^\\/_image\\/?$","segments":[[{"content":"_image","dynamic":false,"spread":false}]],"type":"endpoint","prerender":false,"fallbackRoutes":[],"distURL":[],"isIndex":false,"origin":"internal","_meta":{"trailingSlash":"ignore"}}},{"file":"","links":[],"scripts":[],"styles":[],"routeData":{"route":"/api/enquiry","isIndex":false,"type":"endpoint","pattern":"^\\/api\\/enquiry\\/?$","segments":[[{"content":"api","dynamic":false,"spread":false}],[{"content":"enquiry","dynamic":false,"spread":false}]],"params":[],"component":"src/pages/api/enquiry.ts","pathname":"/api/enquiry","prerender":false,"fallbackRoutes":[],"distURL":[],"origin":"project","_meta":{"trailingSlash":"ignore"}}},{"file":"","links":[],"scripts":[],"styles":[],"routeData":{"route":"/privacy","isIndex":false,"type":"page","pattern":"^\\/privacy\\/?$","segments":[[{"content":"privacy","dynamic":false,"spread":false}]],"params":[],"component":"src/pages/privacy.astro","pathname":"/privacy","prerender":true,"fallbackRoutes":[],"distURL":[],"origin":"project","_meta":{"trailingSlash":"ignore"}}},{"file":"","links":[],"scripts":[],"styles":[],"routeData":{"route":"/","isIndex":true,"type":"page","pattern":"^\\/$","segments":[],"params":[],"component":"src/pages/index.astro","pathname":"/","prerender":true,"fallbackRoutes":[],"distURL":[],"origin":"project","_meta":{"trailingSlash":"ignore"}}}],"serverLike":true,"middlewareMode":"classic","site":"https://richardkyusuf.example","base":"/","serverIslandRoutePrefix":"/_server-islands/","trailingSlash":"ignore","compressHTML":true,"componentMetadata":[["/src/pages/index.astro",{"propagation":"none","containsHead":true}],["/src/pages/privacy.astro",{"propagation":"none","containsHead":true}]],"renderers":[],"clientDirectives":[["idle","(function(){let e=(e,t)=>{let n=async()=>{await(await e())()},r=typeof t.value==`object`?t.value:void 0,i={timeout:r==null?void 0:r.timeout};`requestIdleCallback`in window?window.requestIdleCallback(n,i):setTimeout(n,i.timeout||200)};(self.Astro||(self.Astro={})).idle=e,window.dispatchEvent(new Event(`astro:idle`))})();"],["load","(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).load=e,window.dispatchEvent(new Event(`astro:load`))})();"],["media","(function(){let e=(e,t)=>{let n=async()=>{await(await e())()};if(t.value){let e=matchMedia(t.value);e.matches?n():e.addEventListener(`change`,n,{once:!0})}};(self.Astro||(self.Astro={})).media=e,window.dispatchEvent(new Event(`astro:media`))})();"],["only","(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).only=e,window.dispatchEvent(new Event(`astro:only`))})();"],["visible","(function(){let e=(e,t,n)=>{let r=async()=>{await(await e())()},i=typeof t.value==`object`?t.value:void 0,a={rootMargin:i==null?void 0:i.rootMargin},o=new IntersectionObserver(e=>{for(let t of e)if(t.isIntersecting){o.disconnect(),r();break}},a);for(let e of n.children)o.observe(e)};(self.Astro||(self.Astro={})).visible=e,window.dispatchEvent(new Event(`astro:visible`))})();"]],"entryModules":{"\u0000noop-middleware":"virtual_astro_middleware.mjs","\u0000virtual:astro:server-island-manifest":"chunks/_virtual_astro_server-island-manifest_BhTW5IeR.mjs","\u0000virtual:astro:session-driver":"chunks/_virtual_astro_session-driver_HzKX7Wn1.mjs","\u0000virtual:astro:actions/noop-entrypoint":"chunks/noop-entrypoint_CxXy0p4B.mjs","@astrojs/node/server.js":"entry.mjs","\u0000virtual:astro:page:src/pages/api/enquiry@_@ts":"chunks/enquiry_oyy-qhS9.mjs","\u0000virtual:astro:page:node_modules/astro/dist/assets/endpoint/node@_@js":"chunks/node_8KmiGNtv.mjs","/node_modules/astro/dist/assets/services/sharp.js":"chunks/sharp_c-2EhrMY.mjs","/src/components/EditorialSections.astro?astro&type=script&index=0&lang.ts":"_astro/EditorialSections.astro_astro_type_script_index_0_lang.DsUsDPP4.js","/src/components/EnquiryForm.tsx":"_astro/EnquiryForm.prqa-uFi.js","/src/components/GameHighlights.tsx":"_astro/GameHighlights.Dh-3UUBy.js","/src/components/ProgramSections.astro?astro&type=script&index=0&lang.ts":"_astro/ProgramSections.astro_astro_type_script_index_0_lang.SknRky4Y.js","@astrojs/react/client.js":"_astro/client.GhNWtQil.js","/src/pages/index.astro?astro&type=script&index=0&lang.ts":"_astro/index.astro_astro_type_script_index_0_lang.DCasfXtw.js","astro:scripts/before-hydration.js":""},"inlinedScripts":[],"assets":["/_astro/BaseLayout.B8VDEoFm.css","/_astro/EditorialSections.astro_astro_type_script_index_0_lang.DsUsDPP4.js","/_astro/EnquiryForm.prqa-uFi.js","/_astro/GameHighlights.Dh-3UUBy.js","/_astro/ProgramSections.astro_astro_type_script_index_0_lang.SknRky4Y.js","/_astro/ScrollTrigger.Bk1bqGcQ.js","/_astro/client.GhNWtQil.js","/_astro/gsap.DRoLVGD_.js","/_astro/index.DZV_bygO.css","/_astro/index.astro_astro_type_script_index_0_lang.DCasfXtw.js","/_astro/jsx-runtime.CVFlYIZn.js","/_astro/mona-sans-latin-ext-standard-normal.CQ1tG6In.woff2","/_astro/mona-sans-latin-standard-normal.BMVx8nn_.woff2","/_astro/mona-sans-vietnamese-standard-normal.Rd0aZl9c.woff2","/_astro/react.Cg_pLmHK.js","/_astro/rolldown-runtime.DN1TCW_I.js","/favicon.svg","/images/activity/balloon-build.png","/images/activity/conference-talk.jpg","/images/activity/group-lift.png","/images/activity/high-five.png","/images/activity/holed-sheet.png","/images/activity/leadership-seminar.jpg","/images/activity/line-formation.png","/images/activity/loop-walk.png","/images/logos/finsigma.png","/images/logos/fuji-electric.png","/images/logos/grundfos.png","/images/logos/hatch-interio.png","/images/logos/hdfc.png","/images/logos/kanini.png","/images/logos/monochrome/finsigma.png","/images/logos/monochrome/fuji-electric.png","/images/logos/monochrome/grundfos.png","/images/logos/monochrome/hatch-interio.png","/images/logos/monochrome/hdfc.png","/images/logos/monochrome/kanini.png","/images/logos/monochrome/netway-prints.png","/images/logos/monochrome/philips.png","/images/logos/monochrome/purple-pond.png","/images/logos/monochrome/sargun.png","/images/logos/monochrome/shadithya-hospital.png","/images/logos/monochrome/specsmakers.png","/images/logos/monochrome/touchmark.png","/images/logos/monochrome/xcmg.png","/images/logos/netway-prints.png","/images/logos/philips.png","/images/logos/purple-pond.png","/images/logos/sargun.png","/images/logos/shadithya-hospital.png","/images/logos/specsmakers.png","/images/logos/touchmark.png","/images/logos/xcmg.png","/images/optimized/balloon-build.webp","/images/optimized/group-lift.webp","/images/optimized/high-five.webp","/images/optimized/holed-sheet.webp","/images/optimized/leadership-seminar.webp","/images/optimized/line-formation.webp","/images/optimized/loop-walk.webp","/images/optimized/richard-blazer-cutout.webp","/images/optimized/richard-mic-notes-cutout.webp","/images/optimized/richard-mic-notes-photo.webp","/images/richard/richard-blazer-cutout.png","/images/richard/richard-mic-notes-cutout.png","/images/richard/richard-mic-notes-photo.jpg","/images/richard/richard-speaking-cutout.png","/index.html","/og-image.png","/privacy/index.html","/richard-k-franklin-profile.pdf","/robots.txt"],"buildFormat":"directory","checkOrigin":true,"actionBodySizeLimit":1048576,"serverIslandBodySizeLimit":1048576,"allowedDomains":[],"key":"rfti0QTHRVNY5+VIBd1bC1oisIU3LwQO0/or+4FiY5U=","sessionConfig":{"driver":"unstorage/drivers/fs-lite","options":{"base":"node_modules/.astro/sessions"}},"image":{},"devToolbar":{"enabled":false,"debugInfoOutput":""},"logLevel":"info","shouldInjectCspMetaTags":false,"absoluteServerDir":"file:///G:/Richard%20-%20website/site/dist/server/"}, void 0, import.meta.url);
 var manifestRoutes = _manifest.routes;
 var manifest = Object.assign(_manifest, {
 	renderers,
@@ -632,7 +629,7 @@ function deserializeActionResult(res) {
 			"DEV": false,
 			"MODE": "production",
 			"PROD": true,
-			"SITE": "https://richardkfranklin.example",
+			"SITE": "https://richardkyusuf.example",
 			"SSR": true
 		}, { OS: "Windows_NT" })?.PROD) return {
 			error: ActionError.fromJson(json),
@@ -990,7 +987,7 @@ function isFallbackRouteMatch(routeData, pathname) {
 */
 function getDefaultStatusCode(manifest, routeData, pathname) {
 	if (isFallbackRouteMatch(routeData, pathname)) return 302;
-	const route = removeTrailingForwardSlash$4(routeData.route);
+	const route = removeTrailingForwardSlash$1(routeData.route);
 	const locales = manifest.i18n?.locales;
 	if (isRoute404(route) || isLocalizedErrorRoute(route, 404, locales)) return 404;
 	if (isRoute500(route) || isLocalizedErrorRoute(route, 500, locales)) return 500;
@@ -1041,9 +1038,9 @@ function createAssetLink(href, base, assetsPrefix, queryParams) {
 	const { pathname, suffix } = splitAssetPath(href);
 	let url = "";
 	if (assetsPrefix) {
-		const pf = getAssetsPrefix((0, path_exports.fileExtension)(pathname), assetsPrefix);
-		url = (0, path_exports.joinPaths)(pf, (0, path_exports.slash)(pathname)) + suffix;
-	} else if (base) url = (0, path_exports.prependForwardSlash)((0, path_exports.joinPaths)(base, (0, path_exports.slash)(pathname))) + suffix;
+		const pf = getAssetsPrefix(fileExtension(pathname), assetsPrefix);
+		url = joinPaths(pf, slash(pathname)) + suffix;
+	} else if (base) url = prependForwardSlash$1(joinPaths(base, slash(pathname))) + suffix;
 	else url = href;
 	if (queryParams) url = appendQueryParams(url, queryParams);
 	return url;
@@ -1667,7 +1664,7 @@ async function findRouteToRewrite({ payload, routes, request, trailingSlash, bui
 	for (const route of routes) if (route.pattern.test(decodedPathname)) {
 		if (route.params && route.params.length !== 0) {
 			if (route.distURL && route.distURL.length !== 0) {
-				if (!route.distURL.find((url) => url.href.replace(outDir.toString(), "").replace(/(?:\/index\.html|\.html)$/, "") === (0, path_exports.trimSlashes)(pathname))) continue;
+				if (!route.distURL.find((url) => url.href.replace(outDir.toString(), "").replace(/(?:\/index\.html|\.html)$/, "") === trimSlashes(pathname))) continue;
 			} else {
 				let ownsPathname;
 				try {
@@ -1741,8 +1738,8 @@ function setOriginPathname(request, pathname, trailingSlash, buildFormat) {
 	const shouldAppendSlash = shouldAppendForwardSlash(trailingSlash, buildFormat);
 	let finalPathname;
 	if (pathname === "/") finalPathname = "/";
-	else if (shouldAppendSlash) finalPathname = (0, path_exports.appendForwardSlash)(pathname);
-	else finalPathname = (0, path_exports.removeTrailingForwardSlash)(pathname);
+	else if (shouldAppendSlash) finalPathname = appendForwardSlash$1(pathname);
+	else finalPathname = removeTrailingForwardSlash$1(pathname);
 	Reflect.set(request, originPathnameSymbol, encodeURIComponent(finalPathname));
 }
 function getOriginPathname(request) {
@@ -1759,17 +1756,17 @@ function normalizeRewritePathname(urlPathname, base, trailingSlash, buildFormat)
 	let pathname = collapseDuplicateSlashes(urlPathname);
 	const shouldAppendSlash = shouldAppendForwardSlash(trailingSlash, buildFormat);
 	if (base !== "/") {
-		if (urlPathname === base || urlPathname === (0, path_exports.removeTrailingForwardSlash)(base)) pathname = "/";
+		if (urlPathname === base || urlPathname === removeTrailingForwardSlash$1(base)) pathname = "/";
 		else if (urlPathname.startsWith(base)) {
-			pathname = shouldAppendSlash ? (0, path_exports.appendForwardSlash)(urlPathname) : (0, path_exports.removeTrailingForwardSlash)(urlPathname);
+			pathname = shouldAppendSlash ? appendForwardSlash$1(urlPathname) : removeTrailingForwardSlash$1(urlPathname);
 			pathname = pathname.slice(base.length);
 		}
 	}
-	pathname = (0, path_exports.prependForwardSlash)(pathname);
+	pathname = prependForwardSlash$1(pathname);
 	if (buildFormat === "file") pathname = pathname.replace(/\.html$/, "");
 	let resolvedUrlPathname;
-	if (base !== "/" && (pathname === "" || pathname === "/") && !shouldAppendSlash) resolvedUrlPathname = (0, path_exports.removeTrailingForwardSlash)(base);
-	else resolvedUrlPathname = (0, path_exports.joinPaths)(...[base, pathname].filter(Boolean));
+	if (base !== "/" && (pathname === "" || pathname === "/") && !shouldAppendSlash) resolvedUrlPathname = removeTrailingForwardSlash$1(base);
+	else resolvedUrlPathname = joinPaths(...[base, pathname].filter(Boolean));
 	return {
 		pathname,
 		resolvedUrlPathname
@@ -1914,11 +1911,11 @@ function validateGetStaticPathsParameter([key, value], route) {
 * that can be used to match request routes
 */
 function stringifyParams(params, route, trailingSlash) {
-	if (route.type === "endpoint" && hasFileExtension(route.route)) trailingSlash = "never";
+	if (route.type === "endpoint" && hasFileExtension$1(route.route)) trailingSlash = "never";
 	const validatedParams = {};
 	for (const [key, value] of Object.entries(params)) {
 		validateGetStaticPathsParameter([key, value], route.component);
-		if (value !== void 0) validatedParams[key] = (0, path_exports.trimSlashes)(value);
+		if (value !== void 0) validatedParams[key] = trimSlashes(value);
 	}
 	return getRouteGenerator(route.segments, trailingSlash)(validatedParams);
 }
@@ -2017,7 +2014,7 @@ function generatePaginateFunction(routeMatch, base, trailingSlash) {
 	};
 }
 function addRouteBase(route, base) {
-	let routeWithBase = (0, path_exports.joinPaths)(base, route);
+	let routeWithBase = joinPaths(base, route);
 	if (routeWithBase === "") routeWithBase = "/";
 	return routeWithBase;
 }
@@ -2332,7 +2329,7 @@ var I18nRouter = class {
 		this.#strategy = options.strategy;
 		this.#defaultLocale = options.defaultLocale;
 		this.#locales = options.locales;
-		this.#base = options.base === "/" ? "/" : removeTrailingForwardSlash$4(options.base || "");
+		this.#base = options.base === "/" ? "/" : removeTrailingForwardSlash$1(options.base || "");
 		this.#serverIslandRoutePrefix = `${this.#base === "/" ? "" : this.#base}${options.serverIslandRoutePrefix ?? "/_server-islands/"}`;
 		this.#domains = options.domains;
 	}
@@ -2844,7 +2841,7 @@ var Router = class {
 	constructor(routes, options) {
 		this.#routes = [...routes].sort(routeComparator);
 		this.#base = normalizeBase(options.base);
-		this.#baseWithoutTrailingSlash = (0, path_exports.removeTrailingForwardSlash)(this.#base);
+		this.#baseWithoutTrailingSlash = removeTrailingForwardSlash$1(this.#base);
 		this.#buildFormat = options.buildFormat;
 		this.#trailingSlash = options.trailingSlash;
 	}
@@ -2920,7 +2917,7 @@ var Router = class {
 function normalizeBase(base) {
 	if (!base) return "/";
 	if (base === "/") return base;
-	return (0, path_exports.prependForwardSlash)(base);
+	return prependForwardSlash$1(base);
 }
 /**
 * Provide a redirect target for pathnames that need correction.
@@ -2928,7 +2925,7 @@ function normalizeBase(base) {
 * - Collapses multiple leading slashes into a single slash redirect.
 */
 function getRedirectForPathname(pathname) {
-	let value = (0, path_exports.prependForwardSlash)(pathname);
+	let value = prependForwardSlash$1(pathname);
 	if (value.startsWith("//")) return {
 		pathname: value,
 		redirect: `/${value.replace(/^\/+/, "")}`
@@ -3794,9 +3791,9 @@ function validateForwardedHeaders(forwardedProtocol, forwardedHost, forwardedPor
 function getOutputFilename(buildFormat, name, routeData) {
 	if (routeData.type === "endpoint") return name;
 	if (name === "/" || name === "") return name === "" ? "index.html" : "/index.html";
-	if (buildFormat === "file" || STATUS_CODE_PAGES.has(name)) return `${(0, path_exports.removeTrailingForwardSlash)(name || "index")}.html`;
-	if (buildFormat === "preserve" && !routeData.isIndex) return `${(0, path_exports.removeTrailingForwardSlash)(name || "index")}.html`;
-	return `${(0, path_exports.removeTrailingForwardSlash)(name)}/index.html`;
+	if (buildFormat === "file" || STATUS_CODE_PAGES.has(name)) return `${removeTrailingForwardSlash$1(name || "index")}.html`;
+	if (buildFormat === "preserve" && !routeData.isIndex) return `${removeTrailingForwardSlash$1(name || "index")}.html`;
+	return `${removeTrailingForwardSlash$1(name)}/index.html`;
 }
 // node_modules/astro/dist/core/errors/default-handler.js
 /**
@@ -3817,7 +3814,7 @@ async function renderDefaultError(manifest, request, { status, response: origina
 		if (errorRouteData.prerender) {
 			const allowedDomains = manifest.allowedDomains;
 			const safeOrigin = validateHost(url.host, url.protocol.replace(":", ""), allowedDomains) ? url.origin : `${url.protocol}//localhost`;
-			const statusURL = new URL(`${removeTrailingForwardSlash$4(manifest.base)}${getOutputFilename(manifest.buildFormat, errorRouteData.route, errorRouteData)}`, safeOrigin);
+			const statusURL = new URL(`${removeTrailingForwardSlash$1(manifest.base)}${getOutputFilename(manifest.buildFormat, errorRouteData.route, errorRouteData)}`, safeOrigin);
 			if (statusURL.toString() !== request.url && resolvedRenderOptions.prerenderedErrorPageFetch) try {
 				const newResponse = mergeResponses(await resolvedRenderOptions.prerenderedErrorPageFetch(statusURL.toString()), originalResponse, {
 					status,
@@ -4329,9 +4326,9 @@ function computePathnameFromDomain(request, url, i18n, base, trailingSlash, allo
 			}
 			if (locale) {
 				const requestPathname = pathnameFromRequest ?? stripRequestBase(url.pathname, base);
-				pathname = prependForwardSlash$4(joinPaths$3(normalizeTheLocale(locale), requestPathname));
+				pathname = prependForwardSlash$1(joinPaths(normalizeTheLocale(locale), requestPathname));
 				if (trailingSlash === "always") pathname = appendForwardSlash$1(pathname);
-				else if (trailingSlash === "never") pathname = removeTrailingForwardSlash$4(pathname);
+				else if (trailingSlash === "never") pathname = removeTrailingForwardSlash$1(pathname);
 				else if (url.pathname.endsWith("/")) pathname = appendForwardSlash$1(pathname);
 			}
 		} catch (e) {
@@ -5033,7 +5030,7 @@ var FetchState = class {
 	* strip the base identically.
 	*/
 	#computePathname(normalizedPathname) {
-		return prependForwardSlash$4(stripRequestBase(normalizedPathname, this.manifest.base));
+		return prependForwardSlash$1(stripRequestBase(normalizedPathname, this.manifest.base));
 	}
 	/**
 	* Decodes and normalizes the public request pathname before deriving the
@@ -5198,6 +5195,16 @@ var FetchState = class {
 		this.skipErrorReroute = false;
 	}
 };
+// node_modules/astro/node_modules/@astrojs/internal-helpers/dist/object.js
+/**
+* Keys that must be rejected when traversing object paths (e.g. dot-separated
+* property lookups) to prevent prototype-pollution attacks.
+*/
+var FORBIDDEN_PATH_KEYS = /* @__PURE__ */ new Set([
+	"__proto__",
+	"constructor",
+	"prototype"
+]);
 // node_modules/astro/dist/actions/noop-actions.js
 var NOOP_ACTIONS_MOD = { server: {} };
 // node_modules/astro/dist/actions/load.js
@@ -5254,7 +5261,7 @@ function getActionContext(context) {
 		name: callerInfo.name,
 		handler: async () => {
 			const { manifest } = getFetchStateFromAPIContext(context);
-			const callerInfoName = shouldAppendForwardSlash(manifest.trailingSlash, manifest.buildFormat) ? (0, path_exports.removeTrailingForwardSlash)(callerInfo.name) : callerInfo.name;
+			const callerInfoName = shouldAppendForwardSlash(manifest.trailingSlash, manifest.buildFormat) ? removeTrailingForwardSlash$1(callerInfo.name) : callerInfo.name;
 			let baseAction;
 			try {
 				baseAction = await getAction(manifest, callerInfoName);
@@ -5380,7 +5387,7 @@ function serializeActionResult(res) {
 			"DEV": false,
 			"MODE": "production",
 			"PROD": true,
-			"SITE": "https://richardkfranklin.example",
+			"SITE": "https://richardkyusuf.example",
 			"SSR": true
 		}, { OS: "Windows_NT" })?.DEV) actionResultErrorStack.set(res.error.stack);
 		let body;
@@ -5519,12 +5526,12 @@ function handleTrailingSlash(state) {
 	return response;
 }
 function redirectTrailingSlash(trailingSlash, pathname) {
-	if (pathname === "/" || isInternalPath(pathname)) return pathname;
+	if (pathname === "/" || isInternalPath$1(pathname)) return pathname;
 	const path = collapseDuplicateTrailingSlashes(pathname, trailingSlash !== "never");
 	if (path !== pathname) return path;
 	if (trailingSlash === "ignore") return pathname;
-	if (trailingSlash === "always" && !hasFileExtension(pathname)) return appendForwardSlash$1(pathname);
-	if (trailingSlash === "never") return removeTrailingForwardSlash$4(pathname);
+	if (trailingSlash === "always" && !hasFileExtension$1(pathname)) return appendForwardSlash$1(pathname);
+	if (trailingSlash === "never") return removeTrailingForwardSlash$1(pathname);
 	return pathname;
 }
 // node_modules/astro/dist/core/errors/not-found.js
@@ -5857,7 +5864,7 @@ function matchRequest(manifest, request, allowPrerenderedRoutes = false) {
 	const url = new URL(request.url);
 	if (manifest.assets.has(url.pathname)) return void 0;
 	let pathname = computePathnameFromDomain(request, url, manifest.i18n, manifest.base, manifest.trailingSlash, manifest.allowedDomains, getLogger(manifest));
-	if (!pathname) pathname = prependForwardSlash$4(stripRequestBase(url.pathname, manifest.base));
+	if (!pathname) pathname = prependForwardSlash$1(stripRequestBase(url.pathname, manifest.base));
 	pathname = safeDecodePathname(manifest, pathname);
 	const routeData = matchRoute(manifest, pathname);
 	if (!routeData) return void 0;
@@ -5919,7 +5926,7 @@ var BaseApp = class BaseApp {
 	}
 	constructor(manifest, streaming = true) {
 		this.manifest = manifest;
-		this.baseWithoutTrailingSlash = removeTrailingForwardSlash$4(manifest.base);
+		this.baseWithoutTrailingSlash = removeTrailingForwardSlash$1(manifest.base);
 		this.#streaming = streaming;
 		getRouteTable(manifest);
 		getLogger(manifest);
@@ -6007,7 +6014,7 @@ var BaseApp = class BaseApp {
 	*/
 	getPathnameFromRequest(request) {
 		const url = new URL(request.url);
-		const pathname = prependForwardSlash$4(this.removeBase(url.pathname));
+		const pathname = prependForwardSlash$1(this.removeBase(url.pathname));
 		return this.safeDecodePathname(pathname);
 	}
 	/**
@@ -6423,6 +6430,28 @@ function getRequestSocket(req) {
 	const http2Socket = req.stream?.session?.socket;
 	if (http2Socket && typeof http2Socket.on === "function") return http2Socket;
 }
+// node_modules/@astrojs/node/node_modules/@astrojs/internal-helpers/dist/path.js
+function appendForwardSlash(path) {
+	return path.endsWith("/") ? path : path + "/";
+}
+function removeTrailingForwardSlash(path) {
+	return path.endsWith("/") ? path.slice(0, path.length - 1) : path;
+}
+var INTERNAL_PREFIXES = /* @__PURE__ */ new Set([
+	"/_",
+	"/@",
+	"/.",
+	"//"
+]);
+var JUST_SLASHES = /^\/{2,}$/;
+function isInternalPath(path) {
+	const prefix = path.slice(0, 2).replace(/\\/g, "/");
+	return INTERNAL_PREFIXES.has(prefix) && !JUST_SLASHES.test(path);
+}
+var WITH_FILE_EXT = /\/[^/]+\.\w+$/;
+function hasFileExtension(path) {
+	return WITH_FILE_EXT.test(path);
+}
 /**
 * Resolves the client directory path at runtime.
 *
@@ -6445,7 +6474,7 @@ function resolveClientDir(options) {
 		serverEntryFolderURL = path.dirname(serverEntryFolderURL);
 	}
 	const serverEntryURL = serverEntryFolderURL + "/entry.mjs";
-	const clientURL = new URL(appendForwardSlash$1(rel), serverEntryURL);
+	const clientURL = new URL(appendForwardSlash(rel), serverEntryURL);
 	return url.fileURLToPath(clientURL);
 }
 // node_modules/@astrojs/node/dist/serve-app.js
@@ -6675,13 +6704,13 @@ function createStaticHandler(app, options, headersMap) {
 				});
 				const routeData = app.match(request, true);
 				getAbortControllerCleanup(req)?.();
-				const baselessPathname = prependForwardSlash(removeTrailingForwardSlash$4(app.removeBase(urlPath)));
+				const baselessPathname = prependForwardSlash(removeTrailingForwardSlash(app.removeBase(urlPath)));
 				let headersPathname;
 				if (routeData) {
 					if (routeData.prerender) headersPathname = baselessPathname;
 				} else if (isFile && baselessPathname.endsWith(".html")) headersPathname = htmlFileToRoutePathname(baselessPathname);
 				if (headersPathname !== void 0) {
-					const matchedRoute = headersMap.find((header) => prependForwardSlash(removeTrailingForwardSlash$4(header.pathname)) === headersPathname);
+					const matchedRoute = headersMap.find((header) => prependForwardSlash(removeTrailingForwardSlash(header.pathname)) === headersPathname);
 					if (matchedRoute) for (const header of matchedRoute.headers) res.setHeader(header.key, header.value);
 				}
 			}

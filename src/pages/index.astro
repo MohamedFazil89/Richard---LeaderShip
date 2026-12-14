@@ -1,460 +1,566 @@
 ---
-import { Picture } from 'astro:assets';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import EditorialSections from '../components/EditorialSections.astro';
+import GameHighlights from '../components/GameHighlights';
+import ProgramSections from '../components/ProgramSections.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import DecodedStrip from '../components/DecodedStrip.astro';
-import OrganisationsRow from '../components/OrganisationsRow.astro';
-import FeedbackSection from '../components/FeedbackSection.astro';
-import EnquirySection from '../components/EnquirySection.astro';
-import heroCutoutImg from '../assets/images/hero-cutout.png';
-import aboutPortraitImg from '../assets/images/about-portrait.jpg';
-import { routeProgrammes } from '../data/programmes';
-import { siteConfig } from '../data/siteConfig';
+import { loadAllContent, type GameItem, type GameUiContent } from '../lib/content';
 
-const personAndServiceSchema = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: siteConfig.name,
-    jobTitle: siteConfig.role,
-    url: siteConfig.domain,
-    telephone: siteConfig.phoneDisplay,
-    email: siteConfig.email,
-    hasCredential: [
-      {
-        '@type': 'EducationalOccupationalCredential',
-        name: 'Professional Trainer in Experiential Learning, IIPE Canada',
-      },
-      {
-        '@type': 'EducationalOccupationalCredential',
-        name: 'GOAL Facilitator',
-      },
-      {
-        '@type': 'EducationalOccupationalCredential',
-        name: 'MBA',
-      },
-      {
-        '@type': 'EducationalOccupationalCredential',
-        name: 'Bachelor of Engineering in Aeronautical Engineering',
-      },
-    ],
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    name: `${siteConfig.name} — Experiential Corporate Training`,
-    description:
-      'Outbound corporate training, leadership development and team building in Chennai and across India.',
-    url: siteConfig.domain,
-    areaServed: siteConfig.serviceArea,
-    telephone: siteConfig.phoneDisplay,
-    email: siteConfig.email,
-  },
-];
+const { site, clients, games, pillars, audience, sampleTasks, skills, formats, about, reviews, faqs, sections, contactForm } = loadAllContent();
+const visibleClients = clients.filter((client) => client.show);
+const gameUi = games.find((game): game is GameItem & { ui: GameUiContent } => game.ui !== undefined)?.ui;
+if (!gameUi) throw new Error('Games content is missing its shared UI labels.');
+const hasHeroVideo = existsSync(join(process.cwd(), 'public', site.hero.video.replace(/^\/+/, '')));
+const enquirySent = Astro.url.searchParams.get('sent') === '1';
 ---
 
 <BaseLayout
-  title={`${siteConfig.name} | Outbound Corporate Training & Leadership`}
-  description="Leadership training your team does, not just hears. Richard K Franklin designs game-based and outdoor programmes for leadership, teamwork and communication in Chennai and across India."
+  title={`${site.name} | Leadership, Team Building & Corporate Wellness`}
+  description={site.hero.sub}
   canonicalPath="/"
-  structuredData={personAndServiceSchema}
 >
-  <!-- 1. Hero -->
-  <section class="surface-cobalt hero-section" aria-labelledby="hero-heading">
-    <div class="container grid-12 hero-grid">
-      <div class="hero-copy">
-        <h1 id="hero-heading">Leadership training your team does, not just hears.</h1>
-        <p class="hero-subline">
-          {siteConfig.name} designs game-based and outdoor programmes for leadership, teamwork and communication at work.
+  <section id="home" class="hero-band band band-surface" data-hero>
+    <div class="container hero-grid">
+      <div class="hero-copy" data-hero-copy>
+        <p class="hero-experience">
+          <span class="hero-years">{site.hero.experienceYears}</span>
+          <span>{site.hero.experienceLabel}</span>
         </p>
+        <h1 class="hero-title" data-hero-title>
+          {site.hero.headline.split('\n').map((line) => <span>{line}</span>)}
+        </h1>
+        <p class="hero-sub">{site.hero.sub}</p>
         <div class="hero-actions">
-          <a href="#enquiry" class="btn btn-on-cobalt">Discuss your team's training</a>
-          <a href="#session-decoded" class="text-link hero-secondary-link">See how a session works</a>
+          <a href="#contact" class="btn btn-primary">{site.hero.primary}</a>
+          <a href="#play" class="btn btn-line hero-secondary">{site.hero.secondary}<span aria-hidden="true">↗</span></a>
         </div>
       </div>
 
-      <div class="hero-media">
-        <Picture
-          src={heroCutoutImg}
-          alt="Richard K Franklin speaking into a handheld microphone while facilitating a training session."
-          formats={['avif', 'webp']}
-          widths={[400, 640, 827]}
-          sizes="(max-width: 767px) 82vw, 44vw"
-          loading="eager"
-          fetchpriority="high"
-          class="hero-portrait"
-        />
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. Three routes (wide editorial rows, problem first) -->
-  <section class="section surface-white routes-section" aria-labelledby="routes-heading">
-    <div class="container">
-      <div class="routes-header">
-        <h2 id="routes-heading">Where teams start</h2>
-        <p class="routes-intro">
-          Every programme is built around a specific workplace problem—with fitness and physical involvement adapted to the group.
-        </p>
-      </div>
-
-      <div class="routes-list">
-        {
-          routeProgrammes.map((route, index) => (
-            <article class={`route-row grid-12 ${index % 2 === 1 ? 'route-row-reverse' : ''}`}>
-              <div class="route-row-media">
-                <a href={route.href} class="route-photo-link" aria-label={`Explore ${route.title}`}>
-                  <Picture
-                    src={route.image}
-                    alt={route.imageAlt}
-                    formats={['avif', 'webp']}
-                    widths={[480, 768, 1080]}
-                    sizes="(max-width: 1023px) 100vw, 48vw"
-                    class={`route-photo ${index % 2 === 0 ? 'photo-bleed-left' : 'photo-bleed-right'}`}
-                  />
-                </a>
-              </div>
-
-              <div class="route-row-copy">
-                <h3>{route.title}</h3>
-                <p class="route-problem-text">{route.problemStatement}</p>
-                <p class="route-skills small-text">
-                  <strong>Covers:</strong> {route.skills.join(' · ')}
-                </p>
-                <div class="route-row-cta">
-                  <a href={route.href} class="btn btn-outline">
-                    {route.ctaLabel}
-                  </a>
-                </div>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. A session, decoded (signature element) -->
-  <DecodedStrip />
-
-  <!-- 4. Organisations Richard has worked with (hidden until written permissions added) -->
-  <OrganisationsRow />
-
-  <!-- 5. Participant feedback -->
-  <FeedbackSection />
-
-  <!-- 6. About Richard (Deep Navy Ink section) -->
-  <section class="section surface-ink about-home-section" aria-labelledby="about-home-heading">
-    <div class="container grid-12 about-home-grid">
-      <div class="about-home-media">
-        <Picture
-          src={aboutPortraitImg}
-          alt="Richard K Franklin holding a microphone and session notes while addressing participants."
-          formats={['avif', 'webp']}
-          widths={[420, 640, 853]}
-          sizes="(max-width: 1023px) 100vw, 40vw"
-          class="about-home-portrait"
-        />
-      </div>
-
-      <div class="about-home-copy">
-        <h2 id="about-home-heading">{siteConfig.aboutOneLiner}</h2>
-        <ul class="about-facts">
-          <li>Over 10 years of leadership experience and delivering training programmes.</li>
-          <li>Aeronautical Engineering graduate and MBA.</li>
-          <li>Professional Trainer in Experiential Learning (IIPE Canada) and GOAL Facilitator.</li>
-        </ul>
-        <div class="about-home-actions">
-          <a href="/about" class="btn btn-on-ink">About Richard and his approach</a>
+      <div class="hero-art">
+        <div class="hero-field" data-hero-field aria-hidden="true">
+          <svg viewBox="0 0 640 720" preserveAspectRatio="none">
+            <path d="M0 94H640M0 188H640M0 282H640M0 376H640M0 470H640M0 564H640M0 658H640" />
+            <path d="M80 0V720M240 0V720M400 0V720M560 0V720" />
+            <path d="M0 360H640M320 0V720" class="field-center" />
+            <circle cx="320" cy="360" r="96" />
+            <circle cx="320" cy="360" r="5" class="field-dot" />
+          </svg>
+        </div>
+        <div class="hero-blue-block" data-hero-block aria-hidden="true"></div>
+        <video
+          class="hero-video"
+          poster={site.hero.videoPoster}
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-hidden="true"
+          data-hero-video
+          data-video-src={hasHeroVideo ? site.hero.video : undefined}
+        ></video>
+        <div class="hero-image-frame">
+          <img
+            src="/images/optimized/richard-blazer-cutout.webp"
+            alt={site.hero.imageDescription}
+            class="hero-person"
+            data-hero-person
+            width={827}
+            height={991}
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <div class="hero-media-caption">
+          <span data-video-status data-ready-label={site.hero.videoReadyLabel}>{site.hero.videoFallback}</span>
         </div>
       </div>
     </div>
+    <div class="hero-baseline" aria-hidden="true"><span></span></div>
   </section>
 
-  <!-- 7. How an engagement runs -->
-  <section class="section surface-mist process-section" aria-labelledby="process-heading">
-    <div class="container">
-      <div class="process-header">
-        <h2 id="process-heading">How an engagement runs</h2>
-        <p class="process-sub">
-          Clear preparation before the day, structured practice in the room, and practical actions to take back to work.
-        </p>
-      </div>
+  <ProgramSections pillars={pillars} audience={audience} sections={sections} />
 
-      <ol class="process-steps grid-12">
-        {
-          siteConfig.engagementSteps.map((item) => (
-            <li class="process-step">
-              <span class="process-num">{item.step}</span>
-              <h3>{item.title}</h3>
-              <p class="process-detail">{item.detail}</p>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
+  <GameHighlights
+    client:visible
+    games={games}
+    playHeading={site.play.heading}
+    playIntro={site.play.intro}
+    outcomeLabel={gameUi.atWorkLabel}
+    ctaLabel={sections.ui.planSessionLabel}
+    ctaMessage={site.play.ctaMessage}
+  />
 
-  <!-- 8. Enquiry -->
-  <EnquirySection preselectedProgramme="Not sure" surface="white" />
+  <EditorialSections
+    tasks={sampleTasks}
+    skills={skills}
+    formats={formats}
+    about={about}
+    clients={visibleClients}
+    reviews={reviews}
+    faqs={faqs}
+    sections={sections}
+    contactForm={contactForm}
+    site={site}
+    enquirySent={enquirySent}
+  />
 </BaseLayout>
 
 <style>
-  /* 1. Hero */
-  .hero-section {
-    padding-top: 2.5rem;
-    padding-bottom: 0;
+  .hero-band {
+    position: relative;
     overflow: hidden;
-  }
-
-  @media (min-width: 1024px) {
-    .hero-section {
-      padding-top: 3.5rem;
-    }
+    min-height: min(790px, calc(100svh - var(--nav-height)));
+    border-bottom: 1px solid var(--line);
   }
 
   .hero-grid {
-    align-items: end;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    min-height: inherit;
+    padding-top: clamp(2rem, 4vw, 4rem);
+    padding-bottom: 2rem;
   }
 
   .hero-copy {
-    grid-column: span 12;
-    padding-bottom: 1.5rem;
+    position: relative;
+    z-index: 2;
+    grid-column: 1 / span 8;
+    grid-row: 1;
+    align-self: center;
+    padding-block: 1rem 2rem;
   }
 
-  .hero-media {
-    grid-column: span 12;
+  .hero-experience {
     display: flex;
-    justify-content: center;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: clamp(1.25rem, 3vw, 2.5rem);
+    color: var(--muted);
+    font-size: 0.95rem;
   }
 
-  @media (min-width: 1024px) {
-    .hero-copy {
-      grid-column: span 7;
-      padding-bottom: 4.5rem;
-      align-self: center;
-    }
-
-    .hero-media {
-      grid-column: span 5;
-      justify-content: flex-end;
-    }
+  .hero-years {
+    color: var(--signal);
+    font-size: 1.5rem;
+    line-height: 1;
+    font-weight: 800;
+    font-variation-settings: 'wght' 800, 'wdth' 115;
   }
 
-  .hero-subline {
-    margin-top: 1.25rem;
-    font-size: 1.1875rem;
-    line-height: 1.5;
+  .hero-title {
+    width: 100%;
+    font-size: clamp(2.75rem, 5.2vw, 4.65rem);
+    font-variation-settings: 'wght' 800, 'wdth' 125;
+    text-wrap: balance;
+  }
+
+  .hero-title span {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .hero-sub {
     max-width: 48ch;
-    color: rgba(255, 255, 255, 0.94);
+    margin-top: clamp(1.25rem, 2.3vw, 2rem);
+    color: var(--muted);
   }
 
   .hero-actions {
-    margin-top: 1.75rem;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 1rem 1.5rem;
-  }
-
-  .hero-secondary-link {
-    color: var(--color-white);
-  }
-
-  .hero-portrait {
-    width: 100%;
-    max-width: 430px;
-    height: auto;
-    object-fit: cover;
-    object-position: top center;
-  }
-
-  @media (max-width: 767px) {
-    /* Mobile layout: tight portrait crop, button visible without hunting */
-    .hero-copy {
-      padding-bottom: 1rem;
-    }
-
-    .hero-portrait {
-      max-width: 280px;
-      max-height: 290px;
-      object-fit: cover;
-      object-position: 50% 8%;
-    }
-  }
-
-  /* 2. Three routes (wide editorial rows) */
-  .routes-header {
-    max-width: 44rem;
-    margin-bottom: 2.5rem;
-  }
-
-  .routes-intro {
-    margin-top: 0.75rem;
-    color: var(--color-muted-ink);
-  }
-
-  .routes-list {
-    display: flex;
-    flex-direction: column;
-    gap: 3rem;
-  }
-
-  .route-row {
-    align-items: center;
-    padding-top: 2.5rem;
-    border-top: 2px solid var(--color-ink);
-  }
-
-  .route-row-media {
-    grid-column: span 12;
-    overflow: hidden;
-  }
-
-  .route-row-copy {
-    grid-column: span 12;
-  }
-
-  @media (min-width: 1024px) {
-    .route-row-media {
-      grid-column: span 6;
-    }
-
-    .route-row-copy {
-      grid-column: span 6;
-      padding-inline: 1.25rem;
-    }
-
-    .route-row-reverse .route-row-media {
-      order: 2;
-    }
-
-    .route-row-reverse .route-row-copy {
-      order: 1;
-    }
-  }
-
-  .route-photo-link {
-    display: block;
-    overflow: hidden;
-  }
-
-  .route-photo {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    transition: transform 200ms ease;
-  }
-
-  .route-photo-link:hover .route-photo,
-  .route-photo-link:focus-visible .route-photo {
-    transform: translateX(6px);
-  }
-
-  .route-problem-text {
-    margin-top: 0.875rem;
-    font-size: 1.1875rem;
-  }
-
-  .route-skills {
-    margin-top: 1rem;
-    color: var(--color-muted-ink);
-  }
-
-  .route-row-cta {
-    margin-top: 1.5rem;
-  }
-
-  /* 6. About Richard (Deep Navy) */
-  .about-home-grid {
-    align-items: center;
-  }
-
-  .about-home-media {
-    grid-column: span 12;
-  }
-
-  .about-home-copy {
-    grid-column: span 12;
-  }
-
-  @media (min-width: 1024px) {
-    .about-home-media {
-      grid-column: span 5;
-    }
-
-    .about-home-copy {
-      grid-column: span 7;
-      padding-left: 1.5rem;
-    }
-  }
-
-  .about-home-portrait {
-    width: 100%;
-    max-width: 440px;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    object-position: top center;
-  }
-
-  .about-facts {
-    margin: 1.75rem 0 0;
-    padding-left: 1.25rem;
-    display: flex;
-    flex-direction: column;
     gap: 0.75rem;
-    color: rgba(255, 255, 255, 0.92);
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
   }
 
-  .about-home-actions {
-    margin-top: 2rem;
+  .hero-actions .btn {
+    min-height: 52px;
   }
 
-  /* 7. How an engagement runs */
-  .process-header {
-    max-width: 44rem;
-    margin-bottom: 2.25rem;
+  .hero-secondary {
+    gap: 0.8rem;
   }
 
-  .process-sub {
-    margin-top: 0.75rem;
-    color: var(--color-muted-ink);
+  .hero-secondary span {
+    color: var(--signal);
+    font-size: 1.2em;
+    transition: transform 180ms ease;
   }
 
-  .process-steps {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  .hero-secondary:hover span {
+    transform: translate(3px, -3px);
   }
 
-  .process-step {
-    grid-column: span 12;
-    padding-top: 1.25rem;
-    border-top: 2px solid var(--color-ink);
+  .hero-art {
+    position: relative;
+    z-index: auto;
+    grid-column: 9 / -1;
+    grid-row: 1;
+    align-self: stretch;
+    min-height: 620px;
   }
 
-  @media (min-width: 768px) {
-    .process-step {
-      grid-column: span 6;
-    }
+  .hero-field,
+  .hero-field svg,
+  .hero-video,
+  .hero-blue-block,
+  .hero-image-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
   }
 
-  @media (min-width: 1024px) {
-    .process-step {
-      grid-column: span 3;
-    }
+  .hero-field {
+    z-index: 0;
+    opacity: 0.75;
   }
 
-  .process-num {
+  .hero-field svg {
+    overflow: visible;
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+
+  .hero-field path,
+  .hero-field circle {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .hero-field .field-center {
+    stroke: var(--signal);
+    stroke-dasharray: 8 10;
+    opacity: 0.72;
+    animation: field-dash 18s linear infinite;
+  }
+
+  .hero-field .field-dot {
+    fill: var(--signal);
+    stroke: none;
+  }
+
+  .hero-blue-block {
+    z-index: 1;
+    inset: 9% 0 0 14%;
+    width: auto;
+    height: auto;
+    background: var(--cobalt);
+    clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%, 0 8%);
+  }
+
+  .hero-video {
+    z-index: 1;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 400ms ease;
+    mix-blend-mode: screen;
+  }
+
+  .hero-video[data-ready='true'] {
+    opacity: 0.28;
+  }
+
+  .hero-video[data-hidden='true'] {
+    display: none;
+  }
+
+  .hero-image-frame {
+    z-index: 4;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+    clip-path: polygon(6% 3%, 100% 0, 100% 100%, 0 100%, 0 11%);
+  }
+
+  .hero-person {
+    position: relative;
+    width: min(100%, 590px);
+    max-height: 112%;
+    object-fit: contain;
+    object-position: center bottom;
+    filter:
+      drop-shadow(2px 0 0 var(--signal))
+      drop-shadow(-2px 0 0 var(--signal))
+      drop-shadow(0 2px 0 var(--signal));
+  }
+
+  .hero-media-caption {
+    position: absolute;
+    z-index: 5;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 56px;
+    padding: 0.5rem 0.75rem;
+    border-top: 1px solid rgba(238, 244, 255, 0.45);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.8125rem;
+  }
+
+  .hero-baseline {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    background: var(--line);
+  }
+
+  .hero-baseline span {
     display: block;
-    font-family: var(--font-heading);
-    font-weight: 800;
-    font-size: 1.125rem;
-    color: var(--color-cobalt);
-    margin-bottom: 0.5rem;
+    width: 33.333%;
+    height: 100%;
+    background: var(--signal);
+    transform-origin: left center;
   }
 
-  .process-detail {
-    margin-top: 0.5rem;
-    color: var(--color-muted-ink);
+  @keyframes field-dash {
+    to { stroke-dashoffset: -144; }
+  }
+
+  @media (max-width: 1100px) {
+    .hero-grid {
+      padding-top: 2.5rem;
+      padding-bottom: 2.5rem;
+    }
+
+    .hero-copy {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      align-self: center;
+      padding-top: 0;
+    }
+
+    .hero-art {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      min-height: 540px;
+      margin-top: 1.5rem;
+    }
+
+    .hero-title {
+      max-width: 100%;
+      font-size: clamp(2.75rem, 7vw, 5rem);
+    }
+
+    .hero-title span {
+      white-space: normal;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .hero-band {
+      min-height: auto;
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      padding-top: 1.5rem;
+    }
+
+    .hero-copy {
+      padding: 1.25rem 0 0;
+    }
+
+    .hero-experience {
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.65rem, 12vw, 4.5rem);
+      line-height: 0.98;
+    }
+
+    .hero-sub {
+      margin-top: 1.1rem;
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+
+    .hero-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      margin-top: 1.25rem;
+    }
+
+    .hero-actions .btn {
+      width: 100%;
+    }
+
+    .hero-art {
+      min-height: clamp(390px, 112vw, 520px);
+      margin: 0 calc(-1 * var(--gutter));
+    }
+
+    .hero-blue-block {
+      inset: 8% 0 0 11%;
+    }
+
+    .hero-media-caption {
+      min-height: 52px;
+      padding-inline: var(--gutter);
+    }
+
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-field .field-center {
+      animation: none;
+    }
+
   }
 </style>
+
+<script>
+  import { gsap } from 'gsap';
+
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const heroVideo = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+  const socialProof = document.querySelector<HTMLElement>('[data-social-proof]');
+  const logoMarquee = socialProof?.querySelector<HTMLElement>('[data-logo-marquee]');
+  const logoTrack = socialProof?.querySelector<HTMLElement>('[data-logo-track]');
+  const logoGroup = logoTrack?.querySelector<HTMLElement>('.logo-track-group:not([data-logo-duplicate])');
+  const reviewTrack = socialProof?.querySelector<HTMLElement>('[data-review-track]');
+  const reviewGroup = reviewTrack?.querySelector<HTMLElement>('.review-track-group:not([data-review-duplicate])');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const networkInfo = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+
+  if (hero && !reducedMotion.matches) {
+    hero.dataset.motionReady = 'true';
+    const media = gsap.matchMedia();
+    media.add(
+      {
+        desktop: '(min-width: 601px)',
+        mobile: '(max-width: 600px)',
+        motionOK: '(prefers-reduced-motion: no-preference)',
+      },
+      (context) => {
+        if (!context.conditions?.motionOK) return;
+
+        const timeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
+        timeline
+          .fromTo('[data-hero-field] svg', { scaleX: 0, transformOrigin: 'left center' }, { scaleX: 1, duration: 0.8 })
+          .fromTo('[data-hero-block]', { yPercent: 105 }, { yPercent: 0, duration: 0.7 }, '-=0.35')
+          .fromTo('[data-hero-person]', { y: 54, clipPath: 'inset(100% 0 0 0)' }, { y: 0, clipPath: 'inset(0 0 0 0)', duration: 0.8 }, '-=0.4')
+          .fromTo('[data-hero-copy] > *', { y: 22, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.09, duration: 0.58 }, '-=0.46')
+          .fromTo('[data-hero-title] span', { scaleX: 0.64, transformOrigin: 'left center' }, { scaleX: 1, duration: 0.55 }, '-=0.5')
+          .fromTo('.hero-baseline span', { scaleX: 0 }, { scaleX: 1, duration: 0.5 }, '-=0.2');
+
+        return () => timeline.kill();
+      }
+    );
+  }
+
+  function setMarqueeDurations(legacyDuration: number) {
+    if (!logoTrack || !logoGroup) return;
+
+    const viewportWidth = window.innerWidth;
+    const legacyItemWidth = viewportWidth <= 600
+      ? 116
+      : Math.max(110, Math.min(170, viewportWidth * 0.12));
+    const legacyGap = Math.max(32, Math.min(72, viewportWidth * 0.04));
+    const legacyPadding = Math.max(16, Math.min(32, viewportWidth * 0.02));
+    const legacyItemCount = Math.ceil(logoGroup.children.length / 2);
+    const legacyGroupWidth = legacyItemCount * legacyItemWidth
+      + Math.max(0, legacyItemCount - 1) * legacyGap
+      + 2 * legacyPadding;
+    const currentLogoWidth = logoGroup.getBoundingClientRect().width;
+    const effectiveLegacyDuration = viewportWidth <= 600 ? 32 : legacyDuration;
+
+    if (legacyGroupWidth <= 0 || currentLogoWidth <= 0) return;
+
+    const logoDuration = currentLogoWidth / (legacyGroupWidth / effectiveLegacyDuration);
+    logoTrack.style.setProperty('--marquee-duration', `${logoDuration}s`);
+
+    if (!reviewTrack || !reviewGroup) return;
+
+    const reviewWidth = reviewGroup.getBoundingClientRect().width;
+    if (reviewWidth <= 0) return;
+
+    const pixelsPerSecond = currentLogoWidth / logoDuration;
+    reviewTrack.style.setProperty('--review-duration', `${reviewWidth / pixelsPerSecond}s`);
+  }
+
+  if (socialProof && logoMarquee && logoTrack && logoGroup && !reducedMotion.matches) {
+    const durationState = { value: 38 };
+    setMarqueeDurations(durationState.value);
+    socialProof.dataset.motionReady = 'true';
+
+    const animateDuration = gsap.quickTo(durationState, 'value', {
+      duration: 0.45,
+      ease: 'power2.out',
+      onUpdate: () => setMarqueeDurations(durationState.value),
+    });
+
+    let previousY = window.scrollY;
+    let previousTime = performance.now();
+    let scrollFrame = 0;
+    const updateSpeed = () => {
+      const now = performance.now();
+      const y = window.scrollY;
+      const seconds = Math.max((now - previousTime) / 1000, 0.016);
+      const velocity = Math.abs(y - previousY) / seconds;
+      animateDuration(Math.max(30, Math.min(42, 38 - velocity * 0.004)));
+      previousY = y;
+      previousTime = now;
+      scrollFrame = 0;
+    };
+
+    window.addEventListener('scroll', () => {
+      if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateSpeed);
+    }, { passive: true });
+
+    let motionResizeFrame = 0;
+    const syncAfterResize = () => {
+      if (motionResizeFrame) return;
+      motionResizeFrame = window.requestAnimationFrame(() => {
+        motionResizeFrame = 0;
+        setMarqueeDurations(durationState.value);
+      });
+    };
+    window.addEventListener('resize', syncAfterResize, { passive: true });
+
+    if ('IntersectionObserver' in window) {
+      const tracks = [logoTrack, reviewTrack].filter((track): track is HTMLElement => track !== undefined);
+      const observer = new IntersectionObserver(([entry]) => {
+        socialProof.dataset.offscreen = String(!entry.isIntersecting);
+        tracks.forEach((track) => {
+          track.style.animationPlayState = entry.isIntersecting ? '' : 'paused';
+        });
+      });
+      observer.observe(socialProof);
+    }
+  }
+
+  heroVideo?.addEventListener('loadeddata', () => {
+    heroVideo.dataset.ready = 'true';
+    const status = hero?.querySelector<HTMLElement>('[data-video-status]');
+    if (status) status.textContent = status.dataset.readyLabel || '';
+  });
+  heroVideo?.addEventListener('error', () => {
+    heroVideo.dataset.hidden = 'true';
+  });
+  if (heroVideo && !reducedMotion.matches && !networkInfo?.saveData) {
+    const videoSource = heroVideo.dataset.videoSrc;
+    if (videoSource) {
+      heroVideo.src = videoSource;
+      heroVideo.load();
+      heroVideo.play().catch(() => undefined);
+    }
+  } else if (heroVideo) {
+    heroVideo.dataset.hidden = 'true';
+  }
+
+</script>

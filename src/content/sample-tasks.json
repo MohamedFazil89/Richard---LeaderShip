@@ -1,0 +1,68 @@
+[
+  {
+    "id": "holed-sheet",
+    "title": "Holed sheet",
+    "pillar": "team",
+    "summary": "Keep the ball rolling, out of the holes.",
+    "builds": "Communication",
+    "image": "/images/optimized/holed-sheet.webp",
+    "imageWidth": 768,
+    "imageHeight": 576,
+    "confirm": true
+  },
+  {
+    "id": "balloon-build",
+    "title": "Balloon build",
+    "pillar": "leadership",
+    "summary": "Plan and build one structure together.",
+    "builds": "Planning and roles",
+    "image": "/images/optimized/balloon-build.webp",
+    "imageWidth": 778,
+    "imageHeight": 584,
+    "confirm": true
+  },
+  {
+    "id": "loop-walk",
+    "title": "Loop walk",
+    "pillar": "team",
+    "summary": "Move forward inside one loop.",
+    "builds": "Coordination",
+    "image": "/images/optimized/loop-walk.webp",
+    "imageWidth": 404,
+    "imageHeight": 303,
+    "confirm": true
+  },
+  {
+    "id": "group-lift",
+    "title": "Group lift",
+    "pillar": "leadership",
+    "summary": "Guide one object with many hands.",
+    "builds": "Trust and focus",
+    "image": "/images/optimized/group-lift.webp",
+    "imageWidth": 404,
+    "imageHeight": 303,
+    "confirm": true
+  },
+  {
+    "id": "line-formation",
+    "title": "Line formation",
+    "pillar": "wellness",
+    "summary": "Move in a connected line.",
+    "builds": "Energy and awareness",
+    "image": "/images/optimized/line-formation.webp",
+    "imageWidth": 404,
+    "imageHeight": 303,
+    "confirm": true
+  },
+  {
+    "id": "partner-press",
+    "title": "Partner press",
+    "pillar": "wellness",
+    "summary": "Pair up and meet each other’s effort.",
+    "builds": "Connection",
+    "image": "/images/optimized/high-five.webp",
+    "imageWidth": 512,
+    "imageHeight": 384,
+    "confirm": true
+  }
+]

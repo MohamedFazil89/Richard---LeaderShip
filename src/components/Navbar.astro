@@ -1,0 +1,416 @@
+---
+import { loadAllContent } from '../lib/content';
+
+const { site, sections } = loadAllContent();
+const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '';
+const prefix = isHome ? '' : '/';
+---
+
+<header class="site-nav" data-site-nav>
+  <div class="container nav-inner">
+    <a class="nav-brand" href={`${prefix}#home`}>
+      {site.name}
+    </a>
+
+    <nav class="nav-links-wrap" aria-label={sections.ui.primaryNavLabel}>
+      <ul class="nav-links">
+        {
+          site.nav.map(([label, hash]) => (
+            <li>
+              <a class="nav-link" href={`${prefix}${hash}`} data-nav-section={hash.replace('#', '')}>
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <button
+        type="button"
+        class="btn btn-line theme-btn"
+        data-theme-toggle
+        hidden
+        data-theme-prefix={sections.ui.themeSwitchPrefix}
+        data-theme-light-label={sections.ui.lightThemeLabel}
+        data-theme-dark-label={sections.ui.darkThemeLabel}
+        aria-pressed="true"
+        aria-label={sections.ui.themeSwitchLabel}
+      >
+        <span data-theme-label>{sections.ui.lightThemeLabel}</span>
+      </button>
+
+      <a class="btn btn-primary nav-cta" href={`${prefix}#contact`}>
+        {sections.ui.planSessionLabel}
+      </a>
+
+      <button
+        type="button"
+        class="btn btn-line nav-menu-btn"
+        hidden
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        data-mobile-menu-open
+      >
+        {sections.ui.menuLabel}
+      </button>
+    </div>
+  </div>
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-fill" data-scroll-progress></div>
+  </div>
+</header>
+
+<noscript>
+  <nav class="noscript-nav band-surface" aria-label={sections.ui.mobileNavLabel}>
+    <div class="container">
+      <ul class="noscript-nav-list">
+        {site.nav.map(([label, hash]) => (
+          <li><a href={`${prefix}${hash}`}>{label}</a></li>
+        ))}
+      </ul>
+    </div>
+  </nav>
+</noscript>
+
+<div id="mobile-nav-drawer" class="mobile-drawer" hidden role="dialog" aria-modal="true" aria-label={sections.ui.mobileNavLabel}>
+  <div class="container drawer-top">
+    <span class="nav-brand">{site.name}</span>
+    <button type="button" class="btn btn-line" data-mobile-menu-close aria-label={sections.ui.closeMenuLabel}>
+      {sections.ui.closeLabel}
+    </button>
+  </div>
+
+  <nav class="container drawer-body" aria-label={sections.ui.mobileNavLabel}>
+    <ul class="drawer-list">
+      {
+        site.nav.map(([label, hash]) => (
+          <li>
+            <a class="drawer-link" href={`${prefix}${hash}`} data-drawer-link>
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="drawer-footer">
+      <button
+        type="button"
+        class="btn btn-line"
+        data-theme-toggle
+        hidden
+        data-theme-prefix={sections.ui.themeSwitchPrefix}
+        data-theme-light-label={sections.ui.lightThemeLabel}
+        data-theme-dark-label={sections.ui.darkThemeLabel}
+        aria-pressed="true"
+        aria-label={sections.ui.themeSwitchLabel}
+      >
+        <span data-theme-label>{sections.ui.lightThemeLabel}</span>
+      </button>
+      <a class="btn btn-primary" href={`${prefix}#contact`} data-drawer-link>
+        {sections.ui.planSessionLabel}
+      </a>
+    </div>
+  </nav>
+</div>
+
+<style>
+  .site-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 200;
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+
+  :global([data-theme='dark']) .site-nav,
+  :global([data-theme='dark']) .mobile-drawer {
+    background-image: linear-gradient(120deg, #06070a 0%, #081426 54%, #0b1d42 100%);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: var(--nav-height);
+  }
+
+  .nav-brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 800;
+    font-stretch: 115%;
+    font-variation-settings: 'wght' 800, 'wdth' 115;
+    font-size: 1.125rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .nav-links-wrap {
+    display: none;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.45rem 0.65rem;
+    font-weight: 650;
+    font-stretch: 105%;
+    font-variation-settings: 'wght' 650, 'wdth' 105;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+    transition: color 140ms ease, border-color 140ms ease;
+  }
+
+  .nav-link:hover,
+  .nav-link.is-active {
+    color: var(--text);
+  }
+
+  .nav-link.is-active {
+    border-bottom-color: var(--signal);
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+
+  .theme-btn {
+    display: none;
+    min-height: 44px;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.875rem;
+  }
+
+  .nav-cta {
+    display: none;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    font-size: 0.9375rem;
+  }
+
+  .nav-menu-btn {
+    min-height: 44px;
+    padding: 0.5rem 0.9rem;
+  }
+
+  .noscript-nav {
+    display: flex;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .noscript-nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .noscript-nav-list a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    color: var(--text);
+    font-weight: 650;
+  }
+
+  @media (min-width: 1040px) {
+    .nav-links-wrap {
+      display: block;
+    }
+
+    .theme-btn,
+    .nav-cta {
+      display: inline-flex;
+    }
+
+    .nav-menu-btn {
+      display: none;
+    }
+
+    .noscript-nav {
+      display: none;
+    }
+  }
+
+  .scroll-progress-track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background-color: transparent;
+  }
+
+  .scroll-progress-fill {
+    height: 100%;
+    width: 0%;
+    background-color: var(--cobalt);
+    transform-origin: left center;
+  }
+
+  .mobile-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .mobile-drawer[hidden] {
+    display: none;
+  }
+
+  .drawer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--nav-height);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .drawer-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-block: 1.5rem 2rem;
+    gap: 2rem;
+  }
+
+  .drawer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .drawer-link {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    font-weight: 750;
+    font-stretch: 115%;
+    font-variation-settings: 'wght' 750, 'wdth' 115;
+    font-size: 1.625rem;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .drawer-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  :global(body) {
+    padding-top: var(--nav-height);
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var progressEl = document.querySelector('[data-scroll-progress]');
+    function updateProgress() {
+      if (!progressEl) return;
+      var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = max > 0 ? Math.min(100, Math.max(0, (scrollTop / max) * 100)) : 0;
+      progressEl.style.width = pct.toFixed(2) + '%';
+    }
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress, { passive: true });
+
+    // Mark current section in nav
+    var navLinks = Array.from(document.querySelectorAll('[data-nav-section]'));
+    if ('IntersectionObserver' in window && navLinks.length > 0) {
+      var sectionMap = new Map();
+      navLinks.forEach(function (link) {
+        var id = link.getAttribute('data-nav-section');
+        var sec = id ? document.getElementById(id) : null;
+        if (sec) sectionMap.set(sec, link);
+      });
+
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            navLinks.forEach(function (l) {
+              l.classList.remove('is-active');
+              l.removeAttribute('aria-current');
+            });
+            var activeLink = sectionMap.get(entry.target);
+            if (activeLink) {
+              activeLink.classList.add('is-active');
+              activeLink.setAttribute('aria-current', 'location');
+            }
+          });
+        },
+        { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+      );
+      sectionMap.forEach(function (_, sec) {
+        io.observe(sec);
+      });
+    }
+
+    // Mobile drawer
+    var drawer = document.getElementById('mobile-nav-drawer');
+    var openBtn = document.querySelector('[data-mobile-menu-open]');
+    var closeBtn = document.querySelector('[data-mobile-menu-close]');
+    if (!drawer || !openBtn || !closeBtn) return;
+    openBtn.hidden = false;
+
+    function openDrawer() {
+      drawer.hidden = false;
+      openBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+    }
+
+    function closeDrawer() {
+      drawer.hidden = true;
+      openBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+      openBtn.focus();
+    }
+
+    openBtn.addEventListener('click', openDrawer);
+    closeBtn.addEventListener('click', closeDrawer);
+    drawer.querySelectorAll('[data-drawer-link]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        drawer.hidden = true;
+        openBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !drawer.hidden) closeDrawer();
+    });
+  })();
+</script>

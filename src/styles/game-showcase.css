@@ -1,0 +1,263 @@
+.game-section-heading {
+  max-width: 62ch;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.game-section-heading h2 {
+  max-width: 16ch;
+}
+
+.game-section-heading p {
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+
+.game-highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.game-highlight {
+  min-width: 0;
+  padding: 0 1rem 1.5rem;
+  border-left: 1px solid var(--line);
+}
+
+.game-highlight:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.game-highlight:last-child {
+  padding-right: 0;
+}
+
+.game-highlight h3 {
+  min-height: 2.3em;
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.25rem, 1.8vw, 1.75rem);
+}
+
+.game-preview-frame {
+  aspect-ratio: 1.55;
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.game-preview-scene {
+  width: 100%;
+  height: 100%;
+}
+
+.game-preview-field-line,
+.game-preview-rhythm-loop,
+.game-preview-hold-zone {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.game-preview-field-dot {
+  fill: var(--line);
+}
+
+.game-preview-sheet,
+.game-preview-bank {
+  fill: var(--surface);
+  stroke: var(--text);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.game-preview-hole {
+  fill: var(--bg);
+  stroke: var(--line);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.game-preview-target {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.game-preview-ball,
+.game-preview-beat {
+  fill: var(--signal);
+  stroke: var(--on-signal);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.game-preview-gap {
+  fill: var(--bg);
+  stroke: var(--line);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.game-preview-piece {
+  fill: var(--signal);
+  stroke: var(--on-signal);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.game-preview-figure circle {
+  fill: var(--bg);
+  stroke: var(--text);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.game-preview-figure path {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 4;
+  stroke-linecap: square;
+  vector-effect: non-scaling-stroke;
+}
+
+.game-preview-figure-active circle {
+  fill: var(--signal);
+  stroke: var(--on-signal);
+}
+
+.game-preview-figure-active path {
+  stroke: var(--signal);
+}
+
+.game-preview-pole {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 12;
+  stroke-linecap: square;
+  vector-effect: non-scaling-stroke;
+}
+
+.game-preview-grip {
+  fill: var(--surface);
+  stroke: var(--text);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.game-preview-grip-active {
+  fill: var(--signal);
+  stroke: var(--on-signal);
+}
+
+.game-highlight-hook {
+  min-height: 3.2em;
+  margin-top: 0.9rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.game-highlight-outcome {
+  min-height: 6.5rem;
+  margin-top: 0.9rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line);
+}
+
+.game-highlight-label {
+  margin-bottom: 0.3rem;
+  color: var(--cobalt);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+[data-theme='dark'] .game-highlight-label {
+  color: var(--signal);
+}
+
+.game-showcase-cta {
+  padding-top: 1.25rem;
+}
+
+@media (max-width: 900px) {
+  .game-highlights-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .game-highlight:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .game-highlight:nth-child(even) {
+    padding-right: 0;
+  }
+
+  .game-highlight:nth-child(n + 3) {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .game-highlight h3 {
+    min-height: 0;
+  }
+
+  .game-highlight-outcome {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .game-highlights-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .game-highlight,
+  .game-highlight:first-child,
+  .game-highlight:last-child,
+  .game-highlight:nth-child(odd),
+  .game-highlight:nth-child(even) {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 0.75rem 1rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .game-highlight:first-child {
+    border-top: 0;
+  }
+
+  .game-highlight h3 {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+  }
+
+  .game-preview-frame {
+    grid-column: 1;
+    grid-row: 2 / span 2;
+    align-self: start;
+    aspect-ratio: 1.1;
+  }
+
+  .game-highlight-hook,
+  .game-highlight-outcome {
+    grid-column: 2;
+    min-height: 0;
+    margin-top: 0;
+  }
+
+  .game-highlight-hook {
+    align-self: end;
+  }
+
+  .game-highlight-outcome {
+    align-self: start;
+    padding-top: 0.65rem;
+  }
+}

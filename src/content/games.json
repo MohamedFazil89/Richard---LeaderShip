@@ -1,0 +1,184 @@
+[
+  {
+    "id": "tilt-together",
+    "title": "Tilt together",
+    "mechanic": "balance",
+    "hook": "Can you get the ball home when you only hold one corner?",
+    "controls": "Drag your corner, or use the arrow keys. Press Call to coordinate.",
+    "durationSec": 45,
+    "debrief": {
+      "happened": "You could not do it alone.",
+      "ask": "Who gave directions, and who listened?",
+      "atWork": "Shared goals need one clear voice and many honest signals."
+    },
+    "ui": {
+      "startLabel": "Start task",
+      "pauseLabel": "Pause",
+      "resumeLabel": "Resume",
+      "callLabel": "Call",
+      "replayLabel": "Play again",
+      "anotherLabel": "Play another",
+      "gamePickerLabel": "Choose a task",
+      "continueLabel": "Continue",
+      "guideSkipLabel": "Skip demo",
+      "howToTitle": "How to play",
+      "howToSteps": [
+        "Move the yellow corner with the arrow keys or by dragging it.",
+        "Tilt the sheet to guide the ball toward the target.",
+        "Press Call to help your teammates follow your signal."
+      ],
+      "walkthroughTitle": "A three-step walkthrough",
+      "walkthroughSteps": [
+        {
+          "icon": "move",
+          "title": "Take a corner",
+          "body": "You control one handle. Your teammates hold the other three."
+        },
+        {
+          "icon": "tilt",
+          "title": "Find the line",
+          "body": "Tilt the sheet to guide the ball past the holes."
+        },
+        {
+          "icon": "call",
+          "title": "Call it together",
+          "body": "Signal clearly and your teammates can follow."
+        }
+      ],
+      "youLabel": "You",
+      "targetLabel": "Target",
+      "joinedTeamLabel": "You've joined the team",
+      "secondsLeftLabel": "seconds left",
+      "statusLabel": "Team signal",
+      "uncoordinatedStatus": "Your teammates are adjusting to your movement.",
+      "coordinatedStatus": "Clear signal. The team is moving together.",
+      "startAnnouncement": "Task started. Move the yellow corner toward the target.",
+      "callAnnouncement": "Call on. Your teammates will follow your signal.",
+      "callOffAnnouncement": "Call off. Your teammates are responding independently.",
+      "pauseAnnouncement": "Task paused.",
+      "resumeAnnouncement": "Task resumed.",
+      "finishAnnouncement": "The task is complete. Take a moment to reflect.",
+      "dpadLabel": "Tilt control",
+      "moveUpLabel": "Tilt up",
+      "moveDownLabel": "Tilt down",
+      "moveLeftLabel": "Tilt left",
+      "moveRightLabel": "Tilt right",
+      "debriefTitle": "Take it back to work",
+      "happenedLabel": "What happened",
+      "askLabel": "What I'd ask you",
+      "atWorkLabel": "Back at work",
+      "teamCtaLabel": "Try this with your real team",
+      "emailSubjectPrefix": "I'd like to plan a team session around "
+    },
+    "confirm": true
+  },
+  {
+    "id": "build-the-bridge",
+    "title": "Build the bridge",
+    "mechanic": "sequence",
+    "hook": "Plan first, or start now?",
+    "controls": "Choose a start, then place each piece.",
+    "durationSec": 45,
+    "debrief": {
+      "happened": "Your first choice shaped the whole build.",
+      "ask": "What did you agree before you began?",
+      "atWork": "Agree on roles before work begins."
+    },
+    "uiOverrides": {
+      "statusLabel": "Build signal",
+      "uncoordinatedStatus": "Your first choice shapes how the team begins.",
+      "coordinatedStatus": "A shared plan keeps each piece in place.",
+      "howToSteps": [
+        "Choose Plan first or Start now.",
+        "Place each piece to span the gap.",
+        "Watch your team respond to your first choice."
+      ],
+      "walkthroughTitle": "Build the bridge",
+      "walkthroughSteps": [
+        { "icon": "move", "title": "Choose", "body": "Plan first, or start now." },
+        { "icon": "tilt", "title": "Place", "body": "Add pieces as your team brings them." },
+        { "icon": "call", "title": "Notice", "body": "See what your first choice changed." }
+      ],
+      "startAnnouncement": "Choose how your team will begin.",
+      "actionAnnouncement": "Piece placed. Keep building.",
+      "planFirstLabel": "Plan first",
+      "startNowLabel": "Start now",
+      "placePieceLabel": "Place the next piece"
+    },
+    "confirm": true
+  },
+  {
+    "id": "walk-as-one",
+    "title": "Walk as one",
+    "mechanic": "rhythm",
+    "hook": "Keep five people in step.",
+    "controls": "Tap or press Space on the beat. Turn on Call the count for help.",
+    "durationSec": 30,
+    "debrief": {
+      "happened": "One late step moved everyone.",
+      "ask": "What kept you in rhythm?",
+      "atWork": "Hand-offs work when the timing is said out loud."
+    },
+    "uiOverrides": {
+      "callLabel": "Call the count",
+      "targetLabel": "Shared beat",
+      "statusLabel": "Team rhythm",
+      "uncoordinatedStatus": "Find the beat together.",
+      "coordinatedStatus": "A clear count makes room for each step.",
+      "howToSteps": [
+        "Watch the moving signal.",
+        "Tap or press Space as it reaches the top.",
+        "Call the count to widen the timing window."
+      ],
+      "walkthroughTitle": "Find a shared rhythm",
+      "walkthroughSteps": [
+        { "icon": "move", "title": "Watch", "body": "Follow the moving signal." },
+        { "icon": "tilt", "title": "Step", "body": "Tap when it reaches the top." },
+        { "icon": "call", "title": "Call", "body": "Say the count to bring the team together." }
+      ],
+      "startAnnouncement": "Watch the signal and step with the beat.",
+      "callAnnouncement": "Count called. The timing window is wider.",
+      "callOffAnnouncement": "Count off. Find the beat together.",
+      "rhythmTapLabel": "Step on the beat",
+      "actionAnnouncement": "Step taken. Keep the rhythm."
+    },
+    "confirm": true
+  },
+  {
+    "id": "lift-level",
+    "title": "Lift level",
+    "mechanic": "hold",
+    "hook": "Lower it together. Don’t let it tip.",
+    "controls": "Hold to lower your end, release to wait.",
+    "durationSec": 30,
+    "debrief": {
+      "happened": "Going fast on your side tipped the team.",
+      "ask": "When did you slow down for someone else?",
+      "atWork": "Progress is the pace of the whole team."
+    },
+    "uiOverrides": {
+      "callLabel": "Set the pace",
+      "targetLabel": "Level together",
+      "statusLabel": "Shared pace",
+      "uncoordinatedStatus": "Your teammates are adjusting to your pace.",
+      "coordinatedStatus": "Your teammates can match a clear pace.",
+      "howToSteps": [
+        "Hold to lower your end of the pole.",
+        "Release to let your teammates catch up.",
+        "Set the pace together to keep it level."
+      ],
+      "walkthroughTitle": "Lift level",
+      "walkthroughSteps": [
+        { "icon": "move", "title": "Hold", "body": "Lower your end of the pole." },
+        { "icon": "tilt", "title": "Wait", "body": "Release and let your team catch up." },
+        { "icon": "call", "title": "Match", "body": "Keep a steady pace together." }
+      ],
+      "startAnnouncement": "Hold to lower your end. Release to wait.",
+      "callAnnouncement": "Pace set. Your teammates will adjust together.",
+      "callOffAnnouncement": "Pace reset. Your teammates are responding independently.",
+      "holdLabel": "Hold to lower your end",
+      "actionAnnouncement": "You are holding. Release when ready."
+    },
+    "confirm": true
+  }
+]

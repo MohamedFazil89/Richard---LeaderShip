@@ -1,0 +1,29 @@
+[
+  {
+    "id": "leadership",
+    "title": "Leadership",
+    "line": "I help new and growing managers brief clearly, decide faster and follow through.",
+    "atWork": "Meetings end with an owner and a date.",
+    "image": "/images/optimized/leadership-seminar.webp",
+    "imageWidth": 1280,
+    "imageHeight": 853
+  },
+  {
+    "id": "team",
+    "title": "Team building",
+    "line": "I put your team in a shared challenge and show them how they really work together.",
+    "atWork": "Help and information move sooner.",
+    "image": "/images/optimized/holed-sheet.webp",
+    "imageWidth": 768,
+    "imageHeight": 576
+  },
+  {
+    "id": "wellness",
+    "title": "Corporate wellness",
+    "line": "I bring fitness coaching into the workday so your people move, reset and show up with energy.",
+    "atWork": "Wellbeing becomes a shared habit.",
+    "image": "/images/optimized/line-formation.webp",
+    "imageWidth": 404,
+    "imageHeight": 303
+  }
+]

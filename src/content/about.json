@@ -1,0 +1,32 @@
+{
+  "text": "I studied aeronautical engineering, then business. For 12 years I’ve led people and run training. Today I get teams on their feet, because I’ve seen people understand faster when they do it themselves.",
+  "stats": [
+    {
+      "value": 12,
+      "suffix": "",
+      "label": "years of experience"
+    }
+  ],
+  "credentials": [
+    {
+      "title": "MBA",
+      "confirm": false
+    },
+    {
+      "title": "Aeronautical Engineering graduate",
+      "confirm": false
+    },
+    {
+      "title": "Certified Professional Trainer in Experiential Learning, IIPE Canada",
+      "confirm": true
+    },
+    {
+      "title": "GOAL Facilitator",
+      "confirm": true
+    },
+    {
+      "title": "NASM certified fitness coach",
+      "confirm": true
+    }
+  ]
+}

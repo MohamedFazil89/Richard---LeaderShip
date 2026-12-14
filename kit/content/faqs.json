@@ -1,0 +1,42 @@
+[
+  {
+    "q": "Is this only fun and games?",
+    "a": "No. I give each task a goal and close it with a debrief about work.",
+    "confirm": false
+  },
+  {
+    "q": "Does my team need to be fit?",
+    "a": "No. Tell me about any access or health needs and I’ll adapt the roles.",
+    "confirm": true
+  },
+  {
+    "q": "Can you design around our goal?",
+    "a": "Yes. I customise programmes with you.",
+    "confirm": false
+  },
+  {
+    "q": "Indoors or outdoors?",
+    "a": "I run both.",
+    "confirm": false
+  },
+  {
+    "q": "How many people can join?",
+    "a": "It depends on the format and venue. Share your number and I’ll plan around it.",
+    "confirm": true
+  },
+  {
+    "q": "Where do you run sessions?",
+    "a": "I’m based in Chennai. Ask me about your location.",
+    "confirm": true
+  },
+  {
+    "q": "What happens after the session?",
+    "a": "Your team leaves with actions. Ask me about a follow-up review.",
+    "confirm": true
+  },
+  {
+    "q": "What does it cost?",
+    "a": "It depends on size, length and venue. I quote after a short call.",
+    "confirm": true
+  }
+]

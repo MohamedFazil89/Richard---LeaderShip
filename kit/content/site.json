@@ -1,0 +1,47 @@
+{
+  "name": "Richard K Yusuf",
+  "nav": [
+    [
+      "Home",
+      "#home"
+    ],
+    [
+      "About",
+      "#about"
+    ],
+    [
+      "Programs",
+      "#programs"
+    ],
+    [
+      "Games",
+      "#play"
+    ],
+    [
+      "Reviews",
+      "#reviews"
+    ],
+    [
+      "FAQ",
+      "#faq"
+    ],
+    [
+      "Contact",
+      "#contact"
+    ]
+  ],
+  "hero": {
+    "headline": "Leadership, team building and wellness your people take back to work.",
+    "sub": "I’m Richard K Yusuf. I help founders, HR and L&D teams build stronger people through games, movement and honest conversation.",
+    "primary": "Plan a session with me",
+    "secondary": "Play a task",
+    "video": "/video/hero.mp4"
+  },
+  "contact": {
+    "phone": "+91 84284 33995",
+    "email": "richsamyaero12@gmail.com",
+    "whatsapp": "918428433995",
+    "confirmed": false
+  },
+  "closing": "Tell me what your team is finding hard."
+}

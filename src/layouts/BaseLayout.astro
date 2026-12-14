@@ -1,35 +1,45 @@
 ---
-import '@fontsource-variable/archivo/wdth.css';
-import '@fontsource-variable/source-sans-3';
-import '@fontsource/archivo/700.css';
-import '@fontsource/archivo/800.css';
-import '@fontsource/source-sans-3/400.css';
-import '@fontsource/source-sans-3/600.css';
-import '@fontsource/source-sans-3/700.css';
+import '@fontsource-variable/mona-sans/standard.css';
+import '../styles/tokens.css';
 import '../styles/global.css';
-import Header from '../components/Header.astro';
+import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
-import MobileBottomBar from '../components/MobileBottomBar.astro';
-import { siteConfig } from '../data/siteConfig';
+import { loadAllContent } from '../lib/content';
 
 interface Props {
   title: string;
   description: string;
   canonicalPath?: string;
-  structuredData?: Record<string, unknown> | Record<string, unknown>[];
-  hasMobileBar?: boolean;
 }
 
-const {
-  title,
-  description,
-  canonicalPath = Astro.url.pathname,
-  structuredData,
-  hasMobileBar = true,
-} = Astro.props;
+const { title, description, canonicalPath = Astro.url.pathname } = Astro.props;
+const { site, sections } = loadAllContent();
+const isPreview = process.env.ALLOW_PLACEHOLDERS === 'true';
+const siteUrl = Astro.site?.toString() || 'https://richardkyusuf.example';
+const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
+const ogImageUrl = new URL('/og-image.png', siteUrl).toString();
 
-const canonicalUrl = new URL(canonicalPath, siteConfig.domain).toString();
-const ogImageUrl = new URL('/og-image.png', siteConfig.domain).toString();
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: site.name,
+    jobTitle: 'Leadership, team building and corporate wellness trainer',
+    url: siteUrl,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: site.name,
+    description,
+    url: siteUrl,
+    areaServed: 'Chennai, India',
+    provider: {
+      '@type': 'Person',
+      name: site.name,
+    },
+  },
+];
 ---
 
 <!doctype html>
@@ -40,6 +50,7 @@ const ogImageUrl = new URL('/og-image.png', siteConfig.domain).toString();
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
+    {isPreview && <meta name="robots" content="noindex, nofollow" />}
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
@@ -51,51 +62,135 @@ const ogImageUrl = new URL('/og-image.png', siteConfig.domain).toString();
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
-
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
+    <!-- Set initial theme before first paint (no flash) -->
+    <script is:inline>
+      (function () {
+        var theme = 'dark';
+        try {
+          var saved = localStorage.getItem('rkf-theme');
+          if (saved === 'light' || saved === 'dark') {
+            theme = saved;
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+            theme = 'light';
+          }
+        } catch (e) {
+          if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+            theme = 'light';
+          }
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{sections.ui.skipLinkLabel}</a>
     {
-      structuredData && (
-        <script
-          type="application/ld+json"
-          set:html={JSON.stringify(structuredData)}
-        />
+      isPreview && (
+        <div class="preview-ribbon" role="status">
+          <div class="container preview-ribbon-inner">
+            <span class="signal-tag">{sections.ui.previewLabel}</span>
+            <span>{sections.ui.previewDescription}</span>
+          </div>
+        </div>
       )
     }
-  </head>
-  <body class={hasMobileBar ? 'has-mobile-bar' : ''}>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
-    <Header />
+    <Navbar />
     <main id="main-content" tabindex="-1">
       <slot />
     </main>
     <Footer />
-    {hasMobileBar && <MobileBottomBar />}
 
     <script is:inline>
-      // Lightweight analytics event helper (fires custom DOM events + dataLayer/gtag if installed)
-      window.trackSiteEvent = function (eventName, detail) {
-        try {
-          window.dispatchEvent(new CustomEvent('rkf:analytics', { detail: { event: eventName, ...detail } }));
-          if (Array.isArray(window.dataLayer)) {
-            window.dataLayer.push({ event: eventName, ...detail });
-          }
-          if (typeof window.gtag === 'function') {
-            window.gtag('event', eventName, detail || {});
-          }
-        } catch (_) {}
-      };
-
-      document.addEventListener('click', function (e) {
-        const el = e.target && e.target.closest ? e.target.closest('[data-track]') : null;
-        if (!el) return;
-        const eventName = el.getAttribute('data-track');
-        if (eventName) {
-          window.trackSiteEvent(eventName, {
-            location: el.getAttribute('data-track-location') || window.location.pathname,
+      (function () {
+        function syncThemeButtons(theme) {
+          document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+            var nextLabel = theme === 'dark'
+              ? btn.getAttribute('data-theme-light-label')
+              : btn.getAttribute('data-theme-dark-label');
+            var prefix = btn.getAttribute('data-theme-prefix');
+            btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+            btn.setAttribute('aria-label', (prefix || '') + ' ' + (nextLabel || ''));
+            btn.hidden = false;
+            var labelEl = btn.querySelector('[data-theme-label]');
+            if (labelEl) {
+              labelEl.textContent = nextLabel || '';
+            }
           });
         }
-      });
+
+        function applyTheme(next) {
+          document.documentElement.dataset.theme = next;
+          try {
+            localStorage.setItem('rkf-theme', next);
+          } catch (e) {}
+          syncThemeButtons(next);
+          window.dispatchEvent(new CustomEvent('rkf:theme-change', { detail: { theme: next } }));
+        }
+
+        syncThemeButtons(document.documentElement.dataset.theme || 'dark');
+
+        window.__toggleTheme = function (triggerEl) {
+          var current = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+          var next = current === 'dark' ? 'light' : 'dark';
+          var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+          if (!document.startViewTransition || reduced) {
+            applyTheme(next);
+            return;
+          }
+
+          var rect = triggerEl && triggerEl.getBoundingClientRect ? triggerEl.getBoundingClientRect() : null;
+          var x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+          var y = rect ? rect.top + rect.height / 2 : 36;
+          var maxRadius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+
+          var transition = document.startViewTransition(function () {
+            applyTheme(next);
+          });
+
+          transition.ready.then(function () {
+            document.documentElement.animate(
+              {
+                clipPath: [
+                  'circle(0px at ' + x + 'px ' + y + 'px)',
+                  'circle(' + maxRadius + 'px at ' + x + 'px ' + y + 'px)',
+                ],
+              },
+              {
+                duration: 420,
+                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                pseudoElement: '::view-transition-new(root)',
+              }
+            );
+          }).catch(function () {});
+        };
+
+        document.addEventListener('click', function (e) {
+          var btn = e.target && e.target.closest ? e.target.closest('[data-theme-toggle]') : null;
+          if (!btn) return;
+          window.__toggleTheme(btn);
+        });
+      })();
     </script>
   </body>
 </html>
+
+<style>
+  .preview-ribbon {
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--line);
+    padding-block: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .preview-ribbon-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+</style>

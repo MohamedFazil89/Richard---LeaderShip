@@ -1,0 +1,78 @@
+{
+  "programs": {
+    "heading": "What I bring",
+    "intro": "Practical sessions built around the way your people work.",
+    "atWorkLabel": "At work"
+  },
+  "audience": {
+    "heading": "Who I work with",
+    "intro": "Choose the challenge that feels closest to your team.",
+    "problemLabel": "Your problem",
+    "whatILabel": "What I do",
+    "contactLabel": "Talk about your team"
+  },
+  "tasks": {
+    "heading": "Put practice to work",
+    "intro": "A few of the shared challenges I use with teams.",
+    "filterLabel": "Filter tasks",
+    "allLabel": "All",
+    "leadershipLabel": "Leadership",
+    "teamLabel": "Team building",
+    "wellnessLabel": "Wellness",
+    "buildsLabel": "Builds"
+  },
+  "skills": {
+    "heading": "What your team practises",
+    "intro": "Skills become clearer when people use them together."
+  },
+  "formats": {
+    "heading": "Choose a way to work",
+    "intro": "Choose a format to see how we could use the time.",
+    "stepsLabel": "One possible flow",
+    "bestForLabel": "Best for"
+  },
+  "about": {
+    "heading": "Engineer by study. Trainer on the ground.",
+    "credentialsLabel": "Training and study",
+    "imageAlt": "Richard K Yusuf speaking with a microphone and notes"
+  },
+  "reviews": {
+    "heading": "What clients say about us",
+    "intro": "Sample reviews are clearly marked while consent is pending.",
+    "accessibleLabel": "Sample reviews",
+    "badgeLabel": "Sample review",
+    "ratingLabel": "out of 5"
+  },
+  "faq": {
+    "heading": "Questions before we meet",
+    "intro": "Clear answers to help you plan your next step."
+  },
+  "contact": {
+    "heading": "Tell me what your team is finding hard.",
+    "intro": "Share a little about your team and I’ll get back to you.",
+    "callLabel": "Call",
+    "whatsappLabel": "WhatsApp",
+    "emailLabel": "Email",
+    "privacyNote": "I’ll use your details to respond to this enquiry. Read how I handle them in the privacy notice.",
+    "privacyLinkLabel": "Privacy notice"
+  },
+  "ui": {
+    "planSessionLabel": "Plan a session",
+    "menuLabel": "Menu",
+    "closeLabel": "Close",
+    "closeMenuLabel": "Close navigation menu",
+    "themeSwitchLabel": "Switch theme",
+    "themeSwitchPrefix": "Switch to",
+    "lightThemeLabel": "Light theme",
+    "darkThemeLabel": "Dark theme",
+    "primaryNavLabel": "Primary",
+    "mobileNavLabel": "Mobile primary navigation",
+    "footerNavLabel": "Navigate",
+    "footerContactLabel": "Contact",
+    "privacyLabel": "Privacy",
+    "privacyNoticeLabel": "Privacy notice",
+    "skipLinkLabel": "Skip to main content",
+    "previewLabel": "Preview",
+    "previewDescription": "Preview build with sample reviews and unconfirmed items. Search indexing disabled."
+  }
+}
