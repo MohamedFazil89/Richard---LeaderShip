@@ -11,18 +11,22 @@ const { pillars, audience, sections } = Astro.props;
 ---
 
 <section id="programs" class="program-band band section-pad" aria-labelledby="program-heading" data-pillar-section>
-  <div class="container grid-12">
-    <div class="program-heading col-12">
-      <h2 id="program-heading">{sections.programs.heading}</h2>
-      <p>{sections.programs.intro}</p>
-    </div>
-
-    <div class="pillar-panels col-12">
+  <div class="program-horizontal-wrap" data-pillar-wrapper>
+    <div class="program-sticky" data-pillar-sticky>
+      <div class="container program-heading" data-pillar-heading>
+        <h2 id="program-heading">{sections.programs.heading}</h2>
+        <p>{sections.programs.intro}</p>
+      </div>
+      <div class="program-progress container" role="tablist" aria-label={sections.programs.heading} data-pillar-tabs>
         {pillars.map((pillar, index) => (
-          <article
-            class:list={['pillar-panel', index % 2 === 1 && 'is-reversed']}
-            aria-labelledby={`pillar-${pillar.id}-heading`}
-          >
+          <button type="button" role="tab" aria-selected={index === 0 ? 'true' : 'false'} data-pillar-tab={index}>
+            {index + 1}. {pillar.title}
+          </button>
+        ))}
+      </div>
+      <div class="pillar-track" data-pillar-track>
+        {pillars.map((pillar, index) => (
+          <article class="pillar-panel" tabindex="0" aria-labelledby={`pillar-${pillar.id}-heading`} data-pillar-panel={index}>
             <div class="pillar-image-frame img-duotone-wrap">
               <img
                 src={pillar.image}
@@ -42,6 +46,7 @@ const { pillars, audience, sections } = Astro.props;
             </div>
           </article>
         ))}
+      </div>
     </div>
   </div>
 </section>
@@ -92,6 +97,105 @@ const { pillars, audience, sections } = Astro.props;
 </section>
 
 <style>
+  .program-band {
+    background: #fbf8f3;
+    color: #0b1f3a;
+  }
+  .program-band.section-pad,
+  .audience-band.section-pad {
+    padding-block: 96px;
+  }
+  .program-heading h2,
+  .audience-heading h2 {
+    font-family: 'Marcellus', Georgia, serif;
+    font-size: clamp(34px, 4vw, 52px);
+    font-weight: 400;
+  }
+  .program-heading p {
+    color: #4a5a75;
+  }
+  .pillar-panels {
+    border-top: 0;
+  }
+  .pillar-panel {
+    border-bottom: 0;
+    gap: clamp(48px, 6vw, 72px);
+  }
+  .pillar-image-frame {
+    min-height: 360px;
+    height: 360px;
+    border-radius: 180px 180px 16px 16px;
+    background: transparent;
+    clip-path: none;
+  }
+  .pillar-image-frame::after,
+  .pillar-image-line {
+    display: none;
+  }
+  .pillar-image {
+    min-height: 360px;
+    filter: saturate(0.88) contrast(1.02) sepia(0.08);
+    object-fit: cover;
+  }
+  .pillar-kicker {
+    color: #7a5c24;
+  }
+  .pillar-copy h3 {
+    font-family: 'Marcellus', Georgia, serif;
+    font-weight: 400;
+  }
+  .pillar-at-work {
+    border-top: 0;
+    color: #4a5a75;
+  }
+  .pillar-at-work span {
+    color: #7a5c24;
+  }
+  .audience-band {
+    background: #07143f;
+    color: #eef4ff;
+  }
+  .audience-heading p,
+  .audience-panel p,
+  .audience-trigger {
+    color: #dce3f2;
+  }
+  .audience-heading h2 {
+    color: #fbf8f3;
+  }
+  .audience-rows {
+    border-top: 0;
+  }
+  .audience-row {
+    border-left: 2px solid transparent;
+    border-bottom: 0;
+  }
+  .audience-row.is-active {
+    border-left-color: #cba76a;
+    background: #0f2140;
+  }
+  .audience-trigger-mark,
+  .audience-panel h3 {
+    color: #cba76a;
+  }
+  .audience-cta {
+    border-radius: 999px;
+  }
+
+  @media (max-width: 600px) {
+    .program-band.section-pad,
+    .audience-band.section-pad {
+      padding-block: 64px;
+    }
+    .pillar-panel {
+      gap: 24px;
+    }
+    .pillar-image-frame,
+    .pillar-image {
+      min-height: 300px;
+      height: 300px;
+    }
+  }
   .program-heading,
   .audience-heading {
     grid-column: 1 / -1;
@@ -275,7 +379,113 @@ const { pillars, audience, sections } = Astro.props;
     display: none !important;
   }
 
-  @media (max-width: 900px) {
+  .program-band {
+    overflow: clip;
+    padding: 0;
+    background: #fbf8f3;
+  }
+  .program-horizontal-wrap {
+    position: relative;
+  }
+  .program-sticky {
+    position: sticky;
+    top: var(--nav-height);
+    height: calc(100svh - var(--nav-height));
+    min-height: 520px;
+    overflow: clip;
+    background: #fbf8f3;
+  }
+  .program-heading {
+    position: relative;
+    z-index: 3;
+    padding-top: 32px;
+  }
+  .program-heading h2 {
+    font-family: 'Marcellus', Georgia, serif;
+    font-size: clamp(34px, 4vw, 52px);
+    font-weight: 400;
+  }
+  .program-heading p {
+    color: #4a5a75;
+  }
+  .program-progress {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .program-progress button {
+    min-height: 44px;
+    padding: 0.6rem 1rem;
+    border: 1px solid #cbd5e5;
+    border-radius: 999px;
+    background: #fff;
+    color: #0b1f3a;
+    font-family: 'Mulish', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .program-progress button[aria-selected='true'] {
+    border-color: #cba76a;
+    background: #cba76a;
+  }
+  .pillar-track {
+    display: flex;
+    width: 300vw;
+    height: calc(100% - 180px);
+    will-change: transform;
+  }
+  .pillar-panel {
+    flex: 0 0 100vw;
+    width: 100vw;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(48px, 6vw, 72px);
+    margin: 0;
+    padding: 24px max(var(--gutter), calc((100vw - 1200px) / 2));
+    border: 0;
+  }
+  .pillar-image-frame,
+  .pillar-image {
+    min-height: 320px;
+    height: min(42vh, 420px);
+  }
+  .pillar-copy h3 {
+    font-family: 'Marcellus', Georgia, serif;
+    font-size: clamp(34px, 3.2vw, 48px);
+    font-weight: 400;
+  }
+  .pillar-kicker,
+  .pillar-at-work span {
+    color: #7a5c24;
+  }
+
+  @media (max-width: 900px), (max-height: 620px) {
+    .program-horizontal-wrap {
+      height: auto;
+    }
+    .program-sticky {
+      position: relative;
+      top: auto;
+      height: auto;
+      min-height: 0;
+      overflow: clip;
+    }
+    .pillar-track {
+      width: 100%;
+      height: auto;
+      flex-direction: column;
+      transform: none !important;
+    }
+    .pillar-panel {
+      flex: 0 0 auto;
+      width: 100%;
+      min-height: 0;
+      padding: 48px var(--gutter);
+    }
     .pillar-panel {
       min-height: 340px;
     }
@@ -332,12 +542,136 @@ const { pillars, audience, sections } = Astro.props;
       padding-inline: 1rem;
     }
   }
+  /* Professional horizontal and audience reset */
+  .program-horizontal-wrap {
+    background: #fbf8f3;
+  }
+  .program-sticky {
+    border-bottom: 1px solid #cbd5e5;
+  }
+  .program-heading {
+    max-width: 1200px;
+  }
+  .program-heading h2 {
+    color: #0b1f3a;
+  }
+  .program-heading p {
+    color: #4a5a75;
+  }
+  .pillar-image-frame {
+    background: #dce3f2;
+  }
+  .pillar-image-frame::after {
+    display: none;
+  }
+  .pillar-image {
+    filter: saturate(0.9) sepia(0.06);
+  }
+  .pillar-copy h3 {
+    color: #0b1f3a;
+  }
+  .pillar-copy p,
+  .pillar-at-work {
+    color: #4a5a75;
+  }
+  .audience-band {
+    background: #07143f;
+  }
+  .audience-heading h2,
+  .audience-heading p,
+  .audience-trigger,
+  .audience-panel p {
+    color: #fbf8f3;
+  }
+  .audience-heading p,
+  .audience-panel p {
+    color: #c9d3ea;
+  }
+  .audience-row {
+    border-bottom: 1px solid #2c4585;
+  }
+  .audience-row.is-active {
+    background: #0f2257;
+  }
+  .audience-panel h3,
+  .audience-trigger-mark {
+    color: #d9b878;
+  }
+  .audience-cta {
+    border-radius: 999px;
+  }
+  @media (max-width: 900px), (max-height: 620px) {
+    .pillar-panel {
+      min-height: 0;
+      padding: 48px var(--gutter);
+    }
+  }
 </style>
 
 <script>
   import { gsap } from 'gsap';
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const pillarSection = document.querySelector<HTMLElement>('[data-pillar-section]');
+  const pillarWrapper = pillarSection?.querySelector<HTMLElement>('[data-pillar-wrapper]');
+  const pillarSticky = pillarSection?.querySelector<HTMLElement>('[data-pillar-sticky]');
+  const pillarTrack = pillarSection?.querySelector<HTMLElement>('[data-pillar-track]');
+  const pillarTabs = Array.from(pillarSection?.querySelectorAll<HTMLButtonElement>('[data-pillar-tab]') ?? []);
+  const pillarPanels = Array.from(pillarSection?.querySelectorAll<HTMLElement>('[data-pillar-panel]') ?? []);
+
+  if (pillarWrapper && pillarSticky && pillarTrack) {
+    let frame = 0;
+    const reduced = () => reducedMotion.matches || window.innerWidth <= 900 || window.innerHeight <= 620;
+
+    const updateHorizontal = () => {
+      frame = 0;
+      if (reduced()) {
+        pillarWrapper.style.height = 'auto';
+        pillarTrack.style.transform = 'none';
+        return;
+      }
+      const stickyHeight = pillarSticky.getBoundingClientRect().height;
+      const trackWidth = pillarTrack.scrollWidth;
+      const viewportWidth = window.innerWidth;
+      const travel = Math.max(0, trackWidth - viewportWidth);
+      pillarWrapper.style.height = `${Math.ceil(stickyHeight + travel)}px`;
+      const rect = pillarWrapper.getBoundingClientRect();
+      const navHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 72;
+      const start = window.scrollY + rect.top - navHeight;
+      const progress = Math.max(0, Math.min(1, (window.scrollY - start) / travel));
+      pillarTrack.style.transform = `translate3d(${-progress * travel}px, 0, 0)`;
+      const active = Math.min(pillarTabs.length - 1, Math.round(progress * (pillarTabs.length - 1)));
+      pillarTabs.forEach((tab, index) => tab.setAttribute('aria-selected', String(index === active)));
+    };
+
+    const requestUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateHorizontal);
+    };
+
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate);
+    pillarTabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => {
+        if (reduced()) {
+          pillarPanels[index]?.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+          return;
+        }
+        const rect = pillarWrapper.getBoundingClientRect();
+        const navHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 72;
+        const travel = Math.max(0, pillarTrack.scrollWidth - window.innerWidth);
+        const target = window.scrollY + rect.top - navHeight + travel * (index / Math.max(1, pillarTabs.length - 1));
+        window.scrollTo({ top: target, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+      });
+    });
+    pillarPanels.forEach((panel) => {
+      panel.addEventListener('focus', () => {
+        const index = Number(panel.dataset.pillarPanel || 0);
+        pillarTabs[index]?.click();
+      });
+    });
+    requestUpdate();
+  }
 
   const audienceSection = document.querySelector<HTMLElement>('[data-audience-section]');
   const audienceRows = gsap.utils.toArray<HTMLElement>('[data-audience-row]', audienceSection);

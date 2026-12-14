@@ -36,6 +36,7 @@ export const SiteSchema = z.object({
   nav: z.array(z.tuple([z.string().min(1), z.string().min(1)])).min(1),
   hero: z.object({
     headline: z.string().min(1),
+    accent: z.string().min(1),
     sub: z.string().min(1),
     primary: z.string().min(1),
     secondary: z.string().min(1),
@@ -46,6 +47,7 @@ export const SiteSchema = z.object({
     imageDescription: z.string().min(1),
     experienceYears: z.number().int().positive(),
     experienceLabel: z.string().min(1),
+    highlights: z.array(z.tuple([z.string().min(1), z.string().min(1)])).length(3),
   }),
   clients: z.object({
     accessibleLabel: z.string().min(1),

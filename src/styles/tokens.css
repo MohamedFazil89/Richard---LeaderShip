@@ -2,23 +2,25 @@
   color-scheme: dark light;
 
   /* Default dark tokens (also matched by [data-theme='dark']) */
-  --bg: #081426;
-  --surface: #0f2140;
-  --text: #eef4ff;
-  --muted: #a9b8d0;
-  --line: #22365c;
+  --bg: #07143f;
+  --surface: #0f2257;
+  --text: #fbf8f3;
+  --muted: #9fafd4;
+  --line: #2c4585;
+  --body: #c9d3ea;
   --cobalt: #1f6bff;
   --cobalt-hover: #3b7eff;
   --on-cobalt: #ffffff;
-  --signal: #ffc62e;
+  --signal: #d9b878;
   --on-signal: #0b1f3a;
   --logo-strip-bg: #ffffff;
   --error: #ff6b6b;
   --success: #3ddc97;
 
-  --font-sans: 'Mona Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Mulish', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: 'Marcellus', Georgia, serif;
 
-  --container-max: 1320px;
+  --container-max: 1200px;
   --gutter: clamp(1rem, 2.5vw, 2rem);
   --nav-height: 72px;
 }

@@ -179,6 +179,244 @@
   color: var(--signal);
 }
 
+.game-band {
+  background: #fbf8f3;
+  color: #0b1f3a;
+  padding-block: 96px;
+}
+.game-band .game-section-heading {
+  border-bottom: 0;
+}
+.game-band .game-section-heading h2,
+.game-band .game-highlight h3 {
+  font-family: 'Marcellus', Georgia, serif;
+  font-weight: 400;
+}
+.game-band .game-section-heading p,
+.game-band .game-highlight-outcome,
+.game-band .game-highlight-hook {
+  color: #4a5a75;
+}
+.game-highlights-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  border-bottom: 0;
+}
+.game-highlight {
+  padding: 0;
+  border-left: 0;
+  border-radius: 16px;
+  background: #dce3f2;
+  overflow: hidden;
+}
+.game-highlight h3,
+.game-highlight-hook,
+.game-highlight-outcome {
+  margin-inline: 16px;
+}
+.game-highlight h3 {
+  min-height: 3.2em;
+  margin-block: 16px 8px;
+}
+.game-preview-frame {
+  border-block: 0;
+  background: #dce3f2;
+}
+.game-preview-field-line,
+.game-preview-rhythm-loop,
+.game-preview-hold-zone {
+  stroke: #07143f;
+}
+.game-preview-sheet,
+.game-preview-bank,
+.game-preview-hole,
+.game-preview-gap {
+  fill: #fbf8f3;
+  stroke: #07143f;
+}
+.game-preview-target,
+.game-preview-pole,
+.game-preview-beat,
+.game-preview-piece,
+.game-preview-figure-active path {
+  stroke: #cba76a;
+  fill: #cba76a;
+}
+.game-highlight-label {
+  color: #7a5c24;
+}
+.game-highlight-outcome {
+  border-top: 1px solid #cba76a;
+  min-height: 7.5rem;
+}
+.game-showcase-cta .btn {
+  border-radius: 999px;
+}
+
+@media (max-width: 900px) {
+  .game-highlights-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .game-band {
+    padding-block: 64px;
+  }
+  .game-highlights-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Practice court system */
+.game-band {
+  background: #fbf8f3;
+  padding-block: 96px;
+}
+.game-band .game-section-heading h2 {
+  font-family: 'Marcellus', Georgia, serif;
+  font-size: clamp(34px, 4vw, 52px);
+  color: #0b1f3a;
+  font-weight: 400;
+  max-width: 22ch;
+}
+.game-band .game-section-heading p {
+  color: #4a5a75;
+  font-size: 16px;
+  min-height: 48px;
+  margin-bottom: 48px;
+}
+.game-highlights-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 48px;
+}
+.game-highlight {
+  min-height: 420px;
+  border: 1px solid #cbd5e5;
+  border-radius: 16px;
+  background: #eef2f8;
+  padding: 16px;
+  overflow: hidden;
+}
+.game-highlight h3 {
+  min-height: 2.6em;
+  margin: 0 0 12px;
+  color: #0b1f3a;
+  font-family: 'Marcellus', Georgia, serif;
+  font-size: clamp(20px, 1.7vw, 24px);
+  font-weight: 400;
+}
+.game-preview-frame {
+  border: 0;
+  border-radius: 12px;
+  background: #1a3578;
+}
+.game-preview-field-line,
+.game-preview-rhythm-loop,
+.game-preview-hold-zone {
+  stroke: #7f9bda;
+}
+.game-preview-sheet,
+.game-preview-bank,
+.game-preview-gap,
+.game-preview-hole {
+  fill: #1a3578;
+  stroke: #7f9bda;
+}
+.game-preview-figure circle,
+.game-preview-grip {
+  fill: #fbf8f3;
+  stroke: #fbf8f3;
+}
+.game-preview-figure path,
+.game-preview-pole,
+.game-preview-grip {
+  stroke: #fbf8f3;
+}
+.game-preview-figure-active circle,
+.game-preview-grip-active,
+.game-preview-ball,
+.game-preview-beat,
+.game-preview-piece,
+.game-preview-target,
+.game-preview-pole {
+  fill: #d9b878;
+  stroke: #d9b878;
+}
+.game-preview-figure-active path {
+  stroke: #d9b878;
+}
+.game-highlight-hook {
+  color: #0b1f3a;
+  min-height: 3.2em;
+}
+.game-highlight-outcome {
+  min-height: 7rem;
+  color: #4a5a75;
+  border-top: 1px solid #cba76a;
+}
+.game-highlight-label {
+  color: #7a5c24;
+}
+.game-preview-ball {
+  animation: practice-ball 4s ease-in-out infinite;
+}
+.game-preview-piece {
+  transform-origin: left center;
+  animation: practice-planks 4s ease-in-out infinite;
+}
+.game-preview-beat {
+  animation: practice-loop 4s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.game-preview-pole {
+  animation: practice-lift 4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.game-highlight:hover .game-preview-ball,
+.game-highlight:hover .game-preview-piece,
+.game-highlight:hover .game-preview-beat,
+.game-highlight:hover .game-preview-pole {
+  animation-play-state: paused;
+}
+@keyframes practice-ball {
+  0%, 15% { cx: 260px; cy: 220px; }
+  75%, 100% { cx: 380px; cy: 140px; }
+}
+@keyframes practice-planks {
+  0%, 20% { transform: scaleX(0); }
+  80%, 100% { transform: scaleX(1); }
+}
+@keyframes practice-loop {
+  0% { cx: 320px; cy: 76px; }
+  25% { cx: 470px; cy: 180px; }
+  50% { cx: 320px; cy: 284px; }
+  75% { cx: 170px; cy: 180px; }
+  100% { cx: 320px; cy: 76px; }
+}
+@keyframes practice-lift {
+  0%, 100% { transform: translateY(-8px); }
+  50% { transform: translateY(8px); }
+}
+@media (max-width: 900px) {
+  .game-highlights-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .game-band { padding-block: 64px; }
+  .game-highlights-grid { grid-template-columns: 1fr; }
+  .game-highlight { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .game-preview-ball,
+  .game-preview-piece,
+  .game-preview-beat,
+  .game-preview-pole {
+    animation: none;
+  }
+}
+
 .game-showcase-cta {
   padding-top: 1.25rem;
 }
@@ -259,5 +497,176 @@
   .game-highlight-outcome {
     align-self: start;
     padding-top: 0.65rem;
+  }
+}
+
+/* Clean professional game cards */
+.game-band {
+  background: #fbf8f3;
+  color: #0b1f3a;
+  padding-block: 96px;
+}
+.game-band .game-section-heading {
+  max-width: 1200px;
+  margin-inline: auto;
+  border: 0;
+  padding: 0;
+}
+.game-band .game-section-heading h2 {
+  max-width: 18ch;
+  color: #0b1f3a;
+  font-family: 'Marcellus', Georgia, serif;
+  font-size: clamp(34px, 4vw, 52px);
+  font-weight: 400;
+  line-height: 1.08;
+}
+.game-band .game-section-heading p {
+  max-width: 620px;
+  margin: 16px 0 48px;
+  color: #4a5a75;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.game-band .game-highlights-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  border: 0;
+}
+.game-band .game-highlight {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  min-height: 460px;
+  padding: 16px;
+  border: 1px solid #cbd5e5;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 12px 28px rgba(7, 20, 63, 0.08);
+  overflow: hidden;
+}
+.game-band .game-highlight h3 {
+  min-height: 58px;
+  margin: 0 0 12px;
+  color: #0b1f3a;
+  font-family: 'Marcellus', Georgia, serif;
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.game-band .game-preview-frame {
+  width: 100%;
+  aspect-ratio: 1.55;
+  margin: 0;
+  border: 0;
+  border-radius: 10px;
+  background: #1a3578;
+  overflow: hidden;
+}
+.game-band .game-highlight-hook {
+  min-height: 64px;
+  margin: 16px 0 0;
+  color: #0b1f3a;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.game-band .game-highlight-outcome {
+  min-height: 88px;
+  margin: 12px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid #d9b878;
+  color: #4a5a75;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.game-band .game-highlight-label {
+  color: #7a5c24;
+  font-size: 13px;
+  font-weight: 700;
+}
+.game-band .game-preview-field-line,
+.game-band .game-preview-rhythm-loop,
+.game-band .game-preview-hold-zone {
+  stroke: #7f9bda;
+}
+.game-band .game-preview-sheet,
+.game-band .game-preview-bank,
+.game-band .game-preview-gap,
+.game-band .game-preview-hole {
+  fill: #1a3578;
+  stroke: #7f9bda;
+}
+.game-band .game-preview-figure circle,
+.game-band .game-preview-grip {
+  fill: #ffffff;
+  stroke: #ffffff;
+}
+.game-band .game-preview-figure path,
+.game-band .game-preview-pole {
+  stroke: #ffffff;
+}
+.game-band .game-preview-figure-active circle,
+.game-band .game-preview-grip-active,
+.game-band .game-preview-ball,
+.game-band .game-preview-beat,
+.game-band .game-preview-piece,
+.game-band .game-preview-target,
+.game-band .game-preview-pole {
+  fill: #d9b878;
+  stroke: #d9b878;
+}
+.game-band .game-preview-figure-active path {
+  stroke: #d9b878;
+}
+.game-band .game-showcase-cta {
+  margin-top: 32px;
+  padding: 0;
+}
+.game-band .game-showcase-cta .btn {
+  border-radius: 999px;
+}
+
+/* White editorial text for the practice section */
+.game-band {
+  background: #07143f;
+  color: #fbf8f3;
+}
+.game-band .game-section-heading h2,
+.game-band .game-highlight h3,
+.game-band .game-highlight-hook {
+  color: #fbf8f3;
+}
+.game-band .game-section-heading p,
+.game-band .game-highlight-outcome {
+  color: #c9d3ea;
+}
+.game-band .game-highlight {
+  border-color: #2c4585;
+  background: #0f2257;
+  box-shadow: none;
+}
+.game-band .game-highlight-label {
+  color: #d9b878;
+}
+
+@media (max-width: 900px) {
+  .game-band .game-highlights-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .game-band .game-highlight {
+    min-height: 440px;
+  }
+}
+@media (max-width: 600px) {
+  .game-band {
+    padding-block: 64px;
+  }
+  .game-band .game-highlights-grid {
+    grid-template-columns: 1fr;
+  }
+  .game-band .game-highlight {
+    min-height: 0;
+  }
+  .game-band .game-section-heading p {
+    margin-bottom: 32px;
   }
 }

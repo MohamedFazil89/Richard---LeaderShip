@@ -13,13 +13,14 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--nav-height) + 1rem);
   overflow-x: clip;
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   background-color: var(--bg);
   color: var(--text);
-  font-family: var(--font-sans);
+  font-family: 'Mulish', sans-serif;
   font-weight: 420;
   font-stretch: 100%;
   font-variation-settings: 'wght' 420, 'wdth' 100;
@@ -36,22 +37,24 @@ video {
   max-width: 100%;
 }
 
+[id] {
+  scroll-margin-top: calc(var(--nav-height) + 16px);
+}
+
 /* Mona Sans typographic scale */
 h1,
 h2,
 h3,
 h4 {
   margin: 0;
-  font-family: var(--font-sans);
+  font-family: var(--font-heading);
   color: var(--text);
   text-align: left;
 }
 
 h1,
 .type-display {
-  font-weight: 800;
-  font-stretch: 125%;
-  font-variation-settings: 'wght' 800, 'wdth' 125;
+  font-weight: 400;
   line-height: 0.95;
   font-size: clamp(2.75rem, 7vw, 6.5rem);
   letter-spacing: -0.02em;
@@ -59,18 +62,14 @@ h1,
 
 h2,
 .type-section {
-  font-weight: 750;
-  font-stretch: 115%;
-  font-variation-settings: 'wght' 750, 'wdth' 115;
+  font-weight: 400;
   line-height: 1.05;
   font-size: clamp(2rem, 4vw, 3.5rem);
   letter-spacing: -0.015em;
 }
 
 h3 {
-  font-weight: 700;
-  font-stretch: 110%;
-  font-variation-settings: 'wght' 700, 'wdth' 110;
+  font-weight: 400;
   line-height: 1.15;
   font-size: clamp(1.375rem, 2.2vw, 1.875rem);
 }

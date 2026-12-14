@@ -195,7 +195,7 @@ export default function EnquiryForm({ content, initialSuccess }: Props) {
           <input id="enquiry-team-size" name="teamSize" inputMode="numeric" />
         </div>
 
-        <div className="form-field">
+        <div className="form-field form-field-wide">
           <label htmlFor="enquiry-month">{content.preferredMonthLabel} <span className="optional-label">({content.optionalLabel})</span></label>
           <input id="enquiry-month" name="preferredMonth" />
         </div>

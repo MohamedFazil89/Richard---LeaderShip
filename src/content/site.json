@@ -31,17 +31,23 @@
     ]
   ],
   "hero": {
-    "headline": "Leadership, team\nbuilding and\nwellness your people\ntake back to work.",
+    "headline": "Leadership, team building and wellness your people take back to work.",
+    "accent": "take back to work.",
     "sub": "I’m Richard K Yusuf. I help founders, HR and L&D teams build stronger people through games, movement and honest conversation.",
-    "primary": "Plan a session with me",
-    "secondary": "See the practice",
+    "primary": "Plan a session with Richard",
+    "secondary": "See programs",
     "video": "/video/hero.mp4",
     "videoPoster": "/images/activity/conference-talk.jpg",
     "videoFallback": "Showreel placeholder",
     "videoReadyLabel": "Showreel",
     "imageDescription": "Richard K Yusuf leading a team session",
     "experienceYears": 12,
-    "experienceLabel": "years of experience"
+    "experienceLabel": "years of experience",
+    "highlights": [
+      ["Leadership programs", "Leadership"],
+      ["Team-building games", "Team building"],
+      ["Wellness and movement", "Corporate wellness"]
+    ]
   },
   "clients": {
     "accessibleLabel": "Client logos"
