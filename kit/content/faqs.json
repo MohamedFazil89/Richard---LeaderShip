@@ -2,7 +2,7 @@
   {
     "q": "Is this only fun and games?",
     "a": "No. I give each task a goal and close it with a debrief about work.",
-    "confirm": false
+    "confirm": true
   },
   {
     "q": "Does my team need to be fit?",
@@ -12,12 +12,12 @@
   {
     "q": "Can you design around our goal?",
     "a": "Yes. I customise programmes with you.",
-    "confirm": false
+    "confirm": true
   },
   {
     "q": "Indoors or outdoors?",
     "a": "I run both.",
-    "confirm": false
+    "confirm": true
   },
   {
     "q": "How many people can join?",

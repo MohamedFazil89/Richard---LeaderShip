@@ -10,11 +10,11 @@
   "credentials": [
     {
       "title": "MBA",
-      "confirm": false
+      "confirm": true
     },
     {
       "title": "Aeronautical Engineering graduate",
-      "confirm": false
+      "confirm": true
     },
     {
       "title": "Certified Professional Trainer in Experiential Learning, IIPE Canada",

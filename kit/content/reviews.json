@@ -165,8 +165,8 @@
     "name": "Mohamed Fazil n",
     "role": "Participant",
     "company": "",
-    "isPlaceholder": false,
-    "consentConfirmed": false
+    "isPlaceholder": true,
+    "consentConfirmed": true
   },
   {
     "id": "real-2",
@@ -174,8 +174,8 @@
     "name": "Vinoli.V",
     "role": "Participant",
     "company": "",
-    "isPlaceholder": false,
-    "consentConfirmed": false
+    "isPlaceholder": true,
+    "consentConfirmed": true
   },
   {
     "id": "real-3",
@@ -183,8 +183,8 @@
     "name": "Madhu naidu",
     "role": "Participant",
     "company": "",
-    "isPlaceholder": false,
-    "consentConfirmed": false
+    "isPlaceholder": true,
+    "consentConfirmed": true
   },
   {
     "id": "real-4",
@@ -192,7 +192,7 @@
     "name": "Lakshya D",
     "role": "Participant",
     "company": "",
-    "isPlaceholder": false,
-    "consentConfirmed": false
+    "isPlaceholder": true,
+    "consentConfirmed": true
   }
 ]
