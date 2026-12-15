@@ -5,7 +5,7 @@
     "name": "Sample reviewer 1",
     "role": "HR Manager",
     "company": "Sample company",
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   {
     "id": "sample-02",
@@ -13,7 +13,7 @@
     "name": "Sample reviewer 2",
     "role": "Founder",
     "company": "Sample company",
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   {
     "id": "sample-03",
@@ -21,7 +21,7 @@
     "name": "Sample reviewer 3",
     "role": "L&D Lead",
     "company": "Sample company",
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   {
     "id": "sample-04",
@@ -29,7 +29,7 @@
     "name": "Sample reviewer 4",
     "role": "Operations Head",
     "company": "Sample company",
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   {
     "id": "sample-05",
@@ -37,7 +37,7 @@
     "name": "Sample reviewer 5",
     "role": "Team Leader",
     "company": "Sample company",
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   {
     "id": "sample-06",
@@ -45,7 +45,7 @@
     "name": "Sample reviewer 6",
     "role": "Sales Manager",
     "company": "Sample company",
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   {
     "id": "sample-07",
@@ -53,7 +53,7 @@
     "name": "Sample reviewer 7",
     "role": "HR Business Partner",
     "company": "Sample company",
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   {
     "id": "sample-08",
@@ -61,7 +61,7 @@
     "name": "Sample reviewer 8",
     "role": "CEO",
     "company": "Sample company",
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   {
     "id": "sample-09",
@@ -69,7 +69,7 @@
     "name": "Sample reviewer 9",
     "role": "Project Manager",
     "company": "Sample company",
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   {
     "id": "sample-10",
@@ -77,7 +77,7 @@
     "name": "Sample reviewer 10",
     "role": "Department Head",
     "company": "Sample company",
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   {
     "id": "sample-11",
@@ -85,7 +85,7 @@
     "name": "Sample reviewer 11",
     "role": "Talent Manager",
     "company": "Sample company",
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   {
     "id": "sample-12",
@@ -93,7 +93,7 @@
     "name": "Sample reviewer 12",
     "role": "Plant Supervisor",
     "company": "Sample company",
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   {
     "id": "sample-13",
@@ -101,7 +101,7 @@
     "name": "Sample reviewer 13",
     "role": "Customer Success Lead",
     "company": "Sample company",
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   {
     "id": "sample-14",
@@ -109,7 +109,7 @@
     "name": "Sample reviewer 14",
     "role": "Co-founder",
     "company": "Sample company",
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   {
     "id": "sample-15",
@@ -117,7 +117,7 @@
     "name": "Sample reviewer 15",
     "role": "HR Executive",
     "company": "Sample company",
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   {
     "id": "sample-16",
@@ -125,7 +125,7 @@
     "name": "Sample reviewer 16",
     "role": "Engineering Manager",
     "company": "Sample company",
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   {
     "id": "sample-17",
@@ -133,7 +133,7 @@
     "name": "Sample reviewer 17",
     "role": "Branch Manager",
     "company": "Sample company",
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   {
     "id": "sample-18",
@@ -141,7 +141,7 @@
     "name": "Sample reviewer 18",
     "role": "Training Coordinator",
     "company": "Sample company",
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   {
     "id": "sample-19",
@@ -149,7 +149,7 @@
     "name": "Sample reviewer 19",
     "role": "Marketing Head",
     "company": "Sample company",
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   {
     "id": "sample-20",
@@ -157,7 +157,7 @@
     "name": "Sample reviewer 20",
     "role": "New Manager",
     "company": "Sample company",
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   {
     "id": "real-1",
@@ -165,7 +165,7 @@
     "name": "Mohamed Fazil n",
     "role": "Participant",
     "company": "",
-    "isPlaceholder": true,
+    "isPlaceholder": false,
     "consentConfirmed": true
   },
   {
@@ -174,7 +174,7 @@
     "name": "Vinoli.V",
     "role": "Participant",
     "company": "",
-    "isPlaceholder": true,
+    "isPlaceholder": false,
     "consentConfirmed": true
   },
   {
@@ -183,7 +183,7 @@
     "name": "Madhu naidu",
     "role": "Participant",
     "company": "",
-    "isPlaceholder": true,
+    "isPlaceholder": false,
     "consentConfirmed": true
   },
   {
@@ -192,7 +192,7 @@
     "name": "Lakshya D",
     "role": "Participant",
     "company": "",
-    "isPlaceholder": true,
+    "isPlaceholder": false,
     "consentConfirmed": true
   }
 ]
