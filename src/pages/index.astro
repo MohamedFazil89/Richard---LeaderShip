@@ -392,6 +392,7 @@ const enquirySent = Astro.url.searchParams.get('sent') === '1';
     }
 
     .hero-art {
+      width: calc(100% + 2 * var(--gutter));
       min-height: clamp(390px, 112vw, 520px);
       margin: 0 calc(-1 * var(--gutter));
     }
