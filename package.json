@@ -9,13 +9,13 @@
     "check:content": "node scripts/check-content.mjs",
     "build": "npm run check:content && astro build",
     "build:preview": "node scripts/build-preview.mjs",
-    "preview": "node dist/server/entry.mjs",
+    "preview": "astro preview",
     "check": "astro check && npm run check:content"
   },
   "dependencies": {
-    "@astrojs/node": "^11.2.0",
     "@astrojs/react": "^7.1.10",
     "@astrojs/sitemap": "^3.7.8",
+    "@astrojs/vercel": "^12.0.1",
     "@fontsource-variable/mona-sans": "^5.2.8",
     "@fontsource/marcellus": "^5.3.1",
     "@fontsource/mulish": "^5.3.1",

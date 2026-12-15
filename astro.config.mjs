@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
-import node from '@astrojs/node';
+import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
 
 const siteUrl = process.env.SITE_URL || 'https://richardkyusuf.example';
@@ -8,9 +8,7 @@ const siteUrl = process.env.SITE_URL || 'https://richardkyusuf.example';
 export default defineConfig({
   site: siteUrl,
   output: 'static',
-  adapter: node({
-    mode: 'standalone',
-  }),
+  adapter: vercel(),
   integrations: [
     react(),
     sitemap({
